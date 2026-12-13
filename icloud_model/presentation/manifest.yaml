@@ -12,7 +12,7 @@ counts:
   units: 85
   formats: 119
   modelDatasets: 46
-  publicMembers: 836
+  publicMembers: 839
   bindings: 731
   preservedLabels: 9
   englishDrafts: 125
@@ -179,8 +179,8 @@ sources:
     V_TENANT_EnterprisePhysicalLink_V_TENANT_PhysicalLink.relation.yaml: 31e7cde2b90c024d6eaec04b2f09b636bdb396cd3e9af25b10035eb33bce7d5c
     V_TENANT_T_CURRENT_ALARM_V_TENANT_T_CURRENT_ALARM.relation.yaml: 66c722457a45570f9bc2bd7bbff35d6375fcd6e85d15f0a4f4b945c495ff5dee
     V_TENANT_V_SITE_V_TENANT_V_SITE.relation.yaml: 743f848ae0f10bd4095d5ed104cbaf71227c47672d91f956e580eeedb1039f0f
-  contract: ee58a1b5c41f025df250d0588d702248e45ded8256d708ab77877d72af23ac3c
-  publicModel: 8dc55ed46746afe99f41cf7f4ad3c744f55b97b80754cfa04e69e2a54703d740
+  contract: 05f2ee1b8e8cabcb80c667adf2a8bb964d51dae5d7e21361bc8bed66596aaea0
+  publicModel: b086c9b64b3d52a622d513c97cdba6b11ca09a38c7dc8ca68b580e44731b4724
   supplements:
     alarm-en.json: 0118cd0aa1afde3c5753754ac167cf763afe8489d4e46c8113e54255696ea637
     relation-en.json: dc366a7da5daf19469180063811d82769e8af90f0e65d8c19fb0a9a69a061e04

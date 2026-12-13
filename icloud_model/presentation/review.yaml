@@ -416,6 +416,9 @@ issues:
   - ic::SERVER_FAN::server_fan_health
   - ic::SERVER_MEMORY::server_memory_health
   - ic::SERVER_POWER_SUPPLY::server_psu_health
+  - ic::TERMINAL_DEVICE::access_resolution
+  - ic::TERMINAL_DEVICE::access_resource_kind
+  - ic::TERMINAL_DEVICE::access_target_id
   - ic::SERVER_DISK::server_disk_health
   - ic::SERVER_NETWORK_ADAPTER::server_network_adapter_health
   - ic::STORAGE_DISK::total_capacity_mb
