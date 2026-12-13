@@ -91,13 +91,21 @@ pub use self::{AlarmOriginSystemKind};
 
 @knowledge::reverse_references(True)
 type ResourceKind = enum {
+    @ev::description("Network device", "网络设备")
     NetworkDevice,
+    @ev::description("Server", "服务器")
     Server,
+    @ev::description("Storage", "存储")
     Storage,
+    @ev::description("PON network element", "PON 网元")
     PonElement,
+    @ev::description("FC switch", "FC 交换机")
     FcSwitch,
+    @ev::description("Collaboration device", "协作设备")
     Collaboration,
+    @ev::description("System service", "系统服务")
     SystemService,
+    @ev::description("Unknown", "未知")
     Unknown,
 };
 pub use self::{ResourceKind};

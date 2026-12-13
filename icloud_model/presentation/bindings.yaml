@@ -1,0 +1,2241 @@
+datasets:
+  ic::NETWORK_DEVICE: EntNetworkElementView
+  ic::TENANT: V_TENANT
+  ic::SITE: V_SITE
+  ic::NETWORK_PORT: EnterpriseNetworkLTP
+  ic::NETWORK_INTERFACE_KPI: NetworkDeviceInterfaceKPI
+  ic::SERVER_DEVICE: PhysicalServerView
+  ic::SERVER_KPI: ServerDeviceKPI
+  ic::SERVER_FAN: PhysicalServerFan
+  ic::SERVER_POWER_SUPPLY: PhysicalServerPSU
+  ic::SERVER_MEMORY: PhysicalServerMemory
+  ic::STORAGE_DEVICE: HuaweiStorageDevice
+  ic::NETWORK_FRAME: EnterpriseFrame
+  ic::NETWORK_SLOT: EnterpriseSlot
+  ic::PON_DEVICE: EntPonElement
+  ic::PON_ONU: EntPonElement
+  ic::PON_OLT: EntPonElement
+  ic::PON_ONU_KPI: PonDeviceOnuKPI
+  ic::PON_PORT_KPI: PonDevicePonPortKPI
+  ic::AP_RADIO_SSID_KPI: NetworkApRadioSsidKPI
+  ic::NETWORK_DEVICE_KPI: NetworkDeviceKPI
+  ic::CURRENT_ALARM: T_CURRENT_ALARM
+  ic::PHYSICAL_LINK: EnterprisePhysicalLink
+  ic::COLLABORATION_DEVICE: EntCollaborationElement
+  ic::TERMINAL_DEVICE: EntTerminalElement
+  ic::NETWORK_OPTICAL_MODULE: EnterpriseOpticalModule
+  ic::FC_SWITCH: FCSwitchDevice
+  ic::NETWORK_AP_KPI: NetworkAPKPI
+  ic::NETWORK_AP_RADIO_KPI: NetworkApRadioKPI
+  ic::NETWORK_BOARD_KPI: NetworkDeviceBoardKPI
+  ic::NETWORK_ONLINE_KPI: DeviceOnlineKPI
+  ic::SERVER_DISK: PhysicalServerDisk
+  ic::SERVER_NETWORK_ADAPTER: PhysicalServerNetworkAdapter
+  ic::SERVER_OPTICAL_MODULE: PhysicalServerOpticalModule
+  ic::SERVER_PORT: PhysicalServerPort
+  ic::SERVER_PROCESSOR: PhysicalServerProcessor
+  ic::PON_ETHERNET_PORT_KPI: PonDeviceEthernetPortKPI
+  ic::PON_DEVICE_KPI: PonDeviceKPI
+  ic::STORAGE_BACKUP_POWER: SYS_BackupPower
+  ic::STORAGE_CHASSIS: SYS_Chassis
+  ic::STORAGE_CONTROLLER: SYS_Controller
+  ic::STORAGE_FAN: SYS_Fan
+  ic::STORAGE_POWER_SUPPLY: SYS_PowerSupply
+  ic::STORAGE_DISK: SYS_StorageDisk
+  ic::STORAGE_PORT: SYS_StoragePort
+  ic::STORAGE_DEVICE_KPI: StorageDeviceKPI
+  ic::STORAGE_DISK_KPI: StorageHardDriveKPI
+members:
+  ic::NETWORK_DEVICE::device_alias:
+    source: EntNetworkElementView.alias
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::device_class_raw:
+    source: EntNetworkElementView.classification
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::device_create_ms:
+    source: EntNetworkElementView.createTime
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::device_id:
+    source: EntNetworkElementView.id
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::device_ip_address:
+    source: EntNetworkElementView.ipAddress
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::device_mac:
+    source: EntNetworkElementView.mac
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::device_manufacturer:
+    source: EntNetworkElementView.manufacturer
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::device_name:
+    source: EntNetworkElementView.name
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::project_id:
+    source: EntNetworkElementView.projectId
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::ref_parent_subnet:
+    source: EntNetworkElementView.refParentSubnet
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::language:
+    source: EntNetworkElementView.language
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::location:
+    source: EntNetworkElementView.location
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::ne_os_version:
+    source: EntNetworkElementView.neOsVersion
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::ne_patch_version:
+    source: EntNetworkElementView.nePatchVersion
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::product_name:
+    source: EntNetworkElementView.productName
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::network_device_parent_id:
+    source: EntNetworkElementView.refParentNE
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::remark:
+    source: EntNetworkElementView.remark
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::time_zone:
+    source: EntNetworkElementView.timeZone
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::type_id:
+    source: EntNetworkElementView.typeId
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::version:
+    source: EntNetworkElementView.version
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::device_tenant_id:
+    source: EntNetworkElementView.tenantId
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE::unified_status:
+    source: EntNetworkElementView.unifiedStatus
+    labelOrigin: metadata
+  ic::TENANT::tenant_id:
+    source: V_TENANT.REL_TENANT_ID
+    labelOrigin: metadata
+  ic::TENANT::tenant_name:
+    source: V_TENANT.TENANT_NAME
+    labelOrigin: metadata
+  ic::TENANT::main_tenant_id:
+    source: V_TENANT.MAIN_TENANT_ID
+    labelOrigin: metadata
+  ic::SITE::site_id:
+    source: V_SITE.SITE_ID
+    labelOrigin: metadata
+  ic::SITE::site_name:
+    source: V_SITE.NAME
+    labelOrigin: metadata
+  ic::SITE::create_time:
+    source: V_SITE.CREATE_TIME
+    labelOrigin: metadata
+  ic::SITE::parent_site_id:
+    source: V_SITE.REF_PARENT_SUBNET
+    labelOrigin: metadata
+  ic::SITE::alias:
+    source: V_SITE.ALIAS
+    labelOrigin: metadata
+  ic::SITE::tenant_id:
+    source: V_SITE.TENANT_ID
+    labelOrigin: metadata
+  ic::SITE::site_type:
+    source: V_SITE.SITE_TYPE
+    labelOrigin: metadata
+  ic::NETWORK_PORT::alias:
+    source: EnterpriseNetworkLTP.alias
+    labelOrigin: metadata
+  ic::NETWORK_PORT::bandwidth:
+    source: EnterpriseNetworkLTP.bandwidth
+    labelOrigin: metadata
+  ic::NETWORK_PORT::duplex_mode_raw:
+    source: EnterpriseNetworkLTP.duplexMode
+    labelOrigin: metadata
+  ic::NETWORK_PORT::port_id:
+    source: EnterpriseNetworkLTP.id
+    labelOrigin: metadata
+  ic::NETWORK_PORT::if_mtu:
+    source: EnterpriseNetworkLTP.ifMtu
+    labelOrigin: metadata
+  ic::NETWORK_PORT::if_phys_address:
+    source: EnterpriseNetworkLTP.ifPhysAddress
+    labelOrigin: metadata
+  ic::NETWORK_PORT::ip_address:
+    source: EnterpriseNetworkLTP.ipAddress
+    labelOrigin: metadata
+  ic::NETWORK_PORT::port_name:
+    source: EnterpriseNetworkLTP.name
+    labelOrigin: metadata
+  ic::NETWORK_PORT::native_id:
+    source: EnterpriseNetworkLTP.nativeId
+    labelOrigin: metadata
+  ic::NETWORK_PORT::parent_res_id:
+    source: EnterpriseNetworkLTP.parentResId
+    labelOrigin: metadata
+  ic::NETWORK_PORT::port_index:
+    source: EnterpriseNetworkLTP.portIndex
+    labelOrigin: metadata
+  ic::NETWORK_PORT::ref_parent_ne:
+    source: EnterpriseNetworkLTP.refParentNE
+    labelOrigin: metadata
+  ic::NETWORK_PORT::remark:
+    source: EnterpriseNetworkLTP.remark
+    labelOrigin: metadata
+  ic::NETWORK_PORT::is_port:
+    source: EnterpriseNetworkLTP.isPort
+    labelOrigin: metadata
+  ic::NETWORK_PORT::project_id:
+    source: EnterpriseNetworkLTP.projectId
+    labelOrigin: metadata
+  ic::NETWORK_PORT::tenant_id:
+    source: EnterpriseNetworkLTP.tenantId
+    labelOrigin: metadata
+  ic::NETWORK_PORT::admin_state:
+    source: EnterpriseNetworkLTP.adminState
+    labelOrigin: metadata
+  ic::NETWORK_PORT::if_type:
+    source: EnterpriseNetworkLTP.ifType
+    labelOrigin: metadata
+  ic::NETWORK_PORT::port_interface_type:
+    source: EnterpriseNetworkLTP.interfaceType
+    labelOrigin: metadata
+  ic::NETWORK_PORT::port_occupancy:
+    source: EnterpriseNetworkLTP.derivedOccupied
+    labelOrigin: metadata
+  ic::NETWORK_PORT::port_oper_status:
+    source: EnterpriseNetworkLTP.operState
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::interface_out_errors_sample:
+    source: NetworkDeviceInterfaceKPI.ifOutErrors
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::interface_kpi_res_id:
+    source: NetworkDeviceInterfaceKPI.resId
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::if_hc_in_broadcast_pkt_speed:
+    source: NetworkDeviceInterfaceKPI.ifHCInBroadtPktSpeed
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::if_hc_in_multicast_pkts_speed:
+    source: NetworkDeviceInterfaceKPI.ifHCInMulticastPktsSpeed
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::if_hc_in_octets_speed:
+    source: NetworkDeviceInterfaceKPI.ifHCInOctetsSpeed
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::if_hc_out_broad_pkt_speed:
+    source: NetworkDeviceInterfaceKPI.ifHCOutBroadPktSpeed
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::if_hc_out_multicast_pkts_speed:
+    source: NetworkDeviceInterfaceKPI.ifHCOutMulticastPktsSpeed
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::if_hc_out_octets_speed:
+    source: NetworkDeviceInterfaceKPI.ifHCOutOctetsSpeed
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::if_in_band_rate:
+    source: NetworkDeviceInterfaceKPI.ifInBandRate
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::if_in_errors:
+    source: NetworkDeviceInterfaceKPI.ifInErrors
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::if_in_pkt_speed:
+    source: NetworkDeviceInterfaceKPI.ifInPktSpeed
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::if_out_band_rate:
+    source: NetworkDeviceInterfaceKPI.ifOutBandRate
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::interface_name:
+    source: NetworkDeviceInterfaceKPI.interfaceName
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::parent_id:
+    source: NetworkDeviceInterfaceKPI.parentId
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::project_id:
+    source: NetworkDeviceInterfaceKPI.projectId
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::tenant_id:
+    source: NetworkDeviceInterfaceKPI.tenantId
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::interface_kpi_ts_raw:
+    source: NetworkDeviceInterfaceKPI.ts
+    labelOrigin: metadata
+  ic::NETWORK_INTERFACE_KPI::interface_tx_sample:
+    source: NetworkDeviceInterfaceKPI.ifOutPktSpeed
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::server_asset_number:
+    source: PhysicalServerView.assetNumber
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::id:
+    source: PhysicalServerView.id
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::ip_address:
+    source: PhysicalServerView.ipAddress
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::server_manufacturer:
+    source: PhysicalServerView.manufacturer
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::name:
+    source: PhysicalServerView.name
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::ori_res_id:
+    source: PhysicalServerView.oriResId
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::project_id:
+    source: PhysicalServerView.projectId
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::ref_parent_subnet:
+    source: PhysicalServerView.refParentSubnet
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::asset_manager:
+    source: PhysicalServerView.assetManager
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::bios_version:
+    source: PhysicalServerView.biosVersion
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::bmc_host_name:
+    source: PhysicalServerView.bmcHostName
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::create_time:
+    source: PhysicalServerView.createTime
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::location:
+    source: PhysicalServerView.location
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::mac:
+    source: PhysicalServerView.mac
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::product_name:
+    source: PhysicalServerView.productName
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::service_duration:
+    source: PhysicalServerView.serviceDuration
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::service_start_time:
+    source: PhysicalServerView.serviceStartTime
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::version:
+    source: PhysicalServerView.version
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::tenant_id:
+    source: PhysicalServerView.tenantId
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::server_class:
+    source: PhysicalServerView.classification
+    labelOrigin: metadata
+  ic::SERVER_DEVICE::unified_status:
+    source: PhysicalServerView.unifiedStatus
+    labelOrigin: metadata
+  ic::SERVER_KPI::server_average_power_sample:
+    source: ServerDeviceKPI.averagePower
+    labelOrigin: metadata
+  ic::SERVER_KPI::server_cpu_sample:
+    source: ServerDeviceKPI.cpuUsage
+    labelOrigin: metadata
+  ic::SERVER_KPI::server_memory_sample:
+    source: ServerDeviceKPI.memUsage
+    labelOrigin: metadata
+  ic::SERVER_KPI::res_id:
+    source: ServerDeviceKPI.resId
+    labelOrigin: metadata
+  ic::SERVER_KPI::parent_id:
+    source: ServerDeviceKPI.parentId
+    labelOrigin: metadata
+  ic::SERVER_KPI::peak_power:
+    source: ServerDeviceKPI.peakPower
+    labelOrigin: metadata
+  ic::SERVER_KPI::project_id:
+    source: ServerDeviceKPI.projectId
+    labelOrigin: metadata
+  ic::SERVER_KPI::system_power:
+    source: ServerDeviceKPI.systemPower
+    labelOrigin: metadata
+  ic::SERVER_KPI::tenant_id:
+    source: ServerDeviceKPI.tenantId
+    labelOrigin: metadata
+  ic::SERVER_KPI::server_kpi_ts_raw:
+    source: ServerDeviceKPI.ts
+    labelOrigin: metadata
+  ic::SERVER_FAN::server_fan_id:
+    source: PhysicalServerFan.id
+    labelOrigin: metadata
+  ic::SERVER_FAN::server_fan_manufacturer:
+    source: PhysicalServerFan.manufacturer
+    labelOrigin: metadata
+  ic::SERVER_FAN::server_fan_name:
+    source: PhysicalServerFan.name
+    labelOrigin: metadata
+  ic::SERVER_FAN::parent_res_id:
+    source: PhysicalServerFan.parentResId
+    labelOrigin: metadata
+  ic::SERVER_FAN::project_id:
+    source: PhysicalServerFan.projectId
+    labelOrigin: metadata
+  ic::SERVER_FAN::slot_id:
+    source: PhysicalServerFan.slotId
+    labelOrigin: metadata
+  ic::SERVER_FAN::sn:
+    source: PhysicalServerFan.sn
+    labelOrigin: metadata
+  ic::SERVER_FAN::tenant_id:
+    source: PhysicalServerFan.tenantId
+    labelOrigin: metadata
+  ic::SERVER_FAN::unified_health_status:
+    source: PhysicalServerFan.unifiedHealthStatus
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::id:
+    source: PhysicalServerPSU.id
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::server_psu_manufacturer:
+    source: PhysicalServerPSU.manufacturer
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::parent_res_id:
+    source: PhysicalServerPSU.parentResId
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::name:
+    source: PhysicalServerPSU.name
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::product_model:
+    source: PhysicalServerPSU.productModel
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::project_id:
+    source: PhysicalServerPSU.projectId
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::rated_power:
+    source: PhysicalServerPSU.ratedPower
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::redundancy_mode_raw:
+    source: PhysicalServerPSU.redundancyMode
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::res_id:
+    source: PhysicalServerPSU.resId
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::slot_id:
+    source: PhysicalServerPSU.slotId
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::sn:
+    source: PhysicalServerPSU.sn
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::work_mode_raw:
+    source: PhysicalServerPSU.workMode
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::tenant_id:
+    source: PhysicalServerPSU.tenantId
+    labelOrigin: metadata
+  ic::SERVER_POWER_SUPPLY::unified_health_status:
+    source: PhysicalServerPSU.unifiedHealthStatus
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::id:
+    source: PhysicalServerMemory.id
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::server_memory_name:
+    source: PhysicalServerMemory.name
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::parent_res_id:
+    source: PhysicalServerMemory.parentResId
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::bit_width:
+    source: PhysicalServerMemory.bitWidth
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::capacity:
+    source: PhysicalServerMemory.capacity
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::dn:
+    source: PhysicalServerMemory.dn
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::frequency:
+    source: PhysicalServerMemory.frequency
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::manufacturer:
+    source: PhysicalServerMemory.manufacturer
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::model:
+    source: PhysicalServerMemory.model
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::part_number:
+    source: PhysicalServerMemory.partNumber
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::project_id:
+    source: PhysicalServerMemory.projectId
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::serial_number:
+    source: PhysicalServerMemory.serialNumber
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::type_raw:
+    source: PhysicalServerMemory.type
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::tenant_id:
+    source: PhysicalServerMemory.tenantId
+    labelOrigin: metadata
+  ic::SERVER_MEMORY::health_status:
+    source: PhysicalServerMemory.healthStatus
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::storage_device_id:
+    source: HuaweiStorageDevice.id
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::name:
+    source: HuaweiStorageDevice.name
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::parent_res_id:
+    source: HuaweiStorageDevice.parentResId
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::project_id:
+    source: HuaweiStorageDevice.projectId
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::belong_series:
+    source: HuaweiStorageDevice.belongSeries
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::create_time:
+    source: HuaweiStorageDevice.createTime
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::hot_patch_version:
+    source: HuaweiStorageDevice.hotPatchVersion
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::ip_address:
+    source: HuaweiStorageDevice.ipAddress
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::location:
+    source: HuaweiStorageDevice.location
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::mac:
+    source: HuaweiStorageDevice.mac
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::manufacturer:
+    source: HuaweiStorageDevice.manufacturer
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::native_id:
+    source: HuaweiStorageDevice.nativeId
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::ne_os_version:
+    source: HuaweiStorageDevice.neOsVersion
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::product_model:
+    source: HuaweiStorageDevice.productmodel
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::region_id:
+    source: HuaweiStorageDevice.regionId
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::total_capacity:
+    source: HuaweiStorageDevice.totalCapacity
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::total_storage_pool_capacity:
+    source: HuaweiStorageDevice.totalStoragePoolCapacity
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::un_used_capacity:
+    source: HuaweiStorageDevice.unUsedCapacity
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::used_capacity:
+    source: HuaweiStorageDevice.usedCapacity
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::used_capacity_rate:
+    source: HuaweiStorageDevice.usedCapacityRate
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::version:
+    source: HuaweiStorageDevice.version
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::tenant_id:
+    source: HuaweiStorageDevice.tenantId
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::device_type:
+    source: HuaweiStorageDevice.deviceType
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::storage_device_subclass:
+    source: HuaweiStorageDevice.subClassName
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE::unified_status:
+    source: HuaweiStorageDevice.unifiedStatus
+    labelOrigin: metadata
+  ic::NETWORK_FRAME::frame_dn:
+    source: EnterpriseFrame.frameDn
+    labelOrigin: metadata
+  ic::NETWORK_FRAME::frame_name:
+    source: EnterpriseFrame.name
+    labelOrigin: metadata
+  ic::NETWORK_FRAME::ref_parent_ne:
+    source: EnterpriseFrame.refParentNE
+    labelOrigin: metadata
+  ic::NETWORK_FRAME::manufacturer:
+    source: EnterpriseFrame.manufacturer
+    labelOrigin: metadata
+  ic::NETWORK_FRAME::project_id:
+    source: EnterpriseFrame.projectId
+    labelOrigin: metadata
+  ic::NETWORK_FRAME::remark:
+    source: EnterpriseFrame.remark
+    labelOrigin: metadata
+  ic::NETWORK_FRAME::soft_version:
+    source: EnterpriseFrame.softVersion
+    labelOrigin: metadata
+  ic::NETWORK_FRAME::tenant_id:
+    source: EnterpriseFrame.tenantId
+    labelOrigin: metadata
+  ic::NETWORK_FRAME::admin_state:
+    source: EnterpriseFrame.adminState
+    labelOrigin: metadata
+  ic::NETWORK_FRAME::unified_running_status:
+    source: EnterpriseFrame.unifiedRunningStatus
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::slot_id:
+    source: EnterpriseSlot.id
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::slot_name:
+    source: EnterpriseSlot.name
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::native_id:
+    source: EnterpriseSlot.slotNativeId
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::frame_native_id:
+    source: EnterpriseSlot.frameNativeId
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::function_type:
+    source: EnterpriseSlot.functionType
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::hard_version:
+    source: EnterpriseSlot.hardVersion
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::manufacturer:
+    source: EnterpriseSlot.manufacturer
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::product_model:
+    source: EnterpriseSlot.productModel
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::product_name:
+    source: EnterpriseSlot.productName
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::project_id:
+    source: EnterpriseSlot.projectId
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::ref_parent_ne:
+    source: EnterpriseSlot.refParentNE
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::sn:
+    source: EnterpriseSlot.sn
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::soft_version:
+    source: EnterpriseSlot.softVersion
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::tenant_id:
+    source: EnterpriseSlot.tenantId
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::admin_status:
+    source: EnterpriseSlot.adminstatus
+    labelOrigin: metadata
+  ic::NETWORK_SLOT::unified_health_status:
+    source: EnterpriseSlot.unifiedHealthStatus
+    labelOrigin: metadata
+  ic::PON_DEVICE::pon_alias:
+    source: EntPonElement.alias
+    labelOrigin: metadata
+  ic::PON_DEVICE::pon_create_ms:
+    source: EntPonElement.createTime
+    labelOrigin: metadata
+  ic::PON_DEVICE::pon_id:
+    source: EntPonElement.id
+    labelOrigin: metadata
+  ic::PON_DEVICE::pon_name:
+    source: EntPonElement.name
+    labelOrigin: metadata
+  ic::PON_DEVICE::esn:
+    source: EntPonElement.esn
+    labelOrigin: metadata
+  ic::PON_DEVICE::ip_address:
+    source: EntPonElement.ipAddress
+    labelOrigin: metadata
+  ic::PON_DEVICE::mac:
+    source: EntPonElement.mac
+    labelOrigin: metadata
+  ic::PON_DEVICE::manufacture_date:
+    source: EntPonElement.manufactureDate
+    labelOrigin: metadata
+  ic::PON_DEVICE::manufacturer:
+    source: EntPonElement.manufacturer
+    labelOrigin: metadata
+  ic::PON_DEVICE::ne_os_version:
+    source: EntPonElement.neOsVersion
+    labelOrigin: metadata
+  ic::PON_DEVICE::ne_patch_version:
+    source: EntPonElement.nePatchVersion
+    labelOrigin: metadata
+  ic::PON_DEVICE::parent_olt_res_id:
+    source: EntPonElement.parentOltResId
+    labelOrigin: metadata
+  ic::PON_DEVICE::product_name:
+    source: EntPonElement.productName
+    labelOrigin: metadata
+  ic::PON_DEVICE::project_id:
+    source: EntPonElement.projectId
+    labelOrigin: metadata
+  ic::PON_DEVICE::ref_parent_subnet:
+    source: EntPonElement.refParentSubnet
+    labelOrigin: metadata
+  ic::PON_DEVICE::remark:
+    source: EntPonElement.remark
+    labelOrigin: metadata
+  ic::PON_DEVICE::sn:
+    source: EntPonElement.sn
+    labelOrigin: metadata
+  ic::PON_DEVICE::tenant_id:
+    source: EntPonElement.tenantId
+    labelOrigin: metadata
+  ic::PON_DEVICE::version:
+    source: EntPonElement.version
+    labelOrigin: metadata
+  ic::PON_DEVICE::pon_class:
+    source: EntPonElement.classification
+    labelOrigin: metadata
+  ic::PON_DEVICE::admin_state:
+    source: EntPonElement.adminState
+    labelOrigin: metadata
+  ic::PON_DEVICE::unified_status:
+    source: EntPonElement.unifiedStatus
+    labelOrigin: metadata
+  ic::PON_ONU::pon_onu_id:
+    source: EntPonElement.id
+    labelOrigin: metadata
+  ic::PON_ONU::pon_onu_name:
+    source: EntPonElement.name
+    labelOrigin: metadata
+  ic::PON_ONU::parent_olt_res_id:
+    source: EntPonElement.parentOltResId
+    labelOrigin: metadata
+  ic::PON_ONU::alias:
+    source: EntPonElement.alias
+    labelOrigin: metadata
+  ic::PON_ONU::create_time:
+    source: EntPonElement.createTime
+    labelOrigin: metadata
+  ic::PON_ONU::esn:
+    source: EntPonElement.esn
+    labelOrigin: metadata
+  ic::PON_ONU::ip_address:
+    source: EntPonElement.ipAddress
+    labelOrigin: metadata
+  ic::PON_ONU::mac:
+    source: EntPonElement.mac
+    labelOrigin: metadata
+  ic::PON_ONU::manufacture_date:
+    source: EntPonElement.manufactureDate
+    labelOrigin: metadata
+  ic::PON_ONU::manufacturer:
+    source: EntPonElement.manufacturer
+    labelOrigin: metadata
+  ic::PON_ONU::ne_os_version:
+    source: EntPonElement.neOsVersion
+    labelOrigin: metadata
+  ic::PON_ONU::ne_patch_version:
+    source: EntPonElement.nePatchVersion
+    labelOrigin: metadata
+  ic::PON_ONU::product_name:
+    source: EntPonElement.productName
+    labelOrigin: metadata
+  ic::PON_ONU::project_id:
+    source: EntPonElement.projectId
+    labelOrigin: metadata
+  ic::PON_ONU::ref_parent_subnet:
+    source: EntPonElement.refParentSubnet
+    labelOrigin: metadata
+  ic::PON_ONU::remark:
+    source: EntPonElement.remark
+    labelOrigin: metadata
+  ic::PON_ONU::sn:
+    source: EntPonElement.sn
+    labelOrigin: metadata
+  ic::PON_ONU::tenant_id:
+    source: EntPonElement.tenantId
+    labelOrigin: metadata
+  ic::PON_ONU::version:
+    source: EntPonElement.version
+    labelOrigin: metadata
+  ic::PON_ONU::pon_onu_class:
+    source: EntPonElement.classification
+    labelOrigin: metadata
+  ic::PON_ONU::admin_state:
+    source: EntPonElement.adminState
+    labelOrigin: metadata
+  ic::PON_ONU::unified_status:
+    source: EntPonElement.unifiedStatus
+    labelOrigin: metadata
+  ic::PON_OLT::pon_olt_id:
+    source: EntPonElement.id
+    labelOrigin: metadata
+  ic::PON_OLT::pon_olt_name:
+    source: EntPonElement.name
+    labelOrigin: metadata
+  ic::PON_OLT::alias:
+    source: EntPonElement.alias
+    labelOrigin: metadata
+  ic::PON_OLT::create_time:
+    source: EntPonElement.createTime
+    labelOrigin: metadata
+  ic::PON_OLT::esn:
+    source: EntPonElement.esn
+    labelOrigin: metadata
+  ic::PON_OLT::ip_address:
+    source: EntPonElement.ipAddress
+    labelOrigin: metadata
+  ic::PON_OLT::mac:
+    source: EntPonElement.mac
+    labelOrigin: metadata
+  ic::PON_OLT::manufacture_date:
+    source: EntPonElement.manufactureDate
+    labelOrigin: metadata
+  ic::PON_OLT::manufacturer:
+    source: EntPonElement.manufacturer
+    labelOrigin: metadata
+  ic::PON_OLT::ne_os_version:
+    source: EntPonElement.neOsVersion
+    labelOrigin: metadata
+  ic::PON_OLT::ne_patch_version:
+    source: EntPonElement.nePatchVersion
+    labelOrigin: metadata
+  ic::PON_OLT::parent_olt_res_id:
+    source: EntPonElement.parentOltResId
+    labelOrigin: metadata
+  ic::PON_OLT::product_name:
+    source: EntPonElement.productName
+    labelOrigin: metadata
+  ic::PON_OLT::project_id:
+    source: EntPonElement.projectId
+    labelOrigin: metadata
+  ic::PON_OLT::ref_parent_subnet:
+    source: EntPonElement.refParentSubnet
+    labelOrigin: metadata
+  ic::PON_OLT::remark:
+    source: EntPonElement.remark
+    labelOrigin: metadata
+  ic::PON_OLT::sn:
+    source: EntPonElement.sn
+    labelOrigin: metadata
+  ic::PON_OLT::tenant_id:
+    source: EntPonElement.tenantId
+    labelOrigin: metadata
+  ic::PON_OLT::version:
+    source: EntPonElement.version
+    labelOrigin: metadata
+  ic::PON_OLT::pon_olt_class:
+    source: EntPonElement.classification
+    labelOrigin: metadata
+  ic::PON_OLT::admin_state:
+    source: EntPonElement.adminState
+    labelOrigin: metadata
+  ic::PON_OLT::unified_status:
+    source: EntPonElement.unifiedStatus
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::onu_receive_usage_sample:
+    source: PonDeviceOnuKPI.ifInBandRate
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::res_id:
+    source: PonDeviceOnuKPI.resId
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::cpu_usage:
+    source: PonDeviceOnuKPI.cpuUsage
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::down_bip_error:
+    source: PonDeviceOnuKPI.downBipError
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::hw_gpon_ont_optics_olt_rx_ont_power:
+    source: PonDeviceOnuKPI.hwGponOntOpticsOltRxOntPower
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::if_hc_in_octets_speed:
+    source: PonDeviceOnuKPI.ifHCInOctetsSpeed
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::if_hc_out_octets_speed:
+    source: PonDeviceOnuKPI.ifHCOutOctetsSpeed
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::if_out_band_rate:
+    source: PonDeviceOnuKPI.ifOutBandRate
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::mem_usage:
+    source: PonDeviceOnuKPI.memUsage
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::onu_hw_optics_rx_power:
+    source: PonDeviceOnuKPI.onuHwOpticsRxPower
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::onu_hw_optics_tx_power:
+    source: PonDeviceOnuKPI.onuHwOpticsTxPower
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::onu_hw_optics_temperature:
+    source: PonDeviceOnuKPI.onuhwOpticsTemperature
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::parent_id:
+    source: PonDeviceOnuKPI.parentId
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::project_id:
+    source: PonDeviceOnuKPI.projectId
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::temperature:
+    source: PonDeviceOnuKPI.temperature
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::tenant_id:
+    source: PonDeviceOnuKPI.tenantId
+    labelOrigin: metadata
+  ic::PON_ONU_KPI::onu_kpi_ts:
+    source: PonDeviceOnuKPI.ts
+    labelOrigin: metadata
+  ic::PON_PORT_KPI::pon_port_receive_sample:
+    source: PonDevicePonPortKPI.ifInBandRate
+    labelOrigin: metadata
+  ic::PON_PORT_KPI::parent_id:
+    source: PonDevicePonPortKPI.parentId
+    labelOrigin: metadata
+  ic::PON_PORT_KPI::port_name:
+    source: PonDevicePonPortKPI.portName
+    labelOrigin: metadata
+  ic::PON_PORT_KPI::res_id:
+    source: PonDevicePonPortKPI.resId
+    labelOrigin: metadata
+  ic::PON_PORT_KPI::hw_optics_temperature:
+    source: PonDevicePonPortKPI.hwOpticsTemperature
+    labelOrigin: metadata
+  ic::PON_PORT_KPI::if_hc_in_octets_speed:
+    source: PonDevicePonPortKPI.ifHCInOctetsSpeed
+    labelOrigin: metadata
+  ic::PON_PORT_KPI::if_hc_out_octets_speed:
+    source: PonDevicePonPortKPI.ifHCOutOctetsSpeed
+    labelOrigin: metadata
+  ic::PON_PORT_KPI::if_out_band_rate:
+    source: PonDevicePonPortKPI.ifOutBandRate
+    labelOrigin: metadata
+  ic::PON_PORT_KPI::onu_hw_optics_tx_power:
+    source: PonDevicePonPortKPI.onuHwOpticsTxPower
+    labelOrigin: metadata
+  ic::PON_PORT_KPI::project_id:
+    source: PonDevicePonPortKPI.projectId
+    labelOrigin: metadata
+  ic::PON_PORT_KPI::tenant_id:
+    source: PonDevicePonPortKPI.tenantId
+    labelOrigin: metadata
+  ic::PON_PORT_KPI::pon_port_kpi_ts:
+    source: PonDevicePonPortKPI.ts
+    labelOrigin: metadata
+  ic::AP_RADIO_SSID_KPI::ap_ssid_connected_terminals_raw:
+    source: NetworkApRadioSsidKPI.connectedTerminals
+    labelOrigin: metadata
+  ic::AP_RADIO_SSID_KPI::parent_id:
+    source: NetworkApRadioSsidKPI.parentId
+    labelOrigin: metadata
+  ic::AP_RADIO_SSID_KPI::ap_ssid_id:
+    source: NetworkApRadioSsidKPI.resId
+    labelOrigin: metadata
+  ic::AP_RADIO_SSID_KPI::hw_ssid_airport_recv_bytes:
+    source: NetworkApRadioSsidKPI.hwSsidAirportRecvBytes
+    labelOrigin: metadata
+  ic::AP_RADIO_SSID_KPI::hw_ssid_airport_transmit_bytes:
+    source: NetworkApRadioSsidKPI.hwSsidAirportTransmitBytes
+    labelOrigin: metadata
+  ic::AP_RADIO_SSID_KPI::project_id:
+    source: NetworkApRadioSsidKPI.projectId
+    labelOrigin: metadata
+  ic::AP_RADIO_SSID_KPI::ssid_name:
+    source: NetworkApRadioSsidKPI.ssidName
+    labelOrigin: metadata
+  ic::AP_RADIO_SSID_KPI::tenant_id:
+    source: NetworkApRadioSsidKPI.tenantId
+    labelOrigin: metadata
+  ic::AP_RADIO_SSID_KPI::ap_ssid_sample_time:
+    source: NetworkApRadioSsidKPI.ts
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE_KPI::device_cpu_sample:
+    source: NetworkDeviceKPI.cpuUsage
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE_KPI::device_memory_sample:
+    source: NetworkDeviceKPI.memUsage
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE_KPI::device_kpi_res_id:
+    source: NetworkDeviceKPI.resId
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE_KPI::device_name:
+    source: NetworkDeviceKPI.deviceName
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE_KPI::parent_id:
+    source: NetworkDeviceKPI.parentId
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE_KPI::project_id:
+    source: NetworkDeviceKPI.projectId
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE_KPI::device_kpi_tenant_id:
+    source: NetworkDeviceKPI.tenantId
+    labelOrigin: metadata
+  ic::NETWORK_DEVICE_KPI::device_kpi_ts_raw:
+    source: NetworkDeviceKPI.ts
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::alarm_name:
+    source: T_CURRENT_ALARM.ALARMNAME
+    labelOrigin: model
+  ic::CURRENT_ALARM::arrive_utc:
+    source: T_CURRENT_ALARM.ARRIVEUTC
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::alarm_csn:
+    source: T_CURRENT_ALARM.CSN
+    labelOrigin: model
+  ic::CURRENT_ALARM::occur_time:
+    source: T_CURRENT_ALARM.OCCURTIME
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::alarm_occur_utc_raw:
+    source: T_CURRENT_ALARM.OCCURUTC
+    labelOrigin: model
+  ic::CURRENT_ALARM::res_id:
+    source: T_CURRENT_ALARM.MEDN
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::ack_user:
+    source: T_CURRENT_ALARM.ACKUSER
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::ack_utc:
+    source: T_CURRENT_ALARM.ACKUTC
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::additional_information:
+    source: T_CURRENT_ALARM.ADDITIONALINFORMATION
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::affected_service:
+    source: T_CURRENT_ALARM.AFFECTEDSERVICE
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::clear_time:
+    source: T_CURRENT_ALARM.CLEARTIME
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::clear_user:
+    source: T_CURRENT_ALARM.CLEARUSER
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::clear_utc:
+    source: T_CURRENT_ALARM.CLEARUTC
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::comment:
+    source: T_CURRENT_ALARM.COMMENT
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::comment_user:
+    source: T_CURRENT_ALARM.COMMENTUSER
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::comment_utc:
+    source: T_CURRENT_ALARM.COMMENTUTC
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::domain:
+    source: T_CURRENT_ALARM.DOMAIN
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::identifier:
+    source: T_CURRENT_ALARM.IDENTIFIER
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::latest_occur_time:
+    source: T_CURRENT_ALARM.LATESTOCCURTIME
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::latest_occur_utc:
+    source: T_CURRENT_ALARM.LATESTOCCURUTC
+    labelOrigin: model
+  ic::CURRENT_ALARM::location:
+    source: T_CURRENT_ALARM.LOCATION
+    labelOrigin: model
+  ic::CURRENT_ALARM::resource_kind_raw:
+    source: T_CURRENT_ALARM.MECATEGORY
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::alarm_source_name:
+    source: T_CURRENT_ALARM.MENAME
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::resource_type_raw:
+    source: T_CURRENT_ALARM.METYPE
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::moc:
+    source: T_CURRENT_ALARM.MOC
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::modn:
+    source: T_CURRENT_ALARM.MODN
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::moi:
+    source: T_CURRENT_ALARM.MOI
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::managed_object_name:
+    source: T_CURRENT_ALARM.MONAME
+    labelOrigin: model
+  ic::CURRENT_ALARM::origin_system_name:
+    source: T_CURRENT_ALARM.ORIGINSYSTEMNAME
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::origin_system_type_raw:
+    source: T_CURRENT_ALARM.ORIGINSYSTEMTYPE
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::probable_cause:
+    source: T_CURRENT_ALARM.PROBABLECAUSE
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::product_name:
+    source: T_CURRENT_ALARM.PRODUCTNAME
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::region:
+    source: T_CURRENT_ALARM.REGION
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::sub_csn:
+    source: T_CURRENT_ALARM.SUBCSN
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::tenant:
+    source: T_CURRENT_ALARM.TENANT
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::version:
+    source: T_CURRENT_ALARM.VERSION
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::strext13:
+    source: T_CURRENT_ALARM.STREXT13
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::alarm_tenant_id:
+    source: T_CURRENT_ALARM.TENANTID
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::alarm_change_flag:
+    source: T_CURRENT_ALARM.CHANGEFLAG
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::alarm_cleared:
+    source: T_CURRENT_ALARM.CLEARED
+    labelOrigin: model
+  ic::CURRENT_ALARM::alarm_severity:
+    source: T_CURRENT_ALARM.SEVERITY
+    labelOrigin: model
+  ic::CURRENT_ALARM::acked:
+    source: T_CURRENT_ALARM.ACKED
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::clear_category:
+    source: T_CURRENT_ALARM.CLEARCATEGORY
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::event_type:
+    source: T_CURRENT_ALARM.EVENTTYPE
+    labelOrigin: metadata
+  ic::CURRENT_ALARM::resource_kind:
+    source: T_CURRENT_ALARM.MECATEGORY
+    labelOrigin: model
+  ic::PHYSICAL_LINK::physical_link_a_ne_ip:
+    source: EnterprisePhysicalLink.aNeIp
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::physical_link_a_ne_name:
+    source: EnterprisePhysicalLink.aNeName
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::a_ne_res_id:
+    source: EnterprisePhysicalLink.aNeResId
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::physical_link_a_port_ip:
+    source: EnterprisePhysicalLink.aPortIp
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::physical_link_id:
+    source: EnterprisePhysicalLink.id
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::physical_link_name:
+    source: EnterprisePhysicalLink.name
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::a_end_me:
+    source: EnterprisePhysicalLink.aEndME
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::a_port_alias:
+    source: EnterprisePhysicalLink.aPortAlias
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::a_port_dn:
+    source: EnterprisePhysicalLink.aPortDn
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::a_port_name:
+    source: EnterprisePhysicalLink.aPortName
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::alias:
+    source: EnterprisePhysicalLink.alias
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::create_time:
+    source: EnterprisePhysicalLink.createTime
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::project_id:
+    source: EnterprisePhysicalLink.projectId
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::speed:
+    source: EnterprisePhysicalLink.speed
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::z_end_me:
+    source: EnterprisePhysicalLink.zEndME
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::z_ne_ip:
+    source: EnterprisePhysicalLink.zNeIp
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::z_port_alias:
+    source: EnterprisePhysicalLink.zPortAlias
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::z_port_dn:
+    source: EnterprisePhysicalLink.zPortDn
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::z_port_ip:
+    source: EnterprisePhysicalLink.zPortIp
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::tenant_id:
+    source: EnterprisePhysicalLink.tenantId
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::physical_link_z_ne_name:
+    source: EnterprisePhysicalLink.zNeName
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::z_ne_res_id:
+    source: EnterprisePhysicalLink.zNeResId
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::physical_link_z_port_name:
+    source: EnterprisePhysicalLink.zPortName
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::physical_link_direction:
+    source: EnterprisePhysicalLink.direction
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::physical_link_status:
+    source: EnterprisePhysicalLink.linkStatus
+    labelOrigin: metadata
+  ic::PHYSICAL_LINK::physical_link_type:
+    source: EnterprisePhysicalLink.linkType
+    labelOrigin: metadata
+  ic::COLLABORATION_DEVICE::create_time:
+    source: EntCollaborationElement.createTime
+    labelOrigin: metadata
+  ic::COLLABORATION_DEVICE::id:
+    source: EntCollaborationElement.id
+    labelOrigin: metadata
+  ic::COLLABORATION_DEVICE::ip_address:
+    source: EntCollaborationElement.ipAddress
+    labelOrigin: metadata
+  ic::COLLABORATION_DEVICE::mac:
+    source: EntCollaborationElement.mac
+    labelOrigin: metadata
+  ic::COLLABORATION_DEVICE::name:
+    source: EntCollaborationElement.name
+    labelOrigin: metadata
+  ic::COLLABORATION_DEVICE::parent_res_id:
+    source: EntCollaborationElement.parentResId
+    labelOrigin: metadata
+  ic::COLLABORATION_DEVICE::product_name:
+    source: EntCollaborationElement.productName
+    labelOrigin: metadata
+  ic::COLLABORATION_DEVICE::project_id:
+    source: EntCollaborationElement.projectId
+    labelOrigin: metadata
+  ic::COLLABORATION_DEVICE::remark:
+    source: EntCollaborationElement.remark
+    labelOrigin: metadata
+  ic::COLLABORATION_DEVICE::tenant_id:
+    source: EntCollaborationElement.tenantId
+    labelOrigin: metadata
+  ic::COLLABORATION_DEVICE::version:
+    source: EntCollaborationElement.version
+    labelOrigin: metadata
+  ic::COLLABORATION_DEVICE::classification:
+    source: EntCollaborationElement.classification
+    labelOrigin: metadata
+  ic::COLLABORATION_DEVICE::unified_status:
+    source: EntCollaborationElement.unifiedStatus
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::access_device_id:
+    source: EntTerminalElement.accessDeviceId
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::access_if_name:
+    source: EntTerminalElement.accessIfName
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::block_time:
+    source: EntTerminalElement.blockTime
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::ip:
+    source: EntTerminalElement.ip
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::ipv6:
+    source: EntTerminalElement.ipv6
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::is_blocked:
+    source: EntTerminalElement.isBlocked
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::mac:
+    source: EntTerminalElement.mac
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::model:
+    source: EntTerminalElement.model
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::name:
+    source: EntTerminalElement.name
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::os_name:
+    source: EntTerminalElement.osName
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::project_id:
+    source: EntTerminalElement.projectId
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::remark:
+    source: EntTerminalElement.remark
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::res_id:
+    source: EntTerminalElement.resId
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::serial_number:
+    source: EntTerminalElement.serialNumber
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::site_id:
+    source: EntTerminalElement.siteId
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::tenant_id:
+    source: EntTerminalElement.tenantId
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::unauthorized:
+    source: EntTerminalElement.unauthorized
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::vendor:
+    source: EntTerminalElement.vendor
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::vlan_id:
+    source: EntTerminalElement.vlanId
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::block_status:
+    source: EntTerminalElement.blockStatus
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::priority:
+    source: EntTerminalElement.priority
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::source:
+    source: EntTerminalElement.source
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::status:
+    source: EntTerminalElement.status
+    labelOrigin: metadata
+  ic::TERMINAL_DEVICE::type:
+    source: EntTerminalElement.type
+    labelOrigin: metadata
+  ic::NETWORK_OPTICAL_MODULE::if_name:
+    source: EnterpriseOpticalModule.ifName
+    labelOrigin: metadata
+  ic::NETWORK_OPTICAL_MODULE::ne_res_id:
+    source: EnterpriseOpticalModule.neResId
+    labelOrigin: metadata
+  ic::NETWORK_OPTICAL_MODULE::project_id:
+    source: EnterpriseOpticalModule.projectId
+    labelOrigin: metadata
+  ic::NETWORK_OPTICAL_MODULE::network_optical_module_tenant_id:
+    source: EnterpriseOpticalModule.tenantId
+    labelOrigin: metadata
+  ic::NETWORK_OPTICAL_MODULE::vendor_name:
+    source: EnterpriseOpticalModule.vendorName
+    labelOrigin: metadata
+  ic::NETWORK_OPTICAL_MODULE::vendor_pn:
+    source: EnterpriseOpticalModule.vendorPn
+    labelOrigin: metadata
+  ic::NETWORK_OPTICAL_MODULE::vendor_sn:
+    source: EnterpriseOpticalModule.vendorSn
+    labelOrigin: metadata
+  ic::NETWORK_OPTICAL_MODULE::version:
+    source: EnterpriseOpticalModule.version
+    labelOrigin: metadata
+  ic::FC_SWITCH::belong_series:
+    source: FCSwitchDevice.belongSeries
+    labelOrigin: metadata
+  ic::FC_SWITCH::create_time:
+    source: FCSwitchDevice.createTime
+    labelOrigin: metadata
+  ic::FC_SWITCH::domain_id:
+    source: FCSwitchDevice.domainId
+    labelOrigin: metadata
+  ic::FC_SWITCH::fabric_wwn:
+    source: FCSwitchDevice.fabricWwn
+    labelOrigin: metadata
+  ic::FC_SWITCH::hot_patch_version:
+    source: FCSwitchDevice.hotPatchVersion
+    labelOrigin: metadata
+  ic::FC_SWITCH::id:
+    source: FCSwitchDevice.id
+    labelOrigin: metadata
+  ic::FC_SWITCH::ip_address:
+    source: FCSwitchDevice.ipAddress
+    labelOrigin: metadata
+  ic::FC_SWITCH::location:
+    source: FCSwitchDevice.location
+    labelOrigin: metadata
+  ic::FC_SWITCH::mac:
+    source: FCSwitchDevice.mac
+    labelOrigin: metadata
+  ic::FC_SWITCH::manufacturer:
+    source: FCSwitchDevice.manufacturer
+    labelOrigin: metadata
+  ic::FC_SWITCH::name:
+    source: FCSwitchDevice.name
+    labelOrigin: metadata
+  ic::FC_SWITCH::native_id:
+    source: FCSwitchDevice.nativeId
+    labelOrigin: metadata
+  ic::FC_SWITCH::ne_os_version:
+    source: FCSwitchDevice.neOsVersion
+    labelOrigin: metadata
+  ic::FC_SWITCH::parent_res_id:
+    source: FCSwitchDevice.parentResId
+    labelOrigin: metadata
+  ic::FC_SWITCH::port_num:
+    source: FCSwitchDevice.portNum
+    labelOrigin: metadata
+  ic::FC_SWITCH::product_model:
+    source: FCSwitchDevice.productmodel
+    labelOrigin: metadata
+  ic::FC_SWITCH::project_id:
+    source: FCSwitchDevice.projectId
+    labelOrigin: metadata
+  ic::FC_SWITCH::region_id:
+    source: FCSwitchDevice.regionId
+    labelOrigin: metadata
+  ic::FC_SWITCH::sn:
+    source: FCSwitchDevice.sn
+    labelOrigin: metadata
+  ic::FC_SWITCH::tenant_id:
+    source: FCSwitchDevice.tenantId
+    labelOrigin: metadata
+  ic::FC_SWITCH::total_capacity:
+    source: FCSwitchDevice.totalCapacity
+    labelOrigin: metadata
+  ic::FC_SWITCH::total_storage_pool_capacity:
+    source: FCSwitchDevice.totalStoragePoolCapacity
+    labelOrigin: metadata
+  ic::FC_SWITCH::un_used_capacity:
+    source: FCSwitchDevice.unUsedCapacity
+    labelOrigin: metadata
+  ic::FC_SWITCH::used_capacity:
+    source: FCSwitchDevice.usedCapacity
+    labelOrigin: metadata
+  ic::FC_SWITCH::used_capacity_rate:
+    source: FCSwitchDevice.usedCapacityRate
+    labelOrigin: metadata
+  ic::FC_SWITCH::version:
+    source: FCSwitchDevice.version
+    labelOrigin: metadata
+  ic::FC_SWITCH::virtual_fabric_id:
+    source: FCSwitchDevice.virtualFabricId
+    labelOrigin: metadata
+  ic::FC_SWITCH::wwn:
+    source: FCSwitchDevice.wwn
+    labelOrigin: metadata
+  ic::FC_SWITCH::unified_status:
+    source: FCSwitchDevice.unifiedStatus
+    labelOrigin: metadata
+  ic::NETWORK_AP_KPI::hw_ap_up_port_per:
+    source: NetworkAPKPI.hwAPUpPortPER
+    labelOrigin: metadata
+  ic::NETWORK_AP_KPI::hw_ap_eth_port_down_rate:
+    source: NetworkAPKPI.hwApEthportDownRate
+    labelOrigin: metadata
+  ic::NETWORK_AP_KPI::hw_ap_eth_port_up_rate:
+    source: NetworkAPKPI.hwApEthportUpRate
+    labelOrigin: metadata
+  ic::NETWORK_AP_KPI::hw_curr_ass_station_count:
+    source: NetworkAPKPI.hwCurrAssStationCount
+    labelOrigin: metadata
+  ic::NETWORK_AP_KPI::parent_id:
+    source: NetworkAPKPI.parentId
+    labelOrigin: metadata
+  ic::NETWORK_AP_KPI::project_id:
+    source: NetworkAPKPI.projectId
+    labelOrigin: metadata
+  ic::NETWORK_AP_KPI::res_id:
+    source: NetworkAPKPI.resId
+    labelOrigin: metadata
+  ic::NETWORK_AP_KPI::tenant_id:
+    source: NetworkAPKPI.tenantId
+    labelOrigin: metadata
+  ic::NETWORK_AP_KPI::ts:
+    source: NetworkAPKPI.ts
+    labelOrigin: metadata
+  ic::NETWORK_AP_RADIO_KPI::channel:
+    source: NetworkApRadioKPI.channel
+    labelOrigin: metadata
+  ic::NETWORK_AP_RADIO_KPI::hw_radio_ch_utilization_rate:
+    source: NetworkApRadioKPI.hwRadioChUtilizationRate
+    labelOrigin: metadata
+  ic::NETWORK_AP_RADIO_KPI::hw_radio_noise:
+    source: NetworkApRadioKPI.hwRadioNoise
+    labelOrigin: metadata
+  ic::NETWORK_AP_RADIO_KPI::hw_wlan_radio_retry_frames_rate:
+    source: NetworkApRadioKPI.hwWlanRadioRetryFramesRate
+    labelOrigin: metadata
+  ic::NETWORK_AP_RADIO_KPI::parent_id:
+    source: NetworkApRadioKPI.parentId
+    labelOrigin: metadata
+  ic::NETWORK_AP_RADIO_KPI::project_id:
+    source: NetworkApRadioKPI.projectId
+    labelOrigin: metadata
+  ic::NETWORK_AP_RADIO_KPI::radio_name:
+    source: NetworkApRadioKPI.radioName
+    labelOrigin: metadata
+  ic::NETWORK_AP_RADIO_KPI::res_id:
+    source: NetworkApRadioKPI.resId
+    labelOrigin: metadata
+  ic::NETWORK_AP_RADIO_KPI::tenant_id:
+    source: NetworkApRadioKPI.tenantId
+    labelOrigin: metadata
+  ic::NETWORK_AP_RADIO_KPI::ts:
+    source: NetworkApRadioKPI.ts
+    labelOrigin: metadata
+  ic::NETWORK_AP_RADIO_KPI::frequency:
+    source: NetworkApRadioKPI.frequency
+    labelOrigin: metadata
+  ic::NETWORK_BOARD_KPI::cpu_usage:
+    source: NetworkDeviceBoardKPI.cpuUsage
+    labelOrigin: metadata
+  ic::NETWORK_BOARD_KPI::hw_entity_temperature:
+    source: NetworkDeviceBoardKPI.hwEntityTemperature
+    labelOrigin: metadata
+  ic::NETWORK_BOARD_KPI::mem_usage:
+    source: NetworkDeviceBoardKPI.memUsage
+    labelOrigin: metadata
+  ic::NETWORK_BOARD_KPI::parent_id:
+    source: NetworkDeviceBoardKPI.parentId
+    labelOrigin: metadata
+  ic::NETWORK_BOARD_KPI::project_id:
+    source: NetworkDeviceBoardKPI.projectId
+    labelOrigin: metadata
+  ic::NETWORK_BOARD_KPI::res_id:
+    source: NetworkDeviceBoardKPI.resId
+    labelOrigin: metadata
+  ic::NETWORK_BOARD_KPI::tenant_id:
+    source: NetworkDeviceBoardKPI.tenantId
+    labelOrigin: metadata
+  ic::NETWORK_BOARD_KPI::ts:
+    source: NetworkDeviceBoardKPI.ts
+    labelOrigin: metadata
+  ic::NETWORK_ONLINE_KPI::online_rate:
+    source: DeviceOnlineKPI.onlineRate
+    labelOrigin: metadata
+  ic::NETWORK_ONLINE_KPI::online_rate_effective_count:
+    source: DeviceOnlineKPI.onlineRateEffcnt
+    labelOrigin: metadata
+  ic::NETWORK_ONLINE_KPI::parent_id:
+    source: DeviceOnlineKPI.parentId
+    labelOrigin: metadata
+  ic::NETWORK_ONLINE_KPI::project_id:
+    source: DeviceOnlineKPI.projectId
+    labelOrigin: metadata
+  ic::NETWORK_ONLINE_KPI::res_id:
+    source: DeviceOnlineKPI.resId
+    labelOrigin: metadata
+  ic::NETWORK_ONLINE_KPI::tenant_id:
+    source: DeviceOnlineKPI.tenantId
+    labelOrigin: metadata
+  ic::NETWORK_ONLINE_KPI::ts:
+    source: DeviceOnlineKPI.ts
+    labelOrigin: metadata
+  ic::SERVER_DISK::capacity:
+    source: PhysicalServerDisk.capacity
+    labelOrigin: metadata
+  ic::SERVER_DISK::id:
+    source: PhysicalServerDisk.id
+    labelOrigin: metadata
+  ic::SERVER_DISK::manufacturer:
+    source: PhysicalServerDisk.manufacturer
+    labelOrigin: metadata
+  ic::SERVER_DISK::model:
+    source: PhysicalServerDisk.model
+    labelOrigin: metadata
+  ic::SERVER_DISK::name:
+    source: PhysicalServerDisk.name
+    labelOrigin: metadata
+  ic::SERVER_DISK::parent_res_id:
+    source: PhysicalServerDisk.parentResId
+    labelOrigin: metadata
+  ic::SERVER_DISK::project_id:
+    source: PhysicalServerDisk.projectId
+    labelOrigin: metadata
+  ic::SERVER_DISK::remaining_lifespan:
+    source: PhysicalServerDisk.remainingLifespan
+    labelOrigin: metadata
+  ic::SERVER_DISK::serial_number:
+    source: PhysicalServerDisk.serialNumber
+    labelOrigin: metadata
+  ic::SERVER_DISK::tenant_id:
+    source: PhysicalServerDisk.tenantId
+    labelOrigin: metadata
+  ic::SERVER_DISK::interface_type:
+    source: PhysicalServerDisk.interfaceType
+    labelOrigin: metadata
+  ic::SERVER_DISK::media_type:
+    source: PhysicalServerDisk.mediaType
+    labelOrigin: metadata
+  ic::SERVER_DISK::unified_health_status:
+    source: PhysicalServerDisk.unifiedHealthStatus
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::card_manufacturer:
+    source: PhysicalServerNetworkAdapter.cardManufacturer
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::card_model:
+    source: PhysicalServerNetworkAdapter.cardModel
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::create_time:
+    source: PhysicalServerNetworkAdapter.createTime
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::driver_name:
+    source: PhysicalServerNetworkAdapter.driverName
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::driver_version:
+    source: PhysicalServerNetworkAdapter.driverVersion
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::id:
+    source: PhysicalServerNetworkAdapter.id
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::model:
+    source: PhysicalServerNetworkAdapter.model
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::name:
+    source: PhysicalServerNetworkAdapter.name
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::native_id:
+    source: PhysicalServerNetworkAdapter.nativeId
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::parent_res_id:
+    source: PhysicalServerNetworkAdapter.parentResId
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::position:
+    source: PhysicalServerNetworkAdapter.position
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::project_id:
+    source: PhysicalServerNetworkAdapter.projectId
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::tenant_id:
+    source: PhysicalServerNetworkAdapter.tenantId
+    labelOrigin: metadata
+  ic::SERVER_NETWORK_ADAPTER::health_state:
+    source: PhysicalServerNetworkAdapter.healthState
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::admin_status:
+    source: PhysicalServerOpticalModule.adminStatus
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::card_res_id:
+    source: PhysicalServerOpticalModule.cardResId
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::channel_num:
+    source: PhysicalServerOpticalModule.channelNum
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::id:
+    source: PhysicalServerOpticalModule.id
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::if_name:
+    source: PhysicalServerOpticalModule.ifName
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::ne_res_id:
+    source: PhysicalServerOpticalModule.neResId
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::part_number:
+    source: PhysicalServerOpticalModule.partNumber
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::port_res_id:
+    source: PhysicalServerOpticalModule.portResId
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::project_id:
+    source: PhysicalServerOpticalModule.projectId
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::serial_number:
+    source: PhysicalServerOpticalModule.serialNumber
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::tenant_id:
+    source: PhysicalServerOpticalModule.tenantId
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::trans_type_raw:
+    source: PhysicalServerOpticalModule.transType
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::vendor_name:
+    source: PhysicalServerOpticalModule.vendorName
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::vendor_sn:
+    source: PhysicalServerOpticalModule.vendorSn
+    labelOrigin: metadata
+  ic::SERVER_OPTICAL_MODULE::oper_status:
+    source: PhysicalServerOpticalModule.operStatus
+    labelOrigin: metadata
+  ic::SERVER_PORT::card_res_id:
+    source: PhysicalServerPort.cardResId
+    labelOrigin: metadata
+  ic::SERVER_PORT::id:
+    source: PhysicalServerPort.id
+    labelOrigin: metadata
+  ic::SERVER_PORT::mac_address:
+    source: PhysicalServerPort.macAddress
+    labelOrigin: metadata
+  ic::SERVER_PORT::name:
+    source: PhysicalServerPort.name
+    labelOrigin: metadata
+  ic::SERVER_PORT::parent_res_id:
+    source: PhysicalServerPort.parentResId
+    labelOrigin: metadata
+  ic::SERVER_PORT::project_id:
+    source: PhysicalServerPort.projectId
+    labelOrigin: metadata
+  ic::SERVER_PORT::tenant_id:
+    source: PhysicalServerPort.tenantId
+    labelOrigin: metadata
+  ic::SERVER_PORT::link_status:
+    source: PhysicalServerPort.linkStatus
+    labelOrigin: metadata
+  ic::SERVER_PORT::port_type:
+    source: PhysicalServerPort.portType
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::frequency_raw:
+    source: PhysicalServerProcessor.frequency
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::id:
+    source: PhysicalServerProcessor.id
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::manufacturer:
+    source: PhysicalServerProcessor.manufacturer
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::model:
+    source: PhysicalServerProcessor.model
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::name:
+    source: PhysicalServerProcessor.name
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::parent_res_id:
+    source: PhysicalServerProcessor.parentResId
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::processor_id:
+    source: PhysicalServerProcessor.processorId
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::processor_type_raw:
+    source: PhysicalServerProcessor.processorType
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::project_id:
+    source: PhysicalServerProcessor.projectId
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::serial_number:
+    source: PhysicalServerProcessor.serialNumber
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::slot_id:
+    source: PhysicalServerProcessor.slotId
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::tenant_id:
+    source: PhysicalServerProcessor.tenantId
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::admin_status:
+    source: PhysicalServerProcessor.adminStatus
+    labelOrigin: metadata
+  ic::SERVER_PROCESSOR::oper_status:
+    source: PhysicalServerProcessor.operStatus
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::hw_optics_rx_power:
+    source: PonDeviceEthernetPortKPI.hwOpticsRxPower
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::hw_optics_tx_power:
+    source: PonDeviceEthernetPortKPI.hwOpticsTxPower
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::if_hc_in_octets:
+    source: PonDeviceEthernetPortKPI.ifHCInOctets
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::if_hc_in_octets_speed:
+    source: PonDeviceEthernetPortKPI.ifHCInOctetsSpeed
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::if_hc_out_octets:
+    source: PonDeviceEthernetPortKPI.ifHCOutOctets
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::if_hc_out_octets_speed:
+    source: PonDeviceEthernetPortKPI.ifHCOutOctetsSpeed
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::if_in_band_rate:
+    source: PonDeviceEthernetPortKPI.ifInBandRate
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::if_out_band_rate:
+    source: PonDeviceEthernetPortKPI.ifOutBandRate
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::parent_id:
+    source: PonDeviceEthernetPortKPI.parentId
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::port_name:
+    source: PonDeviceEthernetPortKPI.portName
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::project_id:
+    source: PonDeviceEthernetPortKPI.projectId
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::res_id:
+    source: PonDeviceEthernetPortKPI.resId
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::tenant_id:
+    source: PonDeviceEthernetPortKPI.tenantId
+    labelOrigin: metadata
+  ic::PON_ETHERNET_PORT_KPI::ts:
+    source: PonDeviceEthernetPortKPI.ts
+    labelOrigin: metadata
+  ic::PON_DEVICE_KPI::cpu_usage:
+    source: PonDeviceKPI.cpuUsage
+    labelOrigin: metadata
+  ic::PON_DEVICE_KPI::mem_usage:
+    source: PonDeviceKPI.memUsage
+    labelOrigin: metadata
+  ic::PON_DEVICE_KPI::ne_unreachable_rate:
+    source: PonDeviceKPI.neContrlableRate
+    labelOrigin: metadata
+  ic::PON_DEVICE_KPI::ne_ping_resp_time:
+    source: PonDeviceKPI.nePingRespTime
+    labelOrigin: metadata
+  ic::PON_DEVICE_KPI::parent_id:
+    source: PonDeviceKPI.parentId
+    labelOrigin: metadata
+  ic::PON_DEVICE_KPI::project_id:
+    source: PonDeviceKPI.projectId
+    labelOrigin: metadata
+  ic::PON_DEVICE_KPI::res_id:
+    source: PonDeviceKPI.resId
+    labelOrigin: metadata
+  ic::PON_DEVICE_KPI::tenant_id:
+    source: PonDeviceKPI.tenantId
+    labelOrigin: metadata
+  ic::PON_DEVICE_KPI::ts:
+    source: PonDeviceKPI.ts
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::backup_power_id:
+    source: SYS_BackupPower.backupPowerId
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::charge_times:
+    source: SYS_BackupPower.chargeTimes
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::controller_id:
+    source: SYS_BackupPower.controllerId
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::elec_label:
+    source: SYS_BackupPower.elecLabel
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::firmware_ver:
+    source: SYS_BackupPower.firmwareVer
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::id:
+    source: SYS_BackupPower.id
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::location:
+    source: SYS_BackupPower.location
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::manufactured_date:
+    source: SYS_BackupPower.manufacturedDate
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::name:
+    source: SYS_BackupPower.name
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::parent_id:
+    source: SYS_BackupPower.parentId
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::parent_res_id:
+    source: SYS_BackupPower.parentResId
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::project_id:
+    source: SYS_BackupPower.projectId
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::remain_life_days_raw:
+    source: SYS_BackupPower.remainLifeDays
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::sn:
+    source: SYS_BackupPower.sn
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::tenant_id:
+    source: SYS_BackupPower.tenantId
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::backup_power_type:
+    source: SYS_BackupPower.backupPowerType
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::health_status:
+    source: SYS_BackupPower.healthStatus
+    labelOrigin: metadata
+  ic::STORAGE_BACKUP_POWER::running_status:
+    source: SYS_BackupPower.runningStatus
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::board_type_raw:
+    source: SYS_Chassis.boardType
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::chassis_id:
+    source: SYS_Chassis.chassisId
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::cur_supply_mode_raw:
+    source: SYS_Chassis.curSupplyMode
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::height:
+    source: SYS_Chassis.height
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::id:
+    source: SYS_Chassis.id
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::mac_address:
+    source: SYS_Chassis.macAddress
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::model:
+    source: SYS_Chassis.model
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::name:
+    source: SYS_Chassis.name
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::ori_res_id:
+    source: SYS_Chassis.oriResId
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::parent_res_id:
+    source: SYS_Chassis.parentResId
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::project_id:
+    source: SYS_Chassis.projectId
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::slot:
+    source: SYS_Chassis.slot
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::sn:
+    source: SYS_Chassis.sn
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::system_supply_mode_raw:
+    source: SYS_Chassis.systemSupplyMode
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::temperature:
+    source: SYS_Chassis.temperature
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::tenant_id:
+    source: SYS_Chassis.tenantId
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::wwn:
+    source: SYS_Chassis.wwn
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::health_status:
+    source: SYS_Chassis.healthStatus
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::logic_type:
+    source: SYS_Chassis.logicType
+    labelOrigin: metadata
+  ic::STORAGE_CHASSIS::unified_running_status:
+    source: SYS_Chassis.unifiedRunningStatus
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::bar_code:
+    source: SYS_Controller.barCode
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::bom_id:
+    source: SYS_Controller.bomId
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::cpu_count:
+    source: SYS_Controller.cpuCount
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::create_time:
+    source: SYS_Controller.createTime
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::id:
+    source: SYS_Controller.id
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::location:
+    source: SYS_Controller.location
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::memory_size:
+    source: SYS_Controller.memorySize
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::model:
+    source: SYS_Controller.model
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::name:
+    source: SYS_Controller.name
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::ori_res_id:
+    source: SYS_Controller.oriResId
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::parent_id:
+    source: SYS_Controller.parentId
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::parent_res_id:
+    source: SYS_Controller.parentResId
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::soft_ver:
+    source: SYS_Controller.softVer
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::temperature:
+    source: SYS_Controller.temperature
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::tenant_id:
+    source: SYS_Controller.tenantId
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::health_status:
+    source: SYS_Controller.healthStatus
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::role:
+    source: SYS_Controller.role
+    labelOrigin: metadata
+  ic::STORAGE_CONTROLLER::running_status:
+    source: SYS_Controller.runningStatus
+    labelOrigin: metadata
+  ic::STORAGE_FAN::bar_code:
+    source: SYS_Fan.barCode
+    labelOrigin: metadata
+  ic::STORAGE_FAN::board_type_raw:
+    source: SYS_Fan.boardType
+    labelOrigin: metadata
+  ic::STORAGE_FAN::bom_id:
+    source: SYS_Fan.bomId
+    labelOrigin: metadata
+  ic::STORAGE_FAN::description:
+    source: SYS_Fan.description
+    labelOrigin: metadata
+  ic::STORAGE_FAN::elec_label:
+    source: SYS_Fan.elecLabel
+    labelOrigin: metadata
+  ic::STORAGE_FAN::id:
+    source: SYS_Fan.id
+    labelOrigin: metadata
+  ic::STORAGE_FAN::location:
+    source: SYS_Fan.location
+    labelOrigin: metadata
+  ic::STORAGE_FAN::name:
+    source: SYS_Fan.name
+    labelOrigin: metadata
+  ic::STORAGE_FAN::parent_res_id:
+    source: SYS_Fan.parentResId
+    labelOrigin: metadata
+  ic::STORAGE_FAN::project_id:
+    source: SYS_Fan.projectId
+    labelOrigin: metadata
+  ic::STORAGE_FAN::slot:
+    source: SYS_Fan.slot
+    labelOrigin: metadata
+  ic::STORAGE_FAN::tenant_id:
+    source: SYS_Fan.tenantId
+    labelOrigin: metadata
+  ic::STORAGE_FAN::type_raw:
+    source: SYS_Fan.type
+    labelOrigin: metadata
+  ic::STORAGE_FAN::run_level:
+    source: SYS_Fan.runLevel
+    labelOrigin: metadata
+  ic::STORAGE_FAN::running_status:
+    source: SYS_Fan.runningStatus
+    labelOrigin: metadata
+  ic::STORAGE_FAN::unified_health_status:
+    source: SYS_Fan.unifiedHealthStatus
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::bar_code:
+    source: SYS_PowerSupply.barCode
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::board_type_raw:
+    source: SYS_PowerSupply.boardType
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::bom_code:
+    source: SYS_PowerSupply.bomCode
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::description:
+    source: SYS_PowerSupply.description
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::elec_label:
+    source: SYS_PowerSupply.elecLabel
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::id:
+    source: SYS_PowerSupply.id
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::location:
+    source: SYS_PowerSupply.location
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::manufacturer:
+    source: SYS_PowerSupply.manufacturer
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::name:
+    source: SYS_PowerSupply.name
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::parent_res_id:
+    source: SYS_PowerSupply.parentResId
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::power_version:
+    source: SYS_PowerSupply.powerVersion
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::produce_date:
+    source: SYS_PowerSupply.produceDate
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::product_model:
+    source: SYS_PowerSupply.productModel
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::project_id:
+    source: SYS_PowerSupply.projectId
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::slot:
+    source: SYS_PowerSupply.slot
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::sn:
+    source: SYS_PowerSupply.sn
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::temperature:
+    source: SYS_PowerSupply.temperature
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::tenant_id:
+    source: SYS_PowerSupply.tenantId
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::power_mode:
+    source: SYS_PowerSupply.powerMode
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::power_type:
+    source: SYS_PowerSupply.powerType
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::running_status:
+    source: SYS_PowerSupply.runningStatus
+    labelOrigin: metadata
+  ic::STORAGE_POWER_SUPPLY::unified_health_status:
+    source: SYS_PowerSupply.unifiedHealthStatus
+    labelOrigin: metadata
+  ic::STORAGE_DISK::storage_disk_native_id:
+    source: SYS_StorageDisk.diskId
+    labelOrigin: metadata
+  ic::STORAGE_DISK::bar_code:
+    source: SYS_StorageDisk.barCode
+    labelOrigin: metadata
+  ic::STORAGE_DISK::bom_id:
+    source: SYS_StorageDisk.bomId
+    labelOrigin: metadata
+  ic::STORAGE_DISK::description:
+    source: SYS_StorageDisk.description
+    labelOrigin: metadata
+  ic::STORAGE_DISK::firmware:
+    source: SYS_StorageDisk.firmware
+    labelOrigin: metadata
+  ic::STORAGE_DISK::name:
+    source: SYS_StorageDisk.name
+    labelOrigin: metadata
+  ic::STORAGE_DISK::parent_res_id:
+    source: SYS_StorageDisk.parentResId
+    labelOrigin: metadata
+  ic::STORAGE_DISK::project_id:
+    source: SYS_StorageDisk.projectId
+    labelOrigin: metadata
+  ic::STORAGE_DISK::remain_life:
+    source: SYS_StorageDisk.remainLife
+    labelOrigin: metadata
+  ic::STORAGE_DISK::slot_number:
+    source: SYS_StorageDisk.slotNumber
+    labelOrigin: metadata
+  ic::STORAGE_DISK::sn:
+    source: SYS_StorageDisk.sn
+    labelOrigin: metadata
+  ic::STORAGE_DISK::speed:
+    source: SYS_StorageDisk.speed
+    labelOrigin: metadata
+  ic::STORAGE_DISK::tenant_id:
+    source: SYS_StorageDisk.tenantId
+    labelOrigin: metadata
+  ic::STORAGE_DISK::total_capacity:
+    source: SYS_StorageDisk.totalCapacity
+    labelOrigin: metadata
+  ic::STORAGE_DISK::vendor:
+    source: SYS_StorageDisk.vendor
+    labelOrigin: metadata
+  ic::STORAGE_DISK::virtual_disk:
+    source: SYS_StorageDisk.virtualDisk
+    labelOrigin: metadata
+  ic::STORAGE_DISK::wear_rate:
+    source: SYS_StorageDisk.wearRate
+    labelOrigin: metadata
+  ic::STORAGE_DISK::dev_role:
+    source: SYS_StorageDisk.devRole
+    labelOrigin: metadata
+  ic::STORAGE_DISK::disk_type:
+    source: SYS_StorageDisk.diskType
+    labelOrigin: metadata
+  ic::STORAGE_DISK::logical_type:
+    source: SYS_StorageDisk.logicalType
+    labelOrigin: metadata
+  ic::STORAGE_DISK::role:
+    source: SYS_StorageDisk.role
+    labelOrigin: metadata
+  ic::STORAGE_DISK::unified_health_status:
+    source: SYS_StorageDisk.unifiedHealthStatus
+    labelOrigin: metadata
+  ic::STORAGE_PORT::bandwidth:
+    source: SYS_StoragePort.bandwidth
+    labelOrigin: metadata
+  ic::STORAGE_PORT::bond_name:
+    source: SYS_StoragePort.bondName
+    labelOrigin: metadata
+  ic::STORAGE_PORT::firmware_version:
+    source: SYS_StoragePort.firmwareVersion
+    labelOrigin: metadata
+  ic::STORAGE_PORT::id:
+    source: SYS_StoragePort.id
+    labelOrigin: metadata
+  ic::STORAGE_PORT::ip_address:
+    source: SYS_StoragePort.ipAddress
+    labelOrigin: metadata
+  ic::STORAGE_PORT::ipv4_gateway:
+    source: SYS_StoragePort.ipv4Gateway
+    labelOrigin: metadata
+  ic::STORAGE_PORT::ipv4_mask:
+    source: SYS_StoragePort.ipv4Mask
+    labelOrigin: metadata
+  ic::STORAGE_PORT::ipv6_gateway:
+    source: SYS_StoragePort.ipv6Gateway
+    labelOrigin: metadata
+  ic::STORAGE_PORT::ipv6_mask:
+    source: SYS_StoragePort.ipv6Mask
+    labelOrigin: metadata
+  ic::STORAGE_PORT::location:
+    source: SYS_StoragePort.location
+    labelOrigin: metadata
+  ic::STORAGE_PORT::lost_sync:
+    source: SYS_StoragePort.lostSync
+    labelOrigin: metadata
+  ic::STORAGE_PORT::mac:
+    source: SYS_StoragePort.mac
+    labelOrigin: metadata
+  ic::STORAGE_PORT::max_speed:
+    source: SYS_StoragePort.maxSpeed
+    labelOrigin: metadata
+  ic::STORAGE_PORT::mgmt_ip:
+    source: SYS_StoragePort.mgmtIp
+    labelOrigin: metadata
+  ic::STORAGE_PORT::mgmt_ipv6:
+    source: SYS_StoragePort.mgmtIpv6
+    labelOrigin: metadata
+  ic::STORAGE_PORT::name:
+    source: SYS_StoragePort.name
+    labelOrigin: metadata
+  ic::STORAGE_PORT::parent_res_id:
+    source: SYS_StoragePort.parentResId
+    labelOrigin: metadata
+  ic::STORAGE_PORT::phy_slot_num:
+    source: SYS_StoragePort.phySlotNum
+    labelOrigin: metadata
+  ic::STORAGE_PORT::port_id:
+    source: SYS_StoragePort.portId
+    labelOrigin: metadata
+  ic::STORAGE_PORT::remote_node_wwn:
+    source: SYS_StoragePort.remoteNodeWwn
+    labelOrigin: metadata
+  ic::STORAGE_PORT::remote_port_wwn:
+    source: SYS_StoragePort.remotePortWwn
+    labelOrigin: metadata
+  ic::STORAGE_PORT::speed:
+    source: SYS_StoragePort.speed
+    labelOrigin: metadata
+  ic::STORAGE_PORT::tenant_id:
+    source: SYS_StoragePort.tenantId
+    labelOrigin: metadata
+  ic::STORAGE_PORT::wwn:
+    source: SYS_StoragePort.wwn
+    labelOrigin: metadata
+  ic::STORAGE_PORT::connect_status:
+    source: SYS_StoragePort.connectStatus
+    labelOrigin: metadata
+  ic::STORAGE_PORT::health_status:
+    source: SYS_StoragePort.healthStatus
+    labelOrigin: metadata
+  ic::STORAGE_PORT::logic_type:
+    source: SYS_StoragePort.logicType
+    labelOrigin: metadata
+  ic::STORAGE_PORT::port_type:
+    source: SYS_StoragePort.portType
+    labelOrigin: metadata
+  ic::STORAGE_PORT::running_status:
+    source: SYS_StoragePort.runningStatus
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE_KPI::cpu_usage:
+    source: StorageDeviceKPI.cpuusage
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE_KPI::memory_usage:
+    source: StorageDeviceKPI.memoryusage
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE_KPI::parent_id:
+    source: StorageDeviceKPI.parentId
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE_KPI::project_id:
+    source: StorageDeviceKPI.projectId
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE_KPI::res_id:
+    source: StorageDeviceKPI.resId
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE_KPI::tenant_id:
+    source: StorageDeviceKPI.tenantId
+    labelOrigin: metadata
+  ic::STORAGE_DEVICE_KPI::ts:
+    source: StorageDeviceKPI.ts
+    labelOrigin: metadata
+  ic::STORAGE_DISK_KPI::avg_read_io_size:
+    source: StorageHardDriveKPI.avgreadiosize
+    labelOrigin: metadata
+  ic::STORAGE_DISK_KPI::avg_write_io_size:
+    source: StorageHardDriveKPI.avgwriteiosize
+    labelOrigin: metadata
+  ic::STORAGE_DISK_KPI::parent_id:
+    source: StorageHardDriveKPI.parentId
+    labelOrigin: metadata
+  ic::STORAGE_DISK_KPI::project_id:
+    source: StorageHardDriveKPI.projectId
+    labelOrigin: metadata
+  ic::STORAGE_DISK_KPI::res_id:
+    source: StorageHardDriveKPI.resId
+    labelOrigin: metadata
+  ic::STORAGE_DISK_KPI::tenant_id:
+    source: StorageHardDriveKPI.tenantId
+    labelOrigin: metadata
+  ic::STORAGE_DISK_KPI::ts:
+    source: StorageHardDriveKPI.ts
+    labelOrigin: metadata
+  ic::STORAGE_DISK_KPI::utility:
+    source: StorageHardDriveKPI.utility
+    labelOrigin: metadata

@@ -1,0 +1,434 @@
+englishDrafts:
+- AlarmRecord
+- AlarmRecord.csn
+- AlarmRecord.cleared
+- AlarmRecord.clearUtc
+- AlarmRecord.clearCategory
+- AlarmRecord.acked
+- AlarmRecord.ackUtc
+- AlarmRecord.arriveUtc
+- AlarmRecord.latestOccurUtc
+- AlarmRecord.meDn
+- AlarmRecord.meName
+- AlarmRecord.meType
+- AlarmRecord.eventType
+- AlarmRecord.alarmId
+- AlarmRecord.alarmName
+- AlarmRecord.severity
+- AlarmRecord.probableCause
+- AlarmRecord.additionalInformation
+- AlarmRecord.nativeMeDn
+- AlarmRecord.moi
+- EntCollaborationElement_T_CURRENT_ALARM
+- EntCollaborationElement_V_TENANT
+- EntNetworkElementView_EnterpriseFrame
+- EntNetworkElement_EnterpriseFrame
+- EntNetworkElementView_EnterpriseNetworkLTP
+- EntNetworkElement_EnterpriseNetworkLTP
+- EntNetworkElementView_EnterpriseOpticalModule
+- EntNetworkElement_EnterpriseOpticalModule
+- EntNetworkElementView_EnterprisePhysicalLink_a
+- EntNetworkElementView_EnterprisePhysicalLink_z
+- EntNetworkElement_EnterprisePhysicalLink_a
+- EntNetworkElement_EnterprisePhysicalLink_z
+- EntNetworkElementView_EnterpriseSlot
+- EntNetworkElement_EnterpriseSlot
+- EntNetworkElementView_NetworkAPKPI
+- EntNetworkElement_NetworkAPKPI
+- EntNetworkElementView_NetworkApRadioKPI
+- EntNetworkElement_NetworkApRadioKPI
+- EntNetworkElementView_NetworkApRadioSsidKPI
+- EntNetworkElement_NetworkApRadioSsidKPI
+- EntNetworkElementView_NetworkDeviceKPI
+- EntNetworkElement_NetworkDeviceKPI
+- EntNetworkElementView_T_CURRENT_ALARM
+- EntNetworkElement_T_CURRENT_ALARM
+- EntNetworkElementView_V_SITE
+- EntNetworkElementView_V_TENANT
+- EntPonElementAssociationEntPonElement
+- EntPonElementAssociationEnterprisePhysicalLink_a
+- EntPonElementAssociationEnterprisePhysicalLink_z
+- EntPonElementAssociationPonDeviceEthernetPortKPI
+- EntPonElementAssociationPonDeviceKPI
+- EntPonElementAssociationPonDeviceOnuKPI
+- EntPonElementAssociationPonDevicePonPortKPI
+- EntPonElementAssociationT_CURRENT_ALARM
+- EntPonElementAssociationV_SITE
+- EntPonElementAssociation_V_TENANT
+- EntTerminalElement_EntNetworkElement
+- EntTerminalElement_EntNetworkElementView
+- EntTerminalElement_EntPonElement
+- EntTerminalElement_V_SITE
+- EntTerminalElement_V_TENANT
+- EnterpriseFrame_EnterpriseSlot
+- EnterpriseFrame_V_TENANT
+- EnterpriseNetworkLTP_EnterpriseOpticalModule
+- EnterpriseNetworkLTP_EnterprisePhysicalLink_a
+- EnterpriseNetworkLTP_EnterprisePhysicalLink_z
+- EnterpriseNetworkLTP_NetworkDeviceInterfaceKPI
+- EnterpriseNetworkLTP_V_TENANT
+- EnterpriseOpticalModule_V_TENANT
+- EnterpriseSlot_NetworkDeviceBoardKPI
+- EnterpriseSlot_V_TENANT
+- FCSwitchDevice_EnterprisePhysicalLink_a
+- FCSwitchDevice_EnterprisePhysicalLink_z
+- FCSwitchDevice_SYS_StoragePort
+- FCSwitchDevice_StorageDeviceKPI
+- FCSwitchDevice_T_CURRENT_ALARM
+- FCSwitchDevice_V_SITE
+- FCSwitchDevice_V_TENANT
+- HuaweiStorageDevice_EnterprisePhysicalLink_a
+- HuaweiStorageDevice_EnterprisePhysicalLink_z
+- HuaweiStorageDeviceAssociationSYS_BackupPower
+- HuaweiStorageDeviceCompositionSYS_Chassis
+- HuaweiStorageDeviceAssociationSYS_Controller
+- HuaweiStorageDeviceAssociationSYS_Fan
+- HuaweiStorageDeviceAssociationSYS_PowerSupply
+- HuaweiStorageDeviceAssociationSYS_StorageDisk
+- HuaweiStorageDeviceAssociationSYS_StoragePort
+- HuaweiStorageDeviceAssociationStorageDeviceKPI
+- HuaweiStorageDeviceAggregationT_CURRENT_ALARM
+- HuaweiStorageDeviceAssociationV_SITE
+- HuaweiStorageDeviceAssociation_V_TENANT
+- PhysicalServerDisk_V_TENANT
+- PhysicalServerFan_V_TENANT
+- PhysicalServerMemory_V_TENANT
+- PhysicalServerNetworkAdapter_V_TENANT
+- PhysicalServerOpticalModule_V_TENANT
+- PhysicalServerPSU_V_TENANT
+- PhysicalServerPort_V_TENANT
+- PhysicalServerProcessor_V_TENANT
+- PhysicalServerView_EnterprisePhysicalLink_a
+- PhysicalServerView_EnterprisePhysicalLink_z
+- PhysicalServerView_PhysicalServerDisk
+- PhysicalServerView_PhysicalServerFan
+- PhysicalServerView_PhysicalServerMemory
+- PhysicalServerView_PhysicalServerNetworkAdapter
+- PhysicalServerView_PhysicalServerOpticalModule
+- PhysicalServerView_PhysicalServerPSU
+- PhysicalServerView_PhysicalServerPort
+- PhysicalServerView_PhysicalServerProcessor
+- PhysicalServerView_ServerDeviceKPI
+- PhysicalServerView_T_CURRENT_ALARM
+- PhysicalServerView_V_SITE
+- PhysicalServerView_V_TENANT
+- SYS_BackupPowerAssociation_V_TENANT
+- SYS_ChassisAssociation_V_TENANT
+- SYS_ControllerAssociation_V_TENANT
+- SYS_FanAssociation_V_TENANT
+- SYS_PowerSupplyAssociation_V_TENANT
+- SYS_StorageDisk_StorageHardDriveKPI
+- SYS_StorageDiskAssociation_V_TENANT
+- SYS_StoragePortAssociation_V_TENANT
+- V_SITE_T_CURRENT_ALARM
+- V_TENANT_PhysicalLink
+- V_TENANT_T_CURRENT_ALARM
+- V_TENANT_V_SITE
+inactiveEvents:
+  EntCollaborationElement.name:
+    trigger: click
+    name: deviceMoui
+    dependency:
+    - id
+  EntNetworkElementView.name:
+    trigger: click
+    name: deviceMoui
+    dependency:
+    - id
+  EntPonElement.name:
+    trigger: click
+    name: deviceMoui
+    dependency:
+    - id
+  EntTerminalElement.name:
+    trigger: click
+    name: deviceMoui
+    dependency:
+    - id
+  FCSwitchDevice.name:
+    trigger: click
+    name: deviceMoui
+    dependency:
+    - id
+  HuaweiStorageDevice.name:
+    trigger: click
+    name: deviceMoui
+    dependency:
+    - id
+  PhysicalServerView.name:
+    trigger: click
+    name: deviceMoui
+    dependency:
+    - id
+issues:
+  timeEncodingMissing:
+  - AlarmRecord.clearUtc
+  - AlarmRecord.ackUtc
+  - AlarmRecord.arriveUtc
+  - AlarmRecord.latestOccurUtc
+  - FusionComputeClusterKPI.ts
+  - FusionComputeHostKPI.ts
+  - FusionComputeVmKPI.ts
+  - FusionCubeClusterKPI.ts
+  - FusionCubeHostKPI.ts
+  - FusionCubeVmKPI.ts
+  - LinkOnlineKPI.ts
+  - PhysicalServerView.serviceStartTime
+  - TBL_DEVICE_EOX_RESULT.EOX_TIME
+  - TBL_DEVICE_EOX_RESULT.UPDATE_TIME
+  timeFormatConflict:
+  - EntCollaborationElement.createTime
+  - EntNetworkElementView.createTime
+  - EntPonElement.createTime
+  - FCSwitchDevice.createTime
+  - HuaweiStorageDevice.createTime
+  - PhysicalServerView.createTime
+  emptyEnum:
+  - EntNetworkElementView.manufacturer
+  - EntPonElement.manufacturer
+  - EntTerminalElement.vendor
+  - EnterpriseFrame.manufacturer
+  - EnterpriseOpticalModule.vendorName
+  - EnterpriseSlot.manufacturer
+  - FCSwitchDevice.manufacturer
+  - HuaweiStorageDevice.manufacturer
+  - PhysicalServerDisk.manufacturer
+  - PhysicalServerFan.manufacturer
+  - PhysicalServerMemory.manufacturer
+  - PhysicalServerOpticalModule.vendorName
+  - PhysicalServerPSU.manufacturer
+  - PhysicalServerProcessor.manufacturer
+  - SYS_PowerSupply.manufacturer
+  - SYS_StorageDisk.vendor
+  enumCodeType:
+  - EntTerminalElement.source
+  - EntTerminalElement.blockStatus
+  - PhysicalServerProcessor.operStatus
+  - SYS_PowerSupply.powerMode
+  unitOnText:
+  - EnterprisePhysicalLink.speed
+  - PhysicalServerDisk.remainingLifespan
+  - SYS_BackupPower.remainLifeDays
+  - SYS_Chassis.temperature
+  - SYS_Controller.temperature
+  - SYS_Controller.memorySize
+  - SYS_PowerSupply.temperature
+  - SYS_StorageDisk.totalCapacity
+  - SYS_StorageDisk.remainLife
+  - SYS_StoragePort.maxSpeed
+  invalidUi:
+  - T_CURRENT_ALARM.CHANGEFLAG
+  ambiguous:
+  - symbol: ic::NETWORK_DEVICE::serial_identity
+    source: EntNetworkElementView.sn
+  - symbol: ic::NETWORK_DEVICE::sn
+    source: EntNetworkElementView.sn
+  - symbol: ic::SERVER_DEVICE::serial_identity
+    source: PhysicalServerView.sn
+  - symbol: ic::SERVER_DEVICE::sn
+    source: PhysicalServerView.sn
+  - symbol: ic::STORAGE_DEVICE::serial_identity
+    source: HuaweiStorageDevice.sn
+  - symbol: ic::STORAGE_DEVICE::sn
+    source: HuaweiStorageDevice.sn
+  - symbol: ic::CURRENT_ALARM::strext8
+    source: T_CURRENT_ALARM.STREXT8
+  - symbol: ic::CURRENT_ALARM::strext8_site
+    source: T_CURRENT_ALARM.STREXT8
+  - symbol: ic::COLLABORATION_DEVICE::serial_identity
+    source: EntCollaborationElement.sn
+  - symbol: ic::COLLABORATION_DEVICE::sn
+    source: EntCollaborationElement.sn
+  computed:
+  - symbol: ic::NETWORK_DEVICE::device_ip_address_ipv4
+    source: EntNetworkElementView.ipAddress
+  - symbol: ic::NETWORK_DEVICE::device_class
+    source: EntNetworkElementView.classification
+  - symbol: ic::NETWORK_PORT::ip_address_ipv4
+    source: EnterpriseNetworkLTP.ipAddress
+  - symbol: ic::NETWORK_PORT::duplex_mode
+    source: EnterpriseNetworkLTP.duplexMode
+  - symbol: ic::NETWORK_INTERFACE_KPI::interface_kpi_utc_hour
+    source: NetworkDeviceInterfaceKPI.ts
+  - symbol: ic::NETWORK_INTERFACE_KPI::interface_kpi_utc_day
+    source: NetworkDeviceInterfaceKPI.ts
+  - symbol: ic::NETWORK_INTERFACE_KPI::interface_kpi_utc_month
+    source: NetworkDeviceInterfaceKPI.ts
+  - symbol: ic::SERVER_DEVICE::ip_address_ipv4
+    source: PhysicalServerView.ipAddress
+  - symbol: ic::SERVER_KPI::server_kpi_utc_hour
+    source: ServerDeviceKPI.ts
+  - symbol: ic::SERVER_KPI::server_kpi_utc_day
+    source: ServerDeviceKPI.ts
+  - symbol: ic::SERVER_KPI::server_kpi_utc_month
+    source: ServerDeviceKPI.ts
+  - symbol: ic::SERVER_POWER_SUPPLY::redundancy_mode
+    source: PhysicalServerPSU.redundancyMode
+  - symbol: ic::SERVER_POWER_SUPPLY::work_mode
+    source: PhysicalServerPSU.workMode
+  - symbol: ic::SERVER_MEMORY::type
+    source: PhysicalServerMemory.type
+  - symbol: ic::STORAGE_DEVICE::ip_address_ipv4
+    source: HuaweiStorageDevice.ipAddress
+  - symbol: ic::NETWORK_SLOT::slot_is_daughter_card
+    source: EnterpriseSlot.isDaughterCard
+  - symbol: ic::PON_DEVICE::ip_address_ipv4
+    source: EntPonElement.ipAddress
+  - symbol: ic::PON_ONU::ip_address_ipv4
+    source: EntPonElement.ipAddress
+  - symbol: ic::PON_OLT::ip_address_ipv4
+    source: EntPonElement.ipAddress
+  - symbol: ic::PON_ONU_KPI::onu_utc_hour
+    source: PonDeviceOnuKPI.ts
+  - symbol: ic::PON_ONU_KPI::onu_utc_day
+    source: PonDeviceOnuKPI.ts
+  - symbol: ic::PON_ONU_KPI::onu_utc_month
+    source: PonDeviceOnuKPI.ts
+  - symbol: ic::PON_PORT_KPI::pon_port_kpi_utc_hour
+    source: PonDevicePonPortKPI.ts
+  - symbol: ic::PON_PORT_KPI::pon_port_kpi_utc_day
+    source: PonDevicePonPortKPI.ts
+  - symbol: ic::PON_PORT_KPI::pon_port_kpi_utc_month
+    source: PonDevicePonPortKPI.ts
+  - symbol: ic::AP_RADIO_SSID_KPI::ap_radio_ssid_kpi_utc_hour
+    source: NetworkApRadioSsidKPI.ts
+  - symbol: ic::AP_RADIO_SSID_KPI::ap_radio_ssid_kpi_utc_day
+    source: NetworkApRadioSsidKPI.ts
+  - symbol: ic::AP_RADIO_SSID_KPI::ap_radio_ssid_kpi_utc_month
+    source: NetworkApRadioSsidKPI.ts
+  - symbol: ic::NETWORK_DEVICE_KPI::device_kpi_utc_hour
+    source: NetworkDeviceKPI.ts
+  - symbol: ic::NETWORK_DEVICE_KPI::device_kpi_utc_day
+    source: NetworkDeviceKPI.ts
+  - symbol: ic::NETWORK_DEVICE_KPI::device_kpi_utc_month
+    source: NetworkDeviceKPI.ts
+  - symbol: ic::CURRENT_ALARM::resource_type
+    source: T_CURRENT_ALARM.METYPE
+  - symbol: ic::CURRENT_ALARM::origin_system_type
+    source: T_CURRENT_ALARM.ORIGINSYSTEMTYPE
+  - symbol: ic::PHYSICAL_LINK::physical_link_a_ne_ip_ipv4
+    source: EnterprisePhysicalLink.aNeIp
+  - symbol: ic::PHYSICAL_LINK::physical_link_a_port_ip_ipv4
+    source: EnterprisePhysicalLink.aPortIp
+  - symbol: ic::PHYSICAL_LINK::z_ne_ip_ipv4
+    source: EnterprisePhysicalLink.zNeIp
+  - symbol: ic::PHYSICAL_LINK::z_port_ip_ipv4
+    source: EnterprisePhysicalLink.zPortIp
+  - symbol: ic::COLLABORATION_DEVICE::ip_address_ipv4
+    source: EntCollaborationElement.ipAddress
+  - symbol: ic::TERMINAL_DEVICE::ip_ipv4
+    source: EntTerminalElement.ip
+  - symbol: ic::FC_SWITCH::ip_address_ipv4
+    source: FCSwitchDevice.ipAddress
+  - symbol: ic::NETWORK_AP_KPI::utc_hour
+    source: NetworkAPKPI.ts
+  - symbol: ic::NETWORK_AP_KPI::utc_day
+    source: NetworkAPKPI.ts
+  - symbol: ic::NETWORK_AP_KPI::utc_month
+    source: NetworkAPKPI.ts
+  - symbol: ic::NETWORK_AP_RADIO_KPI::utc_hour
+    source: NetworkApRadioKPI.ts
+  - symbol: ic::NETWORK_AP_RADIO_KPI::utc_day
+    source: NetworkApRadioKPI.ts
+  - symbol: ic::NETWORK_AP_RADIO_KPI::utc_month
+    source: NetworkApRadioKPI.ts
+  - symbol: ic::NETWORK_BOARD_KPI::utc_hour
+    source: NetworkDeviceBoardKPI.ts
+  - symbol: ic::NETWORK_BOARD_KPI::utc_day
+    source: NetworkDeviceBoardKPI.ts
+  - symbol: ic::NETWORK_BOARD_KPI::utc_month
+    source: NetworkDeviceBoardKPI.ts
+  - symbol: ic::NETWORK_ONLINE_KPI::utc_hour
+    source: DeviceOnlineKPI.ts
+  - symbol: ic::NETWORK_ONLINE_KPI::utc_day
+    source: DeviceOnlineKPI.ts
+  - symbol: ic::NETWORK_ONLINE_KPI::utc_month
+    source: DeviceOnlineKPI.ts
+  - symbol: ic::SERVER_OPTICAL_MODULE::trans_type
+    source: PhysicalServerOpticalModule.transType
+  - symbol: ic::SERVER_PROCESSOR::server_processor_frequency
+    source: PhysicalServerProcessor.frequency
+  - symbol: ic::SERVER_PROCESSOR::processor_type
+    source: PhysicalServerProcessor.processorType
+  - symbol: ic::PON_ETHERNET_PORT_KPI::utc_hour
+    source: PonDeviceEthernetPortKPI.ts
+  - symbol: ic::PON_ETHERNET_PORT_KPI::utc_day
+    source: PonDeviceEthernetPortKPI.ts
+  - symbol: ic::PON_ETHERNET_PORT_KPI::utc_month
+    source: PonDeviceEthernetPortKPI.ts
+  - symbol: ic::PON_DEVICE_KPI::utc_hour
+    source: PonDeviceKPI.ts
+  - symbol: ic::PON_DEVICE_KPI::utc_day
+    source: PonDeviceKPI.ts
+  - symbol: ic::PON_DEVICE_KPI::utc_month
+    source: PonDeviceKPI.ts
+  - symbol: ic::STORAGE_BACKUP_POWER::remain_life_days
+    source: SYS_BackupPower.remainLifeDays
+  - symbol: ic::STORAGE_CHASSIS::cur_supply_mode
+    source: SYS_Chassis.curSupplyMode
+  - symbol: ic::STORAGE_CHASSIS::system_supply_mode
+    source: SYS_Chassis.systemSupplyMode
+  - symbol: ic::STORAGE_CHASSIS::board_type
+    source: SYS_Chassis.boardType
+  - symbol: ic::STORAGE_FAN::type
+    source: SYS_Fan.type
+  - symbol: ic::STORAGE_FAN::board_type
+    source: SYS_Fan.boardType
+  - symbol: ic::STORAGE_POWER_SUPPLY::board_type
+    source: SYS_PowerSupply.boardType
+  - symbol: ic::STORAGE_PORT::ipv4_gateway_ipv4
+    source: SYS_StoragePort.ipv4Gateway
+  - symbol: ic::STORAGE_PORT::mgmt_ip_ipv4
+    source: SYS_StoragePort.mgmtIp
+  - symbol: ic::STORAGE_DEVICE_KPI::utc_hour
+    source: StorageDeviceKPI.ts
+  - symbol: ic::STORAGE_DEVICE_KPI::utc_day
+    source: StorageDeviceKPI.ts
+  - symbol: ic::STORAGE_DEVICE_KPI::utc_month
+    source: StorageDeviceKPI.ts
+  - symbol: ic::STORAGE_DISK_KPI::utc_hour
+    source: StorageHardDriveKPI.ts
+  - symbol: ic::STORAGE_DISK_KPI::utc_day
+    source: StorageHardDriveKPI.ts
+  - symbol: ic::STORAGE_DISK_KPI::utc_month
+    source: StorageHardDriveKPI.ts
+  unresolvedVariant:
+  - ic::SITE::site_type::Offline
+  - ic::SITE::site_type::Online
+  - ic::STORAGE_PORT::running_status::Disconnected
+  missingColumn:
+  - symbol: ic::NETWORK_OPTICAL_MODULE::network_optical_module_id
+    source: EnterpriseOpticalModule.id
+  - symbol: ic::STORAGE_DISK::storage_disk_id
+    source: SYS_StorageDisk.id
+  noLineage:
+  - ic::CURRENT_ALARM::main_device_id
+  - ic::PON_OLT::pon_alias
+  - ic::PON_OLT::pon_class
+  - ic::PON_OLT::pon_create_ms
+  - ic::PON_OLT::pon_id
+  - ic::PON_OLT::pon_name
+  - ic::PON_ONU::pon_alias
+  - ic::PON_ONU::pon_class
+  - ic::PON_ONU::pon_create_ms
+  - ic::PON_ONU::pon_id
+  - ic::PON_ONU::pon_name
+  - ic::SERVER_FAN::server_fan_health
+  - ic::SERVER_MEMORY::server_memory_health
+  - ic::SERVER_POWER_SUPPLY::server_psu_health
+  - ic::SERVER_DISK::server_disk_health
+  - ic::SERVER_NETWORK_ADAPTER::server_network_adapter_health
+  - ic::STORAGE_DISK::total_capacity_mb
+  outsideModel:
+  - AlarmRecord
+  - FusionComputeClusterKPI
+  - FusionComputeHostKPI
+  - FusionComputeVmKPI
+  - FusionCubeClusterKPI
+  - FusionCubeHostKPI
+  - FusionCubeVmKPI
+  - LinkOnlineKPI
+  - NetworkDeviceKPI_1h
+  - TBL_DEVICE_EOX_RESULT
+  - TBL_TERMINAL_INFO
+  - V_DEVICE_ALL

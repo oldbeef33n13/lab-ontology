@@ -244,6 +244,19 @@ def virtual_subdatasets: Array(virtual::Subset) = [
     }
 ];
 
+type DisplayLabel = struct { dataset: String, member: String, zh: String, en: String };
+def display_labels: Array(DisplayLabel) = [
+    {dataset: "ic::CURRENT_ALARM", member: "alarm_csn", zh: "流水号", en: "Serial number"},
+    {dataset: "ic::CURRENT_ALARM", member: "alarm_name", zh: "告警名称", en: "Alarm name"},
+    {dataset: "ic::CURRENT_ALARM", member: "alarm_severity", zh: "级别", en: "Severity"},
+    {dataset: "ic::CURRENT_ALARM", member: "resource_kind", zh: "资源类型", en: "Resource type"},
+    {dataset: "ic::CURRENT_ALARM", member: "managed_object_name", zh: "设备/对象", en: "Device/object"},
+    {dataset: "ic::CURRENT_ALARM", member: "location", zh: "位置", en: "Location"},
+    {dataset: "ic::CURRENT_ALARM", member: "alarm_occur_utc_raw", zh: "首次发生", en: "First occurrence"},
+    {dataset: "ic::CURRENT_ALARM", member: "latest_occur_utc", zh: "最近发生", en: "Last occurrence"},
+    {dataset: "ic::CURRENT_ALARM", member: "alarm_cleared", zh: "状态", en: "Status"}
+];
+
 def program: publication::Program = publication::stage_with_knowledge(
     typed::revision,
     typed::roots,
@@ -386,7 +399,8 @@ def program: publication::Program = publication::stage_with_knowledge(
     }.ty!(protocol::ProjectionAlignment)],
     [
         ("ontology.abstract_dataset_unions", codec::encode([device_all])),
-        ("ontology.virtual_subdatasets", codec::encode(virtual_subdatasets))
+        ("ontology.virtual_subdatasets", codec::encode(virtual_subdatasets)),
+        ("ontology.display_labels", codec::encode(display_labels))
     ],
     virtual_subdatasets
 );

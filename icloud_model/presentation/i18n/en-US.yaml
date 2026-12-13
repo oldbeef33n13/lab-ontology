@@ -1,0 +1,2318 @@
+datasets:
+  AlarmRecord: Alarm Record
+  DeviceOnlineKPI: Online Rate KPI Statistics of Devices
+  EntCollaborationElement: Collaboration Devices
+  EntNetworkElementView: Network Device Information
+  EntPonElement: PON Device Resource Model
+  EntTerminalElement: Terminal Resources
+  EnterpriseFrame: Network Device Frame Information
+  EnterpriseNetworkLTP: EnterpriseNetworkLTP
+  EnterpriseOpticalModule: Network Device Optical Module Information
+  EnterprisePhysicalLink: Enterprise Physical Link Information
+  EnterpriseSlot: Network Device Board and Subboard Information
+  FCSwitchDevice: Storage-Domain FC Switch Information
+  FusionComputeClusterKPI: FusionCompute cluster KPI table
+  FusionComputeHostKPI: FusionCompute host KPI table
+  FusionComputeVmKPI: FusionCompute VM KPI table
+  FusionCubeClusterKPI: FusionCube cluster KPI table
+  FusionCubeHostKPI: FusionCube host KPI table
+  FusionCubeVmKPI: FusionCube VM KPI table
+  HuaweiStorageDevice: Basic information about storage devices.
+  LinkOnlineKPI: Online Rate KPI Statistics of Links
+  NetworkAPKPI: KPI Statistics of Network APs
+  NetworkApRadioKPI: Radio KPI Statistics of Network APs
+  NetworkApRadioSsidKPI: Radio SSID KPI Statistics of Network APs
+  NetworkDeviceBoardKPI: KPI Statistics of Network Device Boards
+  NetworkDeviceInterfaceKPI: KPI Statistics of Network Device Interfaces
+  NetworkDeviceKPI: Network Device KPI Statistics
+  NetworkDeviceKPI_1h: 'Network device 1 hour KPI table '
+  PhysicalServerDisk: Server Hard Disk
+  PhysicalServerFan: Server Fans
+  PhysicalServerMemory: Server Memory
+  PhysicalServerNetworkAdapter: Server NICs
+  PhysicalServerOpticalModule: PhysicalServerOpticalModule
+  PhysicalServerPSU: Server Power Supply Resource Information
+  PhysicalServerPort: Physical Network Ports on Servers
+  PhysicalServerProcessor: Server Processor Resources
+  PhysicalServerView: Server Information
+  PonDeviceEthernetPortKPI: KPI statistics of Ethernet ports on optical devices.
+  PonDeviceKPI: Optical Device KPI Statistics
+  PonDeviceOnuKPI: ONU KPI Statistics of Optical Devices
+  PonDevicePonPortKPI: KPI Statistics of PON Ports on Optical Devices
+  SYS_BackupPower: Standby power information of the storage device
+  SYS_Chassis: Chassis Resource Information of Storage Devices
+  SYS_Controller: Storage Device Controller Information
+  SYS_Fan: Storage Device Fan Information
+  SYS_PowerSupply: Power Supply Information of Storage Devices
+  SYS_StorageDisk: Storage Device Disk Information
+  SYS_StoragePort: Storage Device Port Information
+  ServerDeviceKPI: Server KPI Statistics
+  StorageDeviceKPI: Storage Device KPI Statistics
+  StorageHardDriveKPI: Storage Disk KPI Statistics
+  TBL_DEVICE_EOX_RESULT: device life cycle record table
+  TBL_TERMINAL_INFO: ChatBI terminal information retrieval table
+  T_CURRENT_ALARM: Alarms
+  V_DEVICE_ALL: ChatBI Device Information
+  V_SITE: Sites
+  V_TENANT: Tenant Information
+fields:
+  AlarmRecord.csn: Alarm Serial Number
+  AlarmRecord.cleared: Clearance Status
+  AlarmRecord.clearUtc: Clearance Time (UTC)
+  AlarmRecord.clearCategory: Automatic Clearance Supported
+  AlarmRecord.acked: Acknowledgment Status
+  AlarmRecord.ackUtc: Acknowledgment or Unacknowledgment Time (UTC)
+  AlarmRecord.arriveUtc: Arrival at the NMS (UTC)
+  AlarmRecord.latestOccurUtc: Alarm Occurrence Time (UTC)
+  AlarmRecord.meDn: Managed Object ID
+  AlarmRecord.meName: Managed Object Name
+  AlarmRecord.meType: Managed Object Type
+  AlarmRecord.eventType: Event Type
+  AlarmRecord.alarmId: Alarm ID
+  AlarmRecord.alarmName: Alarm Name
+  AlarmRecord.severity: Alarm Severity
+  AlarmRecord.probableCause: X.733 Probable Cause Name
+  AlarmRecord.additionalInformation: Additional Information
+  AlarmRecord.nativeMeDn: Driver Resource ID
+  AlarmRecord.moi: Location Information
+  DeviceOnlineKPI.ts: Collection Time
+  DeviceOnlineKPI.resId: resource id
+  DeviceOnlineKPI.tenantId: Customer ID
+  DeviceOnlineKPI.parentId: Parent Resource ID
+  DeviceOnlineKPI.projectId: Project ID
+  DeviceOnlineKPI.onlineRate: Online Rate
+  DeviceOnlineKPI.onlineRateEffcnt: device effective online rate count
+  EntCollaborationElement.unifiedStatus: Device Status
+  EntCollaborationElement.tenantId: Customer ID
+  EntCollaborationElement.name: Device Name
+  EntCollaborationElement.createTime: Created
+  EntCollaborationElement.remark: Remarks
+  EntCollaborationElement.id: Device ID
+  EntCollaborationElement.parentResId: Parent Resource ID
+  EntCollaborationElement.projectId: Project ID
+  EntCollaborationElement.version: Version
+  EntCollaborationElement.productName: Device Model
+  EntCollaborationElement.classification: Device Classification
+  EntCollaborationElement.ipAddress: IP Address
+  EntCollaborationElement.mac: MAC
+  EntCollaborationElement.sn: SN
+  EntNetworkElementView.nePatchVersion: Patch Version
+  EntNetworkElementView.classification: Device Classification
+  EntNetworkElementView.neOsVersion: Software Version
+  EntNetworkElementView.projectId: Project ID
+  EntNetworkElementView.id: Resource ID
+  EntNetworkElementView.tenantId: Resource Customer ID
+  EntNetworkElementView.createTime: Created
+  EntNetworkElementView.name: Device Name
+  EntNetworkElementView.remark: Remarks
+  EntNetworkElementView.refParentSubnet: Site ID
+  EntNetworkElementView.language: language
+  EntNetworkElementView.mac: MAC Address
+  EntNetworkElementView.productName: Specific Device Model
+  EntNetworkElementView.manufacturer: Vendor
+  EntNetworkElementView.alias: Alias
+  EntNetworkElementView.sn: SN
+  EntNetworkElementView.ipAddress: IP Address
+  EntNetworkElementView.timeZone: Time Zone
+  EntNetworkElementView.version: version
+  EntNetworkElementView.typeId: Device Type ID
+  EntNetworkElementView.location: Position
+  EntNetworkElementView.unifiedStatus: Device Status
+  EntNetworkElementView.refParentNE: Parent device ID
+  EntPonElement.id: Device ID
+  EntPonElement.version: Device Software Version
+  EntPonElement.ipAddress: IP Address
+  EntPonElement.mac: MAC Address
+  EntPonElement.sn: Factory SN
+  EntPonElement.manufacturer: Vendor
+  EntPonElement.manufactureDate: Device Manufacturing Date
+  EntPonElement.adminState: Administrative Status
+  EntPonElement.alias: alias
+  EntPonElement.productName: Device Model
+  EntPonElement.refParentSubnet: Parent Subnet ID
+  EntPonElement.tenantId: Device Customer ID
+  EntPonElement.classification: Device Classification
+  EntPonElement.createTime: Created
+  EntPonElement.name: Device Name
+  EntPonElement.remark: Remarks
+  EntPonElement.nePatchVersion: Patch Version
+  EntPonElement.neOsVersion: OS Version
+  EntPonElement.parentOltResId: OLT ID
+  EntPonElement.esn: ESN
+  EntPonElement.projectId: Project ID
+  EntPonElement.unifiedStatus: Device Status
+  EntTerminalElement.tenantId: Customer ID
+  EntTerminalElement.projectId: On-Premises System ID
+  EntTerminalElement.resId: Terminal ID
+  EntTerminalElement.mac: MAC Address
+  EntTerminalElement.name: Device Name
+  EntTerminalElement.ip: IP Address
+  EntTerminalElement.ipv6: IPv6 Address
+  EntTerminalElement.status: Status
+  EntTerminalElement.type: Type
+  EntTerminalElement.vendor: Vendor
+  EntTerminalElement.model: Model
+  EntTerminalElement.serialNumber: SN
+  EntTerminalElement.osName: OS
+  EntTerminalElement.priority: Priority
+  EntTerminalElement.source: Original Data Source
+  EntTerminalElement.remark: Remarks
+  EntTerminalElement.accessDeviceId: Access Device ID
+  EntTerminalElement.accessIfName: Access Port Name
+  EntTerminalElement.vlanId: VLAN ID
+  EntTerminalElement.siteId: Site/Subnet ID
+  EntTerminalElement.unauthorized: Unauthorized Terminal
+  EntTerminalElement.isBlocked: Blacklisted
+  EntTerminalElement.blockStatus: Blocking Status
+  EntTerminalElement.blockTime: Blocking Time
+  EnterpriseFrame.unifiedRunningStatus: Running Status
+  EnterpriseFrame.manufacturer: Vendor
+  EnterpriseFrame.softVersion: Software Version
+  EnterpriseFrame.name: Frame Name
+  EnterpriseFrame.remark: Remarks
+  EnterpriseFrame.tenantId: Customer ID
+  EnterpriseFrame.projectId: Project ID
+  EnterpriseFrame.refParentNE: Device ID
+  EnterpriseFrame.frameDn: Frame ID
+  EnterpriseFrame.adminState: Administrative Status
+  EnterpriseNetworkLTP.derivedOccupied: Occupied Status
+  EnterpriseNetworkLTP.interfaceType: Interface Type
+  EnterpriseNetworkLTP.isPort: Is Port
+  EnterpriseNetworkLTP.adminState: Administrative Status
+  EnterpriseNetworkLTP.bandwidth: Bandwidth
+  EnterpriseNetworkLTP.alias: Alias
+  EnterpriseNetworkLTP.portIndex: Interface Index
+  EnterpriseNetworkLTP.name: Interface name
+  EnterpriseNetworkLTP.nativeId: native ID
+  EnterpriseNetworkLTP.remark: Remarks
+  EnterpriseNetworkLTP.id: Resource ID
+  EnterpriseNetworkLTP.tenantId: Customer ID
+  EnterpriseNetworkLTP.duplexMode: Duplex Mode
+  EnterpriseNetworkLTP.operState: OperationalState
+  EnterpriseNetworkLTP.refParentNE: Device ID
+  EnterpriseNetworkLTP.ipAddress: IP Address
+  EnterpriseNetworkLTP.ifMtu: Interface MTU
+  EnterpriseNetworkLTP.parentResId: Parent Object ID
+  EnterpriseNetworkLTP.ifPhysAddress: MAC
+  EnterpriseNetworkLTP.ifType: Interface Type
+  EnterpriseNetworkLTP.projectId: projectId
+  EnterpriseOpticalModule.tenantId: Customer ID
+  EnterpriseOpticalModule.neResId: Parent Device ID
+  EnterpriseOpticalModule.version: Optical Module Version
+  EnterpriseOpticalModule.vendorPn: Vendor PN
+  EnterpriseOpticalModule.vendorName: Vendor Name
+  EnterpriseOpticalModule.vendorSn: Vendor SN
+  EnterpriseOpticalModule.ifName: Interface Name
+  EnterpriseOpticalModule.projectId: Project ID
+  EnterprisePhysicalLink.direction: Link Direction
+  EnterprisePhysicalLink.alias: Alias
+  EnterprisePhysicalLink.aEndME: Local ID of Source NE
+  EnterprisePhysicalLink.zEndME: Local ID of Destination NE
+  EnterprisePhysicalLink.name: Link Name
+  EnterprisePhysicalLink.createTime: Created
+  EnterprisePhysicalLink.id: ID
+  EnterprisePhysicalLink.tenantId: Customer ID
+  EnterprisePhysicalLink.speed: Transmission Rate
+  EnterprisePhysicalLink.zNeResId: Z-End NE Resource ID
+  EnterprisePhysicalLink.linkStatus: Link Status
+  EnterprisePhysicalLink.linkType: Source
+  EnterprisePhysicalLink.projectId: roject ID
+  EnterprisePhysicalLink.zPortIp: Z-End Port IP Address
+  EnterprisePhysicalLink.zPortAlias: Z-End Port Alias
+  EnterprisePhysicalLink.zPortName: Z-End Port
+  EnterprisePhysicalLink.zPortDn: Z-End Port ID
+  EnterprisePhysicalLink.zNeIp: Z-End NE IP Address
+  EnterprisePhysicalLink.zNeName: Z-End NE
+  EnterprisePhysicalLink.aPortIp: A-End Port IP Address
+  EnterprisePhysicalLink.aNeResId: End A NE Resource ID
+  EnterprisePhysicalLink.aPortAlias: A-End Port Alias
+  EnterprisePhysicalLink.aPortName: A-End Port
+  EnterprisePhysicalLink.aPortDn: A-End Port ID
+  EnterprisePhysicalLink.aNeIp: A-End NE IP Address
+  EnterprisePhysicalLink.aNeName: A-End NE
+  EnterpriseSlot.productModel: Model
+  EnterpriseSlot.unifiedHealthStatus: Running Status
+  EnterpriseSlot.functionType: Function Type
+  EnterpriseSlot.productName: Board Model
+  EnterpriseSlot.isDaughterCard: Subboard
+  EnterpriseSlot.frameNativeId: Frame ID
+  EnterpriseSlot.slotNativeId: slotNativeId
+  EnterpriseSlot.manufacturer: Board Vendor
+  EnterpriseSlot.hardVersion: Hardware Version
+  EnterpriseSlot.softVersion: Software Version
+  EnterpriseSlot.sn: SN
+  EnterpriseSlot.name: Name
+  EnterpriseSlot.id: ID
+  EnterpriseSlot.tenantId: Customer ID
+  EnterpriseSlot.refParentNE: refParentNE
+  EnterpriseSlot.adminstatus: Administrative Status
+  EnterpriseSlot.projectId: Project ID
+  FCSwitchDevice.mac: MAC Address
+  FCSwitchDevice.neOsVersion: Software Version
+  FCSwitchDevice.unifiedStatus: Device Status
+  FCSwitchDevice.nativeId: nativeId
+  FCSwitchDevice.location: location
+  FCSwitchDevice.tenantId: customer Id
+  FCSwitchDevice.regionId: ID of the region or area
+  FCSwitchDevice.createTime: Created
+  FCSwitchDevice.usedCapacityRate: capacity utilization
+  FCSwitchDevice.totalStoragePoolCapacity: Total Capacity
+  FCSwitchDevice.usedCapacity: used capacity
+  FCSwitchDevice.hotPatchVersion: Hot patch version
+  FCSwitchDevice.sn: sn
+  FCSwitchDevice.manufacturer: manufacturer
+  FCSwitchDevice.projectId: project id
+  FCSwitchDevice.belongSeries: belongSeries
+  FCSwitchDevice.name: storage device name
+  FCSwitchDevice.unUsedCapacity: 'Free capacity of the storage device(unit: MB)'
+  FCSwitchDevice.version: software version
+  FCSwitchDevice.ipAddress: Ip Address
+  FCSwitchDevice.productmodel: Product Model
+  FCSwitchDevice.id: id
+  FCSwitchDevice.totalCapacity: Raw capacity
+  FCSwitchDevice.parentResId: Subnet ID
+  FCSwitchDevice.virtualFabricId: Virtual Network ID
+  FCSwitchDevice.portNum: Total Logical Ports
+  FCSwitchDevice.domainId: VSAN Domain ID
+  FCSwitchDevice.fabricWwn: Fabric WWN Number
+  FCSwitchDevice.wwn: WWN Number
+  FusionComputeClusterKPI.ts: collect time
+  FusionComputeClusterKPI.resId: cluster id
+  FusionComputeClusterKPI.tenantId: Customer ID
+  FusionComputeClusterKPI.parentId: parent id
+  FusionComputeClusterKPI.projectId: project id
+  FusionComputeClusterKPI.cpuUsage: cluster CPU usage
+  FusionComputeClusterKPI.memUsage: cluster memory usage
+  FusionComputeClusterKPI.cpuUsageEffcnt: cluster CPU usage effective count
+  FusionComputeClusterKPI.memUsageEffcnt: cluster memory usage effective count
+  FusionComputeHostKPI.ts: collect time
+  FusionComputeHostKPI.resId: host id
+  FusionComputeHostKPI.tenantId: Customer ID
+  FusionComputeHostKPI.parentId: parent id
+  FusionComputeHostKPI.projectId: project id
+  FusionComputeHostKPI.cpuUsage: host CPU usage
+  FusionComputeHostKPI.memUsage: host memory usage
+  FusionComputeHostKPI.cpuUsageEffcnt: host CPU usage effective count
+  FusionComputeHostKPI.memUsageEffcnt: host memory usage effective count
+  FusionComputeVmKPI.ts: collect time
+  FusionComputeVmKPI.resId: VM id
+  FusionComputeVmKPI.tenantId: Customer ID
+  FusionComputeVmKPI.parentId: parent id
+  FusionComputeVmKPI.projectId: project id
+  FusionComputeVmKPI.cpuUsage: VM CPU usage
+  FusionComputeVmKPI.memUsage: VM memory usage
+  FusionComputeVmKPI.diskUsage: VM disk usage
+  FusionComputeVmKPI.cpuUsageEffcnt: VM CPU usage effective count
+  FusionComputeVmKPI.memUsageEffcnt: VM memory usage effective count
+  FusionComputeVmKPI.diskUsageEffcnt: VM disk usage effective count
+  FusionCubeClusterKPI.ts: collect time
+  FusionCubeClusterKPI.resId: cluster id
+  FusionCubeClusterKPI.tenantId: Customer ID
+  FusionCubeClusterKPI.parentId: parent id
+  FusionCubeClusterKPI.projectId: project id
+  FusionCubeClusterKPI.cpuUsage: cluster CPU usage
+  FusionCubeClusterKPI.memUsage: cluster memory usage
+  FusionCubeClusterKPI.cpuUsageEffcnt: cluster CPU usage effective count
+  FusionCubeClusterKPI.memUsageEffcnt: cluster memory usage effective count
+  FusionCubeHostKPI.ts: collect time
+  FusionCubeHostKPI.resId: host id
+  FusionCubeHostKPI.tenantId: Customer ID
+  FusionCubeHostKPI.parentId: parent id
+  FusionCubeHostKPI.projectId: project id
+  FusionCubeHostKPI.cpuUsage: host CPU usage
+  FusionCubeHostKPI.memUsage: host memory usage
+  FusionCubeHostKPI.cpuUsageEffcnt: host CPU usage effective count
+  FusionCubeHostKPI.memUsageEffcnt: host memory usage effective count
+  FusionCubeVmKPI.ts: collect time
+  FusionCubeVmKPI.resId: VM id
+  FusionCubeVmKPI.tenantId: Customer ID
+  FusionCubeVmKPI.parentId: parent id
+  FusionCubeVmKPI.projectId: project id
+  FusionCubeVmKPI.cpuUsage: VM CPU usage
+  FusionCubeVmKPI.memUsage: VM memory usage
+  FusionCubeVmKPI.diskUsage: VM disk usage
+  FusionCubeVmKPI.cpuUsageEffcnt: VM CPU usage effective count
+  FusionCubeVmKPI.memUsageEffcnt: VM memory usage effective count
+  FusionCubeVmKPI.diskUsageEffcnt: VM disk usage effective count
+  HuaweiStorageDevice.mac: MAC Address
+  HuaweiStorageDevice.unifiedStatus: Device Status
+  HuaweiStorageDevice.usedCapacityRate: Capacity Usage
+  HuaweiStorageDevice.totalStoragePoolCapacity: Total Capacity
+  HuaweiStorageDevice.unUsedCapacity: Free Capacity
+  HuaweiStorageDevice.subClassName: Device Subtype
+  HuaweiStorageDevice.nativeId: Native System ID of Resource
+  HuaweiStorageDevice.name: Device Name
+  HuaweiStorageDevice.createTime: Created
+  HuaweiStorageDevice.regionId: Region ID
+  HuaweiStorageDevice.tenantId: Customer ID of Resource
+  HuaweiStorageDevice.id: Resource ID.
+  HuaweiStorageDevice.belongSeries: belongSeries
+  HuaweiStorageDevice.projectId: Project ID
+  HuaweiStorageDevice.neOsVersion: Software Version
+  HuaweiStorageDevice.hotPatchVersion: Hot Patch Version
+  HuaweiStorageDevice.deviceType: Device Type
+  HuaweiStorageDevice.parentResId: Site ID
+  HuaweiStorageDevice.usedCapacity: Used Capacity
+  HuaweiStorageDevice.totalCapacity: Raw capacity
+  HuaweiStorageDevice.manufacturer: Vendor
+  HuaweiStorageDevice.sn: Device SN
+  HuaweiStorageDevice.productmodel: Device Model
+  HuaweiStorageDevice.location: Device Location
+  HuaweiStorageDevice.ipAddress: IP Address
+  HuaweiStorageDevice.version: Device Version
+  LinkOnlineKPI.ts: Collection Time
+  LinkOnlineKPI.resId: link id
+  LinkOnlineKPI.tenantId: Customer ID
+  LinkOnlineKPI.parentId: Parent Resource ID
+  LinkOnlineKPI.projectId: Project ID
+  LinkOnlineKPI.linkOnlineRate: Online Rate
+  LinkOnlineKPI.linkOnlineRateEffcnt: link effective online rate count
+  NetworkAPKPI.ts: Collection Time
+  NetworkAPKPI.resId: Device ID
+  NetworkAPKPI.tenantId: Customer ID
+  NetworkAPKPI.parentId: Parent ID
+  NetworkAPKPI.projectId: Project ID
+  NetworkAPKPI.hwCurrAssStationCount: Associated Mobile Terminals
+  NetworkAPKPI.hwApEthportUpRate: Uplink Tx Rate
+  NetworkAPKPI.hwApEthportDownRate: Downlink Rx Rate
+  NetworkAPKPI.hwAPUpPortPER: Uplink PER
+  NetworkApRadioKPI.ts: Collection Time
+  NetworkApRadioKPI.resId: Radio Resource ID
+  NetworkApRadioKPI.tenantId: Customer ID
+  NetworkApRadioKPI.parentId: Radio AP ID
+  NetworkApRadioKPI.projectId: Project ID
+  NetworkApRadioKPI.frequency: Frequency
+  NetworkApRadioKPI.channel: Channel
+  NetworkApRadioKPI.radioName: Radio Name
+  NetworkApRadioKPI.hwRadioChUtilizationRate: Channel Utilization
+  NetworkApRadioKPI.hwRadioNoise: Interference Strength
+  NetworkApRadioKPI.hwWlanRadioRetryFramesRate: Radio Retransmission Rate
+  NetworkApRadioSsidKPI.ts: Collection Time
+  NetworkApRadioSsidKPI.resId: SSID ID
+  NetworkApRadioSsidKPI.tenantId: Customer ID
+  NetworkApRadioSsidKPI.parentId: AP ID of SSID
+  NetworkApRadioSsidKPI.projectId: Project ID
+  NetworkApRadioSsidKPI.ssidName: SSID Name
+  NetworkApRadioSsidKPI.hwSsidAirportRecvBytes: Bytes Received by SSID
+  NetworkApRadioSsidKPI.hwSsidAirportTransmitBytes: Bytes Sent by SSID
+  NetworkApRadioSsidKPI.connectedTerminals: Connected Terminals
+  NetworkDeviceBoardKPI.ts: Collection Time
+  NetworkDeviceBoardKPI.resId: Res ID
+  NetworkDeviceBoardKPI.tenantId: Customer ID
+  NetworkDeviceBoardKPI.parentId: Device ID
+  NetworkDeviceBoardKPI.projectId: Project ID
+  NetworkDeviceBoardKPI.cpuUsage: Board CPU Usage
+  NetworkDeviceBoardKPI.memUsage: Board Memory Usage
+  NetworkDeviceBoardKPI.hwEntityTemperature: Temperature
+  NetworkDeviceInterfaceKPI.ts: Collection Time
+  NetworkDeviceInterfaceKPI.resId: Interface ID
+  NetworkDeviceInterfaceKPI.tenantId: Customer ID
+  NetworkDeviceInterfaceKPI.parentId: device id of the interface
+  NetworkDeviceInterfaceKPI.projectId: Project ID
+  NetworkDeviceInterfaceKPI.interfaceName: Interface Name
+  NetworkDeviceInterfaceKPI.ifInBandRate: Interface Inbound Bandwidth Usage
+  NetworkDeviceInterfaceKPI.ifOutBandRate: Interface Outbound Bandwidth Usage
+  NetworkDeviceInterfaceKPI.ifHCInOctetsSpeed: Interface Receive Rate
+  NetworkDeviceInterfaceKPI.ifHCOutOctetsSpeed: Interface Transmit Rate
+  NetworkDeviceInterfaceKPI.ifOutPktSpeed: Interface Packet Transmit Rate
+  NetworkDeviceInterfaceKPI.ifInPktSpeed: Interface Packet Receive Rate
+  NetworkDeviceInterfaceKPI.ifHCInMulticastPktsSpeed: Multicast Packet Receive Rate
+  NetworkDeviceInterfaceKPI.ifHCOutMulticastPktsSpeed: Multicast Packet Transmit Rate
+  NetworkDeviceInterfaceKPI.ifHCInBroadtPktSpeed: Broadcast Packet Receive Rate
+  NetworkDeviceInterfaceKPI.ifHCOutBroadPktSpeed: Broadcast Packet Transmit Rate
+  NetworkDeviceInterfaceKPI.ifOutErrors: Error Packets Sent by Interface
+  NetworkDeviceInterfaceKPI.ifInErrors: Error Packets Received by Interface
+  NetworkDeviceKPI.ts: Collection Time
+  NetworkDeviceKPI.resId: Device ID
+  NetworkDeviceKPI.tenantId: Customer ID
+  NetworkDeviceKPI.parentId: Parent Resource ID
+  NetworkDeviceKPI.projectId: Project ID
+  NetworkDeviceKPI.deviceName: Device Name
+  NetworkDeviceKPI.cpuUsage: CPU Usage
+  NetworkDeviceKPI.memUsage: Memory Usage
+  NetworkDeviceKPI_1h.cpuUsageAvgAgg: CPU usage avg
+  PhysicalServerDisk.unifiedHealthStatus: Health Status
+  PhysicalServerDisk.name: Name
+  PhysicalServerDisk.tenantId: Resource Customer ID
+  PhysicalServerDisk.id: Resource ID
+  PhysicalServerDisk.remainingLifespan: Remaining Wear Rate
+  PhysicalServerDisk.serialNumber: SN
+  PhysicalServerDisk.interfaceType: Interface Type
+  PhysicalServerDisk.mediaType: Medium Type
+  PhysicalServerDisk.capacity: capacity
+  PhysicalServerDisk.model: Model
+  PhysicalServerDisk.manufacturer: Vendor
+  PhysicalServerDisk.projectId: Project ID
+  PhysicalServerDisk.parentResId: Parent Resource ID
+  PhysicalServerFan.unifiedHealthStatus: Health Status
+  PhysicalServerFan.name: Name
+  PhysicalServerFan.tenantId: customerId
+  PhysicalServerFan.id: Resource ID
+  PhysicalServerFan.parentResId: Parent Resource ID
+  PhysicalServerFan.sn: SN
+  PhysicalServerFan.slotId: Slot ID
+  PhysicalServerFan.manufacturer: Vendor
+  PhysicalServerFan.projectId: Project ID
+  PhysicalServerMemory.name: Name
+  PhysicalServerMemory.tenantId: Memory Customer ID
+  PhysicalServerMemory.id: Resource ID
+  PhysicalServerMemory.partNumber: Part Number
+  PhysicalServerMemory.manufacturer: Vendor
+  PhysicalServerMemory.type: Type
+  PhysicalServerMemory.serialNumber: SN
+  PhysicalServerMemory.bitWidth: Bit Width
+  PhysicalServerMemory.frequency: Current Frequency
+  PhysicalServerMemory.capacity: Capacity
+  PhysicalServerMemory.model: Model
+  PhysicalServerMemory.healthStatus: Health Status
+  PhysicalServerMemory.dn: Resource ID
+  PhysicalServerMemory.projectId: Project ID
+  PhysicalServerMemory.parentResId: Parent Resource ID
+  PhysicalServerNetworkAdapter.name: NIC Name
+  PhysicalServerNetworkAdapter.tenantId: Resource Customer ID
+  PhysicalServerNetworkAdapter.id: Resource ID
+  PhysicalServerNetworkAdapter.parentResId: Parent Resource ID
+  PhysicalServerNetworkAdapter.position: Position
+  PhysicalServerNetworkAdapter.cardModel: NIC Type
+  PhysicalServerNetworkAdapter.cardManufacturer: Vendor
+  PhysicalServerNetworkAdapter.healthState: Health Status
+  PhysicalServerNetworkAdapter.driverVersion: Driver Version
+  PhysicalServerNetworkAdapter.driverName: Driver Name
+  PhysicalServerNetworkAdapter.createTime: Created
+  PhysicalServerNetworkAdapter.nativeId: Native ID
+  PhysicalServerNetworkAdapter.projectId: Project ID
+  PhysicalServerNetworkAdapter.model: Model
+  PhysicalServerOpticalModule.tenantId: Resource Customer ID
+  PhysicalServerOpticalModule.id: Resource ID
+  PhysicalServerOpticalModule.partNumber: Part Number
+  PhysicalServerOpticalModule.channelNum: Channels
+  PhysicalServerOpticalModule.portResId: Network Port Resource ID
+  PhysicalServerOpticalModule.cardResId: NIC Resource ID
+  PhysicalServerOpticalModule.serialNumber: SN
+  PhysicalServerOpticalModule.operStatus: Health Status
+  PhysicalServerOpticalModule.adminStatus: Enabling Status
+  PhysicalServerOpticalModule.transType: Transceiver Type
+  PhysicalServerOpticalModule.vendorSn: SN
+  PhysicalServerOpticalModule.vendorName: Vendor
+  PhysicalServerOpticalModule.neResId: Device Resource ID
+  PhysicalServerOpticalModule.projectId: Project ID
+  PhysicalServerOpticalModule.ifName: Name
+  PhysicalServerPSU.productModel: Model
+  PhysicalServerPSU.unifiedHealthStatus: Health Status
+  PhysicalServerPSU.name: Power Supply Name
+  PhysicalServerPSU.tenantId: Resource Customer ID
+  PhysicalServerPSU.id: Resource ID
+  PhysicalServerPSU.parentResId: Parent Resource ID
+  PhysicalServerPSU.redundancyMode: Redundancy Mode
+  PhysicalServerPSU.workMode: Working Mode
+  PhysicalServerPSU.ratedPower: Rated Power
+  PhysicalServerPSU.sn: SN
+  PhysicalServerPSU.slotId: Slot ID
+  PhysicalServerPSU.manufacturer: Vendor
+  PhysicalServerPSU.projectId: Project ID
+  PhysicalServerPSU.resId: Resource ID
+  PhysicalServerPort.name: Port Name
+  PhysicalServerPort.tenantId: Resource Customer ID
+  PhysicalServerPort.id: Resource ID
+  PhysicalServerPort.portType: Medium Type
+  PhysicalServerPort.linkStatus: Connection Status
+  PhysicalServerPort.cardResId: NIC Resource ID
+  PhysicalServerPort.macAddress: MAC address
+  PhysicalServerPort.projectId: Project ID
+  PhysicalServerPort.parentResId: Parent Resource ID
+  PhysicalServerProcessor.tenantId: Resource Customer ID
+  PhysicalServerProcessor.id: Resource ID
+  PhysicalServerProcessor.slotId: Slot ID
+  PhysicalServerProcessor.frequency: Frequency
+  PhysicalServerProcessor.model: Model
+  PhysicalServerProcessor.manufacturer: Vendor
+  PhysicalServerProcessor.processorType: Processor Type
+  PhysicalServerProcessor.processorId: Processor ID
+  PhysicalServerProcessor.parentResId: Parent Resource ID
+  PhysicalServerProcessor.operStatus: Health Status
+  PhysicalServerProcessor.adminStatus: Processor Enabling Status
+  PhysicalServerProcessor.name: Name
+  PhysicalServerProcessor.projectId: Project ID
+  PhysicalServerProcessor.serialNumber: SN
+  PhysicalServerView.version: Firmware Version
+  PhysicalServerView.ipAddress: IP Address
+  PhysicalServerView.sn: SN
+  PhysicalServerView.location: Asset Location
+  PhysicalServerView.productName: Device Model
+  PhysicalServerView.manufacturer: Vendor
+  PhysicalServerView.refParentSubnet: Subnet ID
+  PhysicalServerView.classification: Device Classification
+  PhysicalServerView.mac: MAC Address
+  PhysicalServerView.assetNumber: Asset No.
+  PhysicalServerView.biosVersion: BIOS Version
+  PhysicalServerView.assetManager: Asset Manager
+  PhysicalServerView.serviceStartTime: serviceStartTime
+  PhysicalServerView.serviceDuration: Service Duration
+  PhysicalServerView.oriResId: Device ID
+  PhysicalServerView.bmcHostName: Hostname
+  PhysicalServerView.projectId: Project ID
+  PhysicalServerView.id: Resource ID
+  PhysicalServerView.tenantId: Resource Customer ID
+  PhysicalServerView.createTime: Created
+  PhysicalServerView.name: Name
+  PhysicalServerView.unifiedStatus: Device Status
+  PonDeviceEthernetPortKPI.ts: Collection Time
+  PonDeviceEthernetPortKPI.resId: Port ID
+  PonDeviceEthernetPortKPI.tenantId: Customer ID
+  PonDeviceEthernetPortKPI.parentId: Device ID
+  PonDeviceEthernetPortKPI.projectId: Project ID
+  PonDeviceEthernetPortKPI.portName: Port Name
+  PonDeviceEthernetPortKPI.hwOpticsRxPower: Optical Module Receive Optical Power
+  PonDeviceEthernetPortKPI.hwOpticsTxPower: Optical Module Transmit Power
+  PonDeviceEthernetPortKPI.ifHCInOctets: Port Receive Traffic in a Period
+  PonDeviceEthernetPortKPI.ifHCOutOctets: Port Transmit Traffic in a Period
+  PonDeviceEthernetPortKPI.ifInBandRate: Port Receive Bandwidth Utilization in a Period
+  PonDeviceEthernetPortKPI.ifOutBandRate: Port Transmit Bandwidth Utilization in a Period
+  PonDeviceEthernetPortKPI.ifHCInOctetsSpeed: Port receive rate within the period
+  PonDeviceEthernetPortKPI.ifHCOutOctetsSpeed: Port transmission rate within the period
+  PonDeviceKPI.ts: Collection Time
+  PonDeviceKPI.resId: Device ID
+  PonDeviceKPI.tenantId: Customer ID
+  PonDeviceKPI.parentId: Parent Resource ID
+  PonDeviceKPI.projectId: Project ID
+  PonDeviceKPI.cpuUsage: CPU Usage
+  PonDeviceKPI.memUsage: Memory Usage
+  PonDeviceKPI.neContrlableRate: Unreachable Rate on Current Day
+  PonDeviceKPI.nePingRespTime: Response Time
+  PonDeviceOnuKPI.ts: Collection Time
+  PonDeviceOnuKPI.resId: Device ID
+  PonDeviceOnuKPI.tenantId: Customer ID
+  PonDeviceOnuKPI.parentId: Partner ID
+  PonDeviceOnuKPI.projectId: Project ID
+  PonDeviceOnuKPI.onuHwOpticsRxPower: Optical Module Receive Optical Power
+  PonDeviceOnuKPI.onuHwOpticsTxPower: Optical Module Transmit Power
+  PonDeviceOnuKPI.hwGponOntOpticsOltRxOntPower: ONU Optical Power Received by OLT
+  PonDeviceOnuKPI.onuhwOpticsTemperature: Optical Module Temperature
+  PonDeviceOnuKPI.temperature: CPU Temperature
+  PonDeviceOnuKPI.memUsage: Memory Usage
+  PonDeviceOnuKPI.cpuUsage: CPU Usage
+  PonDeviceOnuKPI.ifHCInOctetsSpeed: Receive Rate in a Period
+  PonDeviceOnuKPI.ifHCOutOctetsSpeed: Transmit Rate in a Period
+  PonDeviceOnuKPI.ifInBandRate: Receive Bandwidth Usage in a Period
+  PonDeviceOnuKPI.ifOutBandRate: Transmit Bandwidth Usage in a Period
+  PonDeviceOnuKPI.downBipError: LOFi alarms in a Period
+  PonDevicePonPortKPI.ts: Collection Time
+  PonDevicePonPortKPI.resId: Port ID
+  PonDevicePonPortKPI.tenantId: Customer ID
+  PonDevicePonPortKPI.parentId: Device ID
+  PonDevicePonPortKPI.projectId: Project ID
+  PonDevicePonPortKPI.portName: Port Name
+  PonDevicePonPortKPI.ifInBandRate: Port Receive Bandwidth Utilization in a Period
+  PonDevicePonPortKPI.ifOutBandRate: Port Transmit Bandwidth Utilization in a Period
+  PonDevicePonPortKPI.onuHwOpticsTxPower: Optical Module Transmit Power
+  PonDevicePonPortKPI.hwOpticsTemperature: PON Optical Module Temperature
+  PonDevicePonPortKPI.ifHCInOctetsSpeed: Port receive rate within the period
+  PonDevicePonPortKPI.ifHCOutOctetsSpeed: Port transmission rate within the period
+  SYS_BackupPower.name: Resource name
+  SYS_BackupPower.id: ID
+  SYS_BackupPower.tenantId: customer ID
+  SYS_BackupPower.elecLabel: ElectricalLabel
+  SYS_BackupPower.sn: serialNumber
+  SYS_BackupPower.backupPowerType: BackupPowerType
+  SYS_BackupPower.parentResId: neid
+  SYS_BackupPower.projectId: projectId
+  SYS_BackupPower.location: location
+  SYS_BackupPower.chargeTimes: ChargeTimes
+  SYS_BackupPower.parentId: ChassisId
+  SYS_BackupPower.controllerId: ControllerId
+  SYS_BackupPower.firmwareVer: FirmwareVersion
+  SYS_BackupPower.runningStatus: RunningStatus
+  SYS_BackupPower.healthStatus: HealthStatus
+  SYS_BackupPower.manufacturedDate: ManufacturedDate
+  SYS_BackupPower.backupPowerId: BackupPowerId
+  SYS_BackupPower.remainLifeDays: RemainingLifeDays
+  SYS_Chassis.unifiedRunningStatus: Running Status
+  SYS_Chassis.tenantId: Resource Customer ID
+  SYS_Chassis.id: id
+  SYS_Chassis.projectId: Project ID
+  SYS_Chassis.name: Resource Name
+  SYS_Chassis.oriResId: Chassis ID
+  SYS_Chassis.parentResId: Parent Resource ID
+  SYS_Chassis.curSupplyMode: Current Power Supply Mode
+  SYS_Chassis.systemSupplyMode: System Power Supply Mode
+  SYS_Chassis.macAddress: MAC Address
+  SYS_Chassis.logicType: Type
+  SYS_Chassis.height: Height
+  SYS_Chassis.model: Chassis Model
+  SYS_Chassis.wwn: WWN
+  SYS_Chassis.temperature: Temperature
+  SYS_Chassis.boardType: Motherboard Type
+  SYS_Chassis.slot: Slot ID
+  SYS_Chassis.chassisId: Chassis ID
+  SYS_Chassis.sn: SN
+  SYS_Chassis.healthStatus: Health Status
+  SYS_Controller.tenantId: Customer ID
+  SYS_Controller.id: Resource ID
+  SYS_Controller.createTime: Created
+  SYS_Controller.name: Name
+  SYS_Controller.parentId: Parent Object ID
+  SYS_Controller.model: Controller Type
+  SYS_Controller.temperature: temperature
+  SYS_Controller.cpuCount: Controller CPUs
+  SYS_Controller.oriResId: Controller ID
+  SYS_Controller.bomId: BOM Code
+  SYS_Controller.barCode: Barcode
+  SYS_Controller.parentResId: Storage Device ID
+  SYS_Controller.memorySize: Cache Size
+  SYS_Controller.softVer: Firmware version
+  SYS_Controller.location: Location Information
+  SYS_Controller.healthStatus: Health Status
+  SYS_Controller.runningStatus: Running Status
+  SYS_Controller.role: Role
+  SYS_Fan.unifiedHealthStatus: Health Status
+  SYS_Fan.id: ID
+  SYS_Fan.tenantId: Customer ID
+  SYS_Fan.projectId: Project ID
+  SYS_Fan.name: Name
+  SYS_Fan.elecLabel: Electronic Label
+  SYS_Fan.parentResId: Parent Resource ID
+  SYS_Fan.type: Managed Object Type ID
+  SYS_Fan.slot: Slot ID
+  SYS_Fan.location: Position
+  SYS_Fan.description: Fan Description
+  SYS_Fan.boardType: Model
+  SYS_Fan.bomId: BOM
+  SYS_Fan.barCode: Huawei SN
+  SYS_Fan.runningStatus: Running Status
+  SYS_Fan.runLevel: Run Level
+  SYS_PowerSupply.unifiedHealthStatus: Health Status
+  SYS_PowerSupply.id: ID
+  SYS_PowerSupply.tenantId: Customer ID
+  SYS_PowerSupply.name: Name
+  SYS_PowerSupply.slot: Slot ID
+  SYS_PowerSupply.elecLabel: Electronic Label
+  SYS_PowerSupply.parentResId: Storage Device ID
+  SYS_PowerSupply.bomCode: BOM Code
+  SYS_PowerSupply.powerMode: Power Supply Mode
+  SYS_PowerSupply.sn: SN
+  SYS_PowerSupply.description: Remarks
+  SYS_PowerSupply.boardType: Board Type
+  SYS_PowerSupply.barCode: barCode
+  SYS_PowerSupply.location: Location Information
+  SYS_PowerSupply.temperature: Temperature
+  SYS_PowerSupply.productModel: Model
+  SYS_PowerSupply.powerVersion: Firmware Version
+  SYS_PowerSupply.produceDate: Manufacturing Date
+  SYS_PowerSupply.powerType: Power Supply Type
+  SYS_PowerSupply.runningStatus: Running Status
+  SYS_PowerSupply.manufacturer: Vendor
+  SYS_PowerSupply.projectId: Project ID
+  SYS_StorageDisk.unifiedHealthStatus: Health Status
+  SYS_StorageDisk.vendor: Vendor
+  SYS_StorageDisk.tenantId: Customer ID
+  SYS_StorageDisk.name: Name
+  SYS_StorageDisk.description: description
+  SYS_StorageDisk.virtualDisk: Virtual Disk
+  SYS_StorageDisk.parentResId: Storage device ID
+  SYS_StorageDisk.devRole: Device Role
+  SYS_StorageDisk.bomId: BOM Code
+  SYS_StorageDisk.barCode: Barcode
+  SYS_StorageDisk.role: Storage Medium Role
+  SYS_StorageDisk.totalCapacity: Total Capacity
+  SYS_StorageDisk.remainLife: Remaining Service Life
+  SYS_StorageDisk.wearRate: Wear Rate
+  SYS_StorageDisk.diskId: Disk ID
+  SYS_StorageDisk.speed: Rotational Speed
+  SYS_StorageDisk.sn: SN
+  SYS_StorageDisk.firmware: Firmware version
+  SYS_StorageDisk.slotNumber: Slot ID
+  SYS_StorageDisk.projectId: Project ID
+  SYS_StorageDisk.logicalType: logicalType
+  SYS_StorageDisk.diskType: Physical Type
+  SYS_StoragePort.ipAddress: IP Address
+  SYS_StoragePort.bandwidth: Bandwidth
+  SYS_StoragePort.id: ID
+  SYS_StoragePort.tenantId: Customer ID
+  SYS_StoragePort.name: Name
+  SYS_StoragePort.remotePortWwn: Remote port WWN
+  SYS_StoragePort.remoteNodeWwn: Remote Node WWN
+  SYS_StoragePort.lostSync: Synchronization Failures
+  SYS_StoragePort.ipv6Mask: IPv6 Subnet Mask
+  SYS_StoragePort.ipv4Mask: IPv4 Subnet Mask
+  SYS_StoragePort.firmwareVersion: Firmware Version
+  SYS_StoragePort.parentResId: Storage Device ID
+  SYS_StoragePort.ipv6Gateway: IPv6 Gateway
+  SYS_StoragePort.ipv4Gateway: IPv4 Gateway
+  SYS_StoragePort.logicType: Logic Port Type
+  SYS_StoragePort.maxSpeed: Max. Operating Rate
+  SYS_StoragePort.phySlotNum: slot ID
+  SYS_StoragePort.location: Position
+  SYS_StoragePort.speed: Running Rate
+  SYS_StoragePort.bondName: Port Binding Name
+  SYS_StoragePort.mgmtIpv6: IPv6 Address
+  SYS_StoragePort.mgmtIp: IPv4 Address
+  SYS_StoragePort.mac: MAC Address
+  SYS_StoragePort.wwn: WWN
+  SYS_StoragePort.portType: Port Type
+  SYS_StoragePort.healthStatus: Health Status
+  SYS_StoragePort.runningStatus: Running Status
+  SYS_StoragePort.connectStatus: Connection Status
+  SYS_StoragePort.portId: Port ID
+  ServerDeviceKPI.ts: Collection Time
+  ServerDeviceKPI.resId: Device ID
+  ServerDeviceKPI.tenantId: Customer ID
+  ServerDeviceKPI.parentId: Parent ID
+  ServerDeviceKPI.projectId: Project ID
+  ServerDeviceKPI.cpuUsage: Average CPU Usage
+  ServerDeviceKPI.memUsage: Average Memory Usage
+  ServerDeviceKPI.systemPower: Device Power
+  ServerDeviceKPI.averagePower: Average Power
+  ServerDeviceKPI.peakPower: Peak Power
+  StorageDeviceKPI.ts: Collection Time
+  StorageDeviceKPI.resId: Device ID
+  StorageDeviceKPI.tenantId: Customer ID
+  StorageDeviceKPI.parentId: Parent ID
+  StorageDeviceKPI.projectId: Project ID
+  StorageDeviceKPI.cpuusage: Device CPU Usage
+  StorageDeviceKPI.memoryusage: Device Memory Usage
+  StorageHardDriveKPI.ts: Collection Time
+  StorageHardDriveKPI.resId: Disk ID
+  StorageHardDriveKPI.tenantId: Customer ID
+  StorageHardDriveKPI.parentId: Device ID
+  StorageHardDriveKPI.projectId: Project ID
+  StorageHardDriveKPI.utility: Disk Usage
+  StorageHardDriveKPI.avgreadiosize: Average Disk Read I/O Size
+  StorageHardDriveKPI.avgwriteiosize: Average Disk Write I/O Size
+  TBL_DEVICE_EOX_RESULT.RES_ID: device id
+  TBL_DEVICE_EOX_RESULT.BASE_ID: Device model and version.
+  TBL_DEVICE_EOX_RESULT.EOX_STATUS: Lifecycle Status
+  TBL_DEVICE_EOX_RESULT.EOX_TIME: eox time
+  TBL_DEVICE_EOX_RESULT.UPDATE_TIME: update time
+  TBL_DEVICE_EOX_RESULT.TENANT_ID: tenant id
+  TBL_DEVICE_EOX_RESULT.DEVICE_TYPE: device type
+  TBL_TERMINAL_INFO.ID: ID
+  TBL_TERMINAL_INFO.NAME: resource name
+  TBL_TERMINAL_INFO.CATEGORY: category
+  TBL_TERMINAL_INFO.IP: ip address
+  TBL_TERMINAL_INFO.MAC: mac address
+  TBL_TERMINAL_INFO.CLASS_NAME: class name
+  T_CURRENT_ALARM.CSN: Alarm SN
+  T_CURRENT_ALARM.CLEARED: Clearance Status
+  T_CURRENT_ALARM.CLEARUSER: Cleared By
+  T_CURRENT_ALARM.CLEARUTC: Clearance Time
+  T_CURRENT_ALARM.CLEARCATEGORY: Clearance Category
+  T_CURRENT_ALARM.ACKED: Acknowledgment Status
+  T_CURRENT_ALARM.ACKUSER: Alarm Acknowledgment Operator
+  T_CURRENT_ALARM.ACKUTC: Acknowledgment Time
+  T_CURRENT_ALARM.OCCURUTC: Alarm Generation Time
+  T_CURRENT_ALARM.ARRIVEUTC: Alarm Arrival Time
+  T_CURRENT_ALARM.LATESTOCCURUTC: Last Alarm Occurrence Time
+  T_CURRENT_ALARM.MEDN: NE ID
+  T_CURRENT_ALARM.MENAME: NE Name
+  T_CURRENT_ALARM.METYPE: NE Type
+  T_CURRENT_ALARM.ORIGINSYSTEMTYPE: Source System Type
+  T_CURRENT_ALARM.MOI: Location Info
+  T_CURRENT_ALARM.IDENTIFIER: Root Alarm Flag
+  T_CURRENT_ALARM.SUBCSN: Alarm Device SN
+  T_CURRENT_ALARM.EVENTTYPE: Event Type
+  T_CURRENT_ALARM.ALARMNAME: Alarm Name
+  T_CURRENT_ALARM.SEVERITY: Alarm Severity
+  T_CURRENT_ALARM.PROBABLECAUSE: Possible Cause Description
+  T_CURRENT_ALARM.AFFECTEDSERVICE: Affected Service Name
+  T_CURRENT_ALARM.ADDITIONALINFORMATION: Additional Information
+  T_CURRENT_ALARM.COMMENT: Remarks
+  T_CURRENT_ALARM.TENANT: Customer Name
+  T_CURRENT_ALARM.TENANTID: Customer ID
+  T_CURRENT_ALARM.ORIGINSYSTEMNAME: Source System Name
+  T_CURRENT_ALARM.REGION: Region Name
+  T_CURRENT_ALARM.DOMAIN: Domain
+  T_CURRENT_ALARM.MOC: Object Type
+  T_CURRENT_ALARM.MECATEGORY: NE Category
+  T_CURRENT_ALARM.VERSION: Change Version
+  T_CURRENT_ALARM.CHANGEFLAG: Alarm Change Type
+  T_CURRENT_ALARM.LOCATION: Alarm Object Location
+  T_CURRENT_ALARM.CLEARTIME: NE Local Time upon Alarm Clearance
+  T_CURRENT_ALARM.OCCURTIME: NE Local Time upon Alarm Occurrence
+  T_CURRENT_ALARM.LATESTOCCURTIME: NE Local Time upon Last Occurrence
+  T_CURRENT_ALARM.PRODUCTNAME: NE Type
+  T_CURRENT_ALARM.MODN: Lower-level Resource ID
+  T_CURRENT_ALARM.MONAME: Lower-level Resource Object Name
+  T_CURRENT_ALARM.STREXT8: STREXT8
+  T_CURRENT_ALARM.STREXT13: String Extension 13
+  T_CURRENT_ALARM.COMMENTUTC: Time of Comment
+  T_CURRENT_ALARM.COMMENTUSER: Comment User
+  V_DEVICE_ALL.RES_ID: Resource ID.
+  V_DEVICE_ALL.DEVICE_NAME: Resource Name
+  V_DEVICE_ALL.CLASSIFICATION: Resource Category
+  V_DEVICE_ALL.IP_ADDRESS: IP Address
+  V_DEVICE_ALL.MAC: MAC Physical Address
+  V_DEVICE_ALL.ESN: SN
+  V_DEVICE_ALL.PRODUCT_NAME: Device Model
+  V_DEVICE_ALL.TOP_LEVEL_FIELD: Class Name
+  V_SITE.SITE_ID: Site ID
+  V_SITE.TENANT_ID: Customer ID
+  V_SITE.NAME: Site Name
+  V_SITE.REF_PARENT_SUBNET: Parent Site ID
+  V_SITE.ALIAS: Site Alias
+  V_SITE.SITE_TYPE: Site Type
+  V_SITE.CREATE_TIME: Site Creation Time
+  V_TENANT.REL_TENANT_ID: Customer ID
+  V_TENANT.TENANT_NAME: Customer Name
+  V_TENANT.MAIN_TENANT_ID: Main Customer ID
+enums:
+  EntCollaborationElement.unifiedStatus:
+  - value: '0'
+    label: Normal
+  - value: '1'
+    label: Offline
+  - value: '2'
+    label: Alarm
+  - value: '3'
+    label: Offline
+  - value: '4'
+    label: Unregistered
+  EntCollaborationElement.classification:
+  - value: Collaboration
+    label: Collaboration
+  EntNetworkElementView.classification:
+  - value: ne.category.switch
+    label: Switch
+  - value: LSW
+    label: Switch
+  - value: ne.category.ac
+    label: WAC
+  - value: AC
+    label: WAC
+  - value: WAC
+    label: WAC
+  - value: ne.category.router
+    label: Router
+  - value: AR
+    label: Router
+  - value: ne.category.firewall
+    label: Firewall
+  - value: FW
+    label: Firewall
+  - value: ne.category.fatap
+    label: AP
+  - value: AP
+    label: AP
+  - value: ne.category.ap
+    label: AP
+  - value: TianGuan
+    label: TianGuan
+  - value: ne.category.tianguan
+    label: TianGuan
+  - value: ne.category.printer
+    label: Printer
+  - value: ne.category.ups
+    label: UPS
+  - value: ne.category.lb
+    label: LB
+  - value: ne.category.unknown
+    label: Others
+  EntNetworkElementView.manufacturer: []
+  EntNetworkElementView.unifiedStatus:
+  - value: '0'
+    label: Normal
+  - value: '1'
+    label: Offline
+  - value: '2'
+    label: Alarm
+  - value: '3'
+    label: Offline
+  - value: '4'
+    label: Unregistered
+  EntPonElement.manufacturer: []
+  EntPonElement.adminState:
+  - value: Enabled
+    label: Enabled
+  - value: Disabled
+    label: Disabled
+  - value: active
+    label: Active
+  - value: deactive
+    label: Deactive
+  EntPonElement.classification:
+  - value: ne.category.olt
+    label: OLT
+  - value: ne.category.pon.onu
+    label: ONU
+  - value: ne.category.pon.spl
+    label: GPON
+  EntPonElement.unifiedStatus:
+  - value: '0'
+    label: Normal
+  - value: '1'
+    label: Offline
+  - value: '2'
+    label: Alarm
+  - value: '3'
+    label: Offline
+  - value: '4'
+    label: Unregistered
+  EntTerminalElement.status:
+  - value: 99
+    label: Unknown
+  - value: 0
+    label: Unregistered
+  - value: 1
+    label: Online
+  - value: -1
+    label: Offline
+  EntTerminalElement.type:
+  - value: AccessPoint
+    label: AccessPoint
+  - value: AudioImagingOrVideoEquipment
+    label: AudioImagingOrVideoEquipment
+  - value: Desktop
+    label: Desktop
+  - value: FirewallAndSecurityAppliance
+    label: FirewallAndSecurityAppliance
+  - value: HIT
+    label: HIT
+  - value: IPCamera
+    label: IPCamera
+  - value: InternetOfThings
+    label: InternetOfThings
+  - value: Laptop
+    label: Laptop
+  - value: MedicalDevice
+    label: MedicalDevice
+  - value: MobilePhone
+    label: MobilePhone
+  - value: OperatingSystem
+    label: OperatingSystem
+  - value: Others
+    label: Others
+  - value: Bridge
+    label: Bridge
+  - value: FinancialEquipment
+    label: FinancialEquipment
+  - value: Gateway
+    label: Gateway
+  - value: HandheldComputers
+    label: HandheldComputers
+  - value: LoadBalancer
+    label: LoadBalancer
+  - value: MonitoringAndTestingDevice
+    label: MonitoringAndTestingDevice
+  - value: NetworkAccessDevice
+    label: NetworkAccessDevice
+  - value: PBX
+    label: PBX
+  - value: PhysicalSecurity
+    label: PhysicalSecurity
+  - value: ThinClient
+    label: ThinClient
+  - value: WANAccelerator
+    label: WANAccelerator
+  - value: PersonalComputer
+    label: PersonalComputer
+  - value: PowerDevice
+    label: PowerDevice
+  - value: Printer
+    label: Printer
+  - value: Router
+    label: Router
+  - value: Server
+    label: Server
+  - value: SetTopBox
+    label: SetTopBox
+  - value: StorageDevice
+    label: StorageDevice
+  - value: Switch
+    label: Switch
+  - value: Tablet
+    label: Tablet
+  - value: VoIPDevice
+    label: VoIPDevice
+  - value: Watch
+    label: Watch
+  - value: WirelessDevice
+    label: WirelessDevice
+  EntTerminalElement.vendor: []
+  EntTerminalElement.priority:
+  - value: 10
+    label: VIP
+  - value: 20
+    label: Important
+  - value: 30
+    label: Common
+  EntTerminalElement.source:
+  - value: '0'
+    label: Automatic identification
+  - value: '1'
+    label: Administrator added
+  - value: '2'
+    label: User self-registration
+  - value: '3'
+    label: Boarding self-registration
+  - value: '4'
+    label: MDM self-registration
+  - value: '5'
+    label: Terminal identification and discovery
+  - value: '6'
+    label: Third-party system added
+  - value: '7'
+    label: Device reporting
+  - value: '8'
+    label: Device scanning
+  - value: '9'
+    label: Qiankun OP synchronization
+  - value: '10'
+    label: IdeaHub
+  EntTerminalElement.blockStatus:
+  - value: '0'
+    label: Not blocked
+  - value: '1'
+    label: MAC blocked
+  - value: '2'
+    label: Port shutdown
+  EnterpriseFrame.unifiedRunningStatus:
+  - value: 0
+    label: unknow
+  - value: 1
+    label: normal
+  - value: 2
+    label: running
+  - value: 3
+    label: high_temp_sleep
+  - value: 4
+    label: online
+  - value: 5
+    label: offline
+  - value: 6
+    label: error
+  EnterpriseFrame.manufacturer: []
+  EnterpriseFrame.adminState:
+  - value: 4
+    label: normal
+  - value: 11
+    label: normal
+  - value: 2
+    label: error
+  - value: 3
+    label: error
+  - value: 12
+    label: error
+  - value: 13
+    label: important
+  - value: 1
+    label: unknow
+  - value: -1
+    label: unknow
+  EnterpriseNetworkLTP.derivedOccupied:
+  - value: 0
+    label: occupied
+  - value: 1
+    label: idle
+  EnterpriseNetworkLTP.interfaceType:
+  - value: '1'
+    label: OTHER
+  - value: '2'
+    label: ETHERNET
+  - value: '3'
+    label: ETH-TRUNK
+  - value: '4'
+    label: VIRTUAL_ETHERNET
+  - value: '5'
+    label: ATM
+  - value: '6'
+    label: POS
+  - value: '7'
+    label: SERIAL
+  - value: '8'
+    label: VLANIF
+  - value: '9'
+    label: E1
+  - value: '10'
+    label: T1
+  - value: '11'
+    label: CPOS
+  - value: '12'
+    label: TUNNEL
+  - value: '13'
+    label: LOOPBACK
+  - value: '14'
+    label: IP-TRUNK
+  - value: '15'
+    label: VIRTUAL-TEMPLATE
+  - value: '16'
+    label: RING-IF
+  - value: '17'
+    label: MFR
+  - value: '18'
+    label: MP-GROUP
+  - value: '19'
+    label: AUX
+  - value: '20'
+    label: E3
+  - value: '21'
+    label: T3
+  - value: '22'
+    label: METH
+  - value: '23'
+    label: 'NULL'
+  - value: '24'
+    label: RPR
+  - value: '25'
+    label: EPON
+  - value: '26'
+    label: WLAN-ESS
+  - value: '27'
+    label: GPON
+  - value: '28'
+    label: WLAN-DBSS
+  - value: '29'
+    label: WLAN-MESH
+  - value: '30'
+    label: VBDIF
+  - value: '31'
+    label: NVE
+  - value: '32'
+    label: CELLULAR
+  - value: '33'
+    label: UBR
+  - value: '34'
+    label: UBR-E
+  - value: '35'
+    label: HL
+  - value: '1025'
+    label: FLEXE-1025
+  - value: '65559'
+    label: FLEXE-65559
+  - value: '65635'
+    label: FLEXE-65635
+  EnterpriseNetworkLTP.adminState:
+  - value: active
+    label: Up
+  - value: inactive
+    label: Down
+  - value: test
+    label: Planning
+  EnterpriseNetworkLTP.operState:
+  - value: active
+    label: Up
+  - value: inactive
+    label: Down
+  - value: unknown
+    label: Unknown
+  EnterpriseNetworkLTP.ifType:
+  - value: 1
+    label: OTHER
+  - value: 2
+    label: ETHERNET
+  - value: 3
+    label: ETH-TRUNK
+  - value: 4
+    label: VIRTUAL_ETHERNET
+  - value: 5
+    label: ATM
+  - value: 6
+    label: POS
+  - value: 7
+    label: SERIAL
+  - value: 8
+    label: VLANIF
+  - value: 9
+    label: E1
+  - value: 10
+    label: T1
+  - value: 11
+    label: CPOS
+  - value: 12
+    label: TUNNEL
+  - value: 13
+    label: LOOPBACK
+  - value: 14
+    label: IP-TRUNK
+  - value: 15
+    label: VIRTUAL-TEMPLATE
+  - value: 16
+    label: RING-IF
+  - value: 17
+    label: MFR
+  - value: 18
+    label: MP-GROUP
+  - value: 19
+    label: AUX
+  - value: 20
+    label: E3
+  - value: 21
+    label: T3
+  - value: 22
+    label: METH
+  - value: 23
+    label: 'NULL'
+  - value: 24
+    label: RPR
+  - value: 25
+    label: EPON
+  - value: 26
+    label: WLAN-ESS
+  - value: 27
+    label: GPON
+  - value: 28
+    label: WLAN-DBSS
+  - value: 29
+    label: WLAN-MESH
+  - value: 30
+    label: VBDIF
+  - value: 31
+    label: NVE
+  - value: 32
+    label: CELLULAR
+  - value: 33
+    label: UBR
+  - value: 34
+    label: UBR-E
+  - value: 35
+    label: HL
+  - value: 1025
+    label: FLEXE-1025
+  - value: 65559
+    label: FLEXE-65559
+  - value: 65635
+    label: FLEXE-65635
+  EnterpriseOpticalModule.vendorName: []
+  EnterprisePhysicalLink.direction:
+  - value: unidirectional
+    label: Unidirectional
+  - value: bidirectional
+    label: Bidirectional
+  EnterprisePhysicalLink.linkStatus:
+  - value: 0
+    label: NORMAL
+  - value: 1
+    label: UNKNOWN
+  - value: 2
+    label: FAULT
+  - value: 3
+    label: FAULT
+  - value: 4
+    label: OFFLINE
+  - value: 5
+    label: UNMANAGE
+  EnterprisePhysicalLink.linkType:
+  - value: 1
+    label: LLDP
+  - value: 2
+    label: SBS
+  - value: 3
+    label: MAC
+  - value: 4
+    label: CDP
+  - value: 5
+    label: IP
+  - value: 6
+    label: EthTrunk
+  - value: 7
+    label: CSP
+  - value: 8
+    label: ServerInternal
+  - value: 9
+    label: Search
+  - value: 10
+    label: FC
+  - value: 11
+    label: PlanImport
+  - value: 12
+    label: AID
+  - value: 13
+    label: OMCI
+  - value: 99
+    label: ManuallyCreate
+  - value: 100
+    label: DcnNorth
+  EnterpriseSlot.unifiedHealthStatus:
+  - value: 0
+    label: unknown
+  - value: 1
+    label: normal
+  - value: 2
+    label: fault
+  - value: 3
+    label: warning
+  - value: 4
+    label: minor
+  - value: 5
+    label: major
+  - value: 6
+    label: critical
+  - value: 7
+    label: error
+  - value: 8
+    label: offline
+  - value: 9
+    label: inconsistent
+  - value: 10
+    label: noInput
+  - value: 11
+    label: absent
+  EnterpriseSlot.functionType:
+  - value: FAN
+    label: FAN
+  - value: PWR
+    label: PWR
+  - value: OTHER
+    label: OTHER
+  EnterpriseSlot.manufacturer: []
+  EnterpriseSlot.adminstatus:
+  - value: 4
+    label: normal
+  - value: 11
+    label: normal
+  - value: 2
+    label: error
+  - value: 3
+    label: error
+  - value: 12
+    label: error
+  - value: 13
+    label: important
+  - value: 1
+    label: unknow
+  - value: -1
+    label: unknow
+  FCSwitchDevice.unifiedStatus:
+  - value: '0'
+    label: Normal
+  - value: '1'
+    label: Offline
+  - value: '2'
+    label: Alarm
+  - value: '3'
+    label: Offline
+  - value: '4'
+    label: Unregistered
+  FCSwitchDevice.manufacturer: []
+  HuaweiStorageDevice.unifiedStatus:
+  - value: '0'
+    label: Normal
+  - value: '1'
+    label: Offline
+  - value: '2'
+    label: Alarm
+  - value: '3'
+    label: Offline
+  - value: '4'
+    label: Unregistered
+  HuaweiStorageDevice.subClassName:
+  - value: EnterpriseStorage
+    label: Enterprise flash storage device
+  - value: FusionStorageDevice
+    label: Distributed storage device
+  - value: SmisStorageDevice
+    label: Lenovo SMIS storage device
+  - value: HuaweiSmisStorageDevice
+    label: Huawei SMIS storage device
+  - value: SYS_ProtectDevice
+    label: Data protection appliance and backup cluster storage device
+  - value: DsmStorageDevice
+    label: Mobile specification DSM and DFS storage device
+  - value: HPEStorageDevice
+    label: HPE storage device
+  - value: VSPStorageDevice
+    label: VSP storage device
+  - value: ETHSwitchDevice
+    label: Ethernet switch device
+  - value: FCSwitchDevice
+    label: FC switch device
+  HuaweiStorageDevice.deviceType:
+  - value: storage
+    label: Storage Device
+  - value: fcswitch
+    label: FC switch
+  HuaweiStorageDevice.manufacturer: []
+  NetworkApRadioKPI.frequency:
+  - value: '1'
+    label: 2.4G
+  - value: '2'
+    label: 5G
+  - value: '3'
+    label: 6G
+  PhysicalServerDisk.unifiedHealthStatus:
+  - value: 0
+    label: unknown
+  - value: 1
+    label: normal
+  - value: 2
+    label: fault
+  - value: 3
+    label: about_to_fault
+  - value: 4
+    label: single_link
+  - value: 5
+    label: sub_healthy
+  - value: 6
+    label: erasing
+  - value: 7
+    label: erasing_check
+  - value: 8
+    label: warning
+  - value: 9
+    label: average
+  - value: 10
+    label: serious
+  - value: 11
+    label: critical
+  - value: 12
+    label: wrong
+  PhysicalServerDisk.interfaceType:
+  - value: SPI
+    label: SPI type
+  - value: PCIe
+    label: PCIe type
+  - value: AHCI
+    label: AHCI type
+  - value: UHCI
+    label: UHCI type
+  - value: SAS
+    label: SAS type
+  - value: SATA
+    label: SATA type
+  - value: USB
+    label: USB type
+  - value: NVMe
+    label: NVMe type
+  - value: FC
+    label: FC type
+  - value: iSCSI
+    label: iSCSI type
+  - value: FCoE
+    label: FCoE type
+  - value: NVMeOverFabrics
+    label: NVMe over Fabrics type
+  - value: SMB
+    label: SMB type
+  - value: NFSv3
+    label: NFSv3 type
+  - value: NFSv4
+    label: NFSv4 type
+  - value: HTTP
+    label: HTTP type
+  - value: HTTPS
+    label: HTTPS type
+  - value: FTP
+    label: FTP type
+  - value: SFTP
+    label: SFTP type
+  PhysicalServerDisk.mediaType:
+  - value: HDD
+    label: Hard Disk Drive
+  - value: SSD
+    label: Solid State Drive
+  - value: SMR
+    label: Shingled Magnetic Recording
+  PhysicalServerDisk.capacity:
+  - value: -1
+    label: --
+  PhysicalServerDisk.manufacturer: []
+  PhysicalServerFan.unifiedHealthStatus:
+  - value: 0
+    label: unknown
+  - value: 1
+    label: normal
+  - value: 2
+    label: fault
+  - value: 3
+    label: warning
+  - value: 4
+    label: average
+  - value: 5
+    label: serious
+  - value: 6
+    label: critical
+  - value: 7
+    label: wrong
+  - value: 8
+    label: offline
+  PhysicalServerFan.manufacturer: []
+  PhysicalServerMemory.manufacturer: []
+  PhysicalServerMemory.healthStatus:
+  - value: 0
+    label: normal
+  - value: 1
+    label: warning
+  - value: 2
+    label: average
+  - value: 3
+    label: serious
+  - value: 4
+    label: critical
+  - value: -1
+    label: wrong
+  - value: -2
+    label: unknown
+  PhysicalServerNetworkAdapter.healthState:
+  - value: OK
+    label: normal
+  - value: Warning
+    label: warning
+  - value: Critical
+    label: critical
+  - value: Unknown
+    label: unknown
+  PhysicalServerOpticalModule.operStatus:
+  - value: OK
+    label: normal
+  - value: Warning
+    label: warning
+  - value: Critical
+    label: critical
+  - value: Unknown
+    label: unknown
+  PhysicalServerOpticalModule.vendorName: []
+  PhysicalServerPSU.unifiedHealthStatus:
+  - value: 0
+    label: unknown
+  - value: 1
+    label: normal
+  - value: 2
+    label: fault
+  - value: 3
+    label: warning
+  - value: 4
+    label: minor
+  - value: 5
+    label: major
+  - value: 6
+    label: critical
+  - value: 7
+    label: error
+  - value: 8
+    label: offline
+  - value: 9
+    label: inconsistent
+  - value: 10
+    label: noInput
+  - value: 11
+    label: absent
+  PhysicalServerPSU.redundancyMode:
+  - value: Sharing
+    label: Load Balancing
+  - value: Failover
+    label: Active Standby mode
+  PhysicalServerPSU.workMode:
+  - value: Active
+    label: Active
+  - value: Backup
+    label: Backup
+  PhysicalServerPSU.manufacturer: []
+  PhysicalServerPort.portType:
+  - value: OpticalPort
+    label: OpticalPort
+  - value: ElectricalPort
+    label: ElectricalPort
+  PhysicalServerPort.linkStatus:
+  - value: Up
+    label: LinkUp
+  - value: Down
+    label: LinkDown
+  - value: NoLink
+    label: NoLink
+  - value: Unknown
+    label: Unknown
+  PhysicalServerProcessor.frequency:
+  - value: -1
+    label: --
+  PhysicalServerProcessor.manufacturer: []
+  PhysicalServerProcessor.operStatus:
+  - value: 0
+    label: normal
+  - value: 1
+    label: warning
+  - value: 2
+    label: minor
+  - value: 3
+    label: major
+  - value: 4
+    label: critical
+  - value: -1
+    label: error
+  - value: -2
+    label: unknown
+  PhysicalServerProcessor.adminStatus:
+  - value: '0'
+    label: unknown
+  - value: '1'
+    label: enabled
+  - value: '2'
+    label: disabled
+  - value: '-1'
+    label: unknown
+  PhysicalServerView.classification:
+  - value: ne.category.server.chassis
+    label: Blade server
+  - value: ne.category.server.rack
+    label: Rack server
+  - value: ne.category.server.highdensity
+    label: High-density server
+  - value: ne.category.server.kunlun
+    label: KunLun server
+  - value: ne.category.server.taishan
+    label: TaiShan server
+  - value: ne.category.server.heterogeneous
+    label: Heterogeneous server
+  - value: ne.category.server.enclosure
+    label: Cabinet
+  - value: ne.category.server.litechassisserver
+    label: Lightweight chassis server
+  - value: ne.category.server.other
+    label: Other server
+  - value: ne.category.server.blade
+    label: Blade server
+  - value: ne.category.server.switch
+    label: Switch board
+  - value: ne.category.server.edge
+    label: Intelligent edge station
+  - value: ne.category.server.subrack
+    label: Tiangong chassis server
+  - value: ne.category.server
+    label: Server
+  PhysicalServerView.unifiedStatus:
+  - value: '0'
+    label: Normal
+  - value: '1'
+    label: Offline
+  - value: '2'
+    label: Alarm
+  - value: '3'
+    label: Offline
+  - value: '4'
+    label: Unregistered
+  SYS_BackupPower.backupPowerType:
+  - value: '0'
+    label: BBU
+  SYS_BackupPower.runningStatus:
+  - value: '0'
+    label: unknown
+  - value: '1'
+    label: normal
+  - value: '2'
+    label: running
+  - value: '27'
+    label: online
+  - value: '28'
+    label: offline
+  - value: '48'
+    label: charging
+  - value: '49'
+    label: charging complete
+  - value: '50'
+    label: discharging
+  SYS_BackupPower.healthStatus:
+  - value: '0'
+    label: unknown
+  - value: '1'
+    label: normal
+  - value: '2'
+    label: fault
+  - value: '3'
+    label: about to fail
+  - value: '12'
+    label: insufficient power
+  SYS_BackupPower.remainLifeDays:
+  - value: '-1'
+    label: --
+  SYS_Chassis.unifiedRunningStatus:
+  - value: 0
+    label: unknow
+  - value: 1
+    label: normal
+  - value: 2
+    label: running
+  - value: 3
+    label: high_temp_sleep
+  - value: 4
+    label: online
+  - value: 5
+    label: offline
+  - value: 6
+    label: error
+  SYS_Chassis.logicType:
+  - value: '0'
+    label: Cascading Enclosure (Disk Enclosure)
+  - value: '1'
+    label: Control Enclosure
+  - value: '2'
+    label: Data Switch
+  - value: '3'
+    label: Management Switch
+  - value: '4'
+    label: Management Server
+  SYS_Chassis.model:
+  - value: '39'
+    label: 4U 12 Gbit/s SAS 3.5-inch disk enclosure with 75 disks
+  - value: '67'
+    label: 2U SAS 2.5-inch disk enclosure with 25 disks
+  - value: '69'
+    label: 4U SAS 3.5-inch disk enclosure with 24 disks
+  - value: '112'
+    label: 4U four-controller enclosure
+  SYS_Chassis.healthStatus:
+  - value: '0'
+    label: Unknown
+  - value: '1'
+    label: Normal
+  - value: '2'
+    label: Faulty
+  SYS_Controller.healthStatus:
+  - value: '0'
+    label: Unknown
+  - value: '1'
+    label: Normal
+  - value: '2'
+    label: Faulty
+  - value: '9'
+    label: Inconsistent
+  SYS_Controller.runningStatus:
+  - value: '0'
+    label: unknown
+  - value: '1'
+    label: online
+  - value: '2'
+    label: running
+  - value: '27'
+    label: online
+  - value: '28'
+    label: offline
+  SYS_Controller.role:
+  - value: '0'
+    label: Regular Member
+  - value: '1'
+    label: Cluster Master
+  - value: '2'
+    label: Cluster Standby
+  SYS_Fan.unifiedHealthStatus:
+  - value: 0
+    label: unknown
+  - value: 1
+    label: normal
+  - value: 2
+    label: fault
+  - value: 3
+    label: warning
+  - value: 4
+    label: average
+  - value: 5
+    label: serious
+  - value: 6
+    label: critical
+  - value: 7
+    label: wrong
+  - value: 8
+    label: offline
+  SYS_Fan.runningStatus:
+  - value: '0'
+    label: Unknown
+  - value: '1'
+    label: Normal
+  - value: '2'
+    label: Running
+  - value: '3'
+    label: Not Running
+  - value: '8'
+    label: Sleep
+  - value: '27'
+    label: Online
+  - value: '28'
+    label: Offline
+  SYS_Fan.runLevel:
+  - value: '0'
+    label: Low
+  - value: '1'
+    label: Normal
+  - value: '2'
+    label: High
+  SYS_PowerSupply.unifiedHealthStatus:
+  - value: 0
+    label: unknown
+  - value: 1
+    label: normal
+  - value: 2
+    label: fault
+  - value: 3
+    label: warning
+  - value: 4
+    label: minor
+  - value: 5
+    label: major
+  - value: 6
+    label: critical
+  - value: 7
+    label: error
+  - value: 8
+    label: offline
+  - value: 9
+    label: inconsistent
+  - value: 10
+    label: noInput
+  - value: 11
+    label: absent
+  SYS_PowerSupply.powerMode:
+  - value: '0'
+    label: Balanced mode
+  - value: '1'
+    label: Active power mode
+  - value: '2'
+    label: Backup power mode
+  SYS_PowerSupply.powerType:
+  - value: '0'
+    label: DC power supply
+  - value: '1'
+    label: AC power supply
+  - value: '2'
+    label: High-voltage DC power supply
+  - value: '255'
+    label: --
+  SYS_PowerSupply.runningStatus:
+  - value: '0'
+    label: unknown
+  - value: '1'
+    label: normal
+  - value: '2'
+    label: running
+  - value: '27'
+    label: online
+  - value: '28'
+    label: offline
+  SYS_PowerSupply.manufacturer: []
+  SYS_StorageDisk.unifiedHealthStatus:
+  - value: 0
+    label: unknown
+  - value: 1
+    label: normal
+  - value: 2
+    label: fault
+  - value: 3
+    label: about_to_fault
+  - value: 4
+    label: single_link
+  - value: 5
+    label: sub_healthy
+  - value: 6
+    label: erasing
+  - value: 7
+    label: erasing_check
+  - value: 8
+    label: warning
+  - value: 9
+    label: average
+  - value: 10
+    label: serious
+  - value: 11
+    label: critical
+  - value: 12
+    label: wrong
+  SYS_StorageDisk.vendor: []
+  SYS_StorageDisk.devRole:
+  - value: zk_disk
+    label: metadata disk
+  - value: main_storage
+    label: primary storage of the storage pool
+  - value: osd_cache
+    label: cache of the storage pool
+  - value: system_disk
+    label: system disk
+  - value: no_use
+    label: not in use
+  SYS_StorageDisk.role:
+  - value: zk_disk
+    label: metadata disk
+  - value: main_storage
+    label: Primary storage pool storage
+  - value: osd_cache
+    label: Storage pool cache
+  SYS_StorageDisk.logicalType:
+  - value: '1'
+    label: Free Disk
+  - value: '2'
+    label: Member Disk
+  - value: '3'
+    label: Hot Spare Disk
+  - value: '4'
+    label: Cache Disk
+  SYS_StorageDisk.diskType:
+  - value: sas_disk
+    label: SAS
+  - value: sata_disk
+    label: SATA disk
+  - value: ssd_card
+    label: SSD card or NVMe SS
+  - value: ssd_disk
+    label: SSD
+  - value: SSD
+    label: SSD
+  - value: SAS
+    label: SAS
+  - value: NL_SAS
+    label: NL SAS
+  - value: m2_disk
+    label: M2 disk
+  SYS_StoragePort.logicType:
+  - value: '0'
+    label: Host port (or service port)
+  - value: '1'
+    label: Cascade port
+  - value: '2'
+    label: Management port
+  - value: '3'
+    label: Internal port
+  - value: '4'
+    label: Maintenance port
+  - value: '5'
+    label: Management (or service hybrid port)
+  - value: '6'
+    label: Maintenance (or service hybrid port)
+  - value: '13'
+    label: Container front-end port
+  - value: '14'
+    label: Container back-end port
+  SYS_StoragePort.portType:
+  - value: FCoE
+    label: FCoE port
+  - value: ETH
+    label: Ethernet port
+  - value: RoCE
+    label: RoCE port
+  - value: SAS
+    label: SAS port
+  - value: FC
+    label: FC port
+  SYS_StoragePort.healthStatus:
+  - value: '0'
+    label: unknown
+  - value: '1'
+    label: normal
+  - value: '2'
+    label: failure
+  - value: '3'
+    label: About to fail
+  - value: '7'
+    label: There is an error code
+  - value: '10'
+    label: connected
+  - value: '11'
+    label: not connected
+  - value: '9'
+    label: non-consistent
+  - value: up
+    label: health
+  - value: down
+    label: failure
+  SYS_StoragePort.runningStatus:
+  - value: '0'
+    label: unknown
+  - value: '1'
+    label: normal
+  - value: '2'
+    label: running
+  - value: '3'
+    label: Disconnected
+  - value: '4'
+    label: Bypassed
+  - value: '5'
+    label: Diagnostics
+  - value: '10'
+    label: connected
+  - value: '11'
+    label: not connected
+  - value: '33'
+    label: To be restored
+  - value: up
+    label: health
+  - value: down
+    label: failure
+  SYS_StoragePort.connectStatus:
+  - value: up
+    label: connected
+  - value: down
+    label: not connected
+  T_CURRENT_ALARM.CLEARED:
+  - value: 0
+    label: Uncleared
+  - value: 1
+    label: Cleared
+  T_CURRENT_ALARM.CLEARCATEGORY:
+  - value: 1
+    label: Auto
+  - value: 2
+    label: Manual
+  T_CURRENT_ALARM.ACKED:
+  - value: 0
+    label: unconfirmed
+  - value: 1
+    label: confirmed
+  T_CURRENT_ALARM.EVENTTYPE:
+  - value: 1
+    label: Communication Alarm
+  - value: 2
+    label: Equipment Alarm
+  - value: 3
+    label: Processing Error Alarm
+  - value: 4
+    label: Service Quality Alarm
+  - value: 5
+    label: Environmental Alarm
+  - value: 6
+    label: Integrity Alarm
+  - value: 7
+    label: Operation Alarm
+  - value: 8
+    label: Physical Resource Alarm
+  - value: 9
+    label: Security Alarm
+  - value: 10
+    label: Time Domain Alarm
+  - value: 11
+    label: Attribute Value Change
+  - value: 12
+    label: Object Creation
+  - value: 13
+    label: Object Deletion
+  - value: 14
+    label: Relationship Change
+  - value: 15
+    label: Status Change
+  - value: 16
+    label: Routing Change
+  - value: 17
+    label: Protection Switching
+  - value: 18
+    label: Exceeding Limit
+  - value: 19
+    label: File Transfer Status
+  - value: 20
+    label: Backup Status
+  - value: 21
+    label: Heartbeat
+  T_CURRENT_ALARM.SEVERITY:
+  - value: 1
+    label: Critical
+  - value: 2
+    label: Major
+  - value: 3
+    label: Minor
+  - value: 4
+    label: Warning
+  T_CURRENT_ALARM.CHANGEFLAG:
+  - value: 1
+    label: Add
+  - value: 2
+    label: Update
+  - value: 3
+    label: Delete
+  V_DEVICE_ALL.CLASSIFICATION:
+  - value: STORAGE
+    label: Storage Device
+  - value: FW
+    label: Firewall
+  - value: AR
+    label: router
+  - value: LSW
+    label: switch
+  - value: TianGuan
+    label: Tian Guan Device
+  - value: ne.category.tianguan
+    label: TianGuan
+  - value: AC
+    label: WAC
+  - value: AP
+    label: AP
+  - value: ne.category.ap
+    label: AP
+  - value: Collaboration
+    label: Collaboration device
+  - value: SERVER
+    label: server
+  - value: ne.category.switch
+    label: switch
+  - value: ne.category.ac
+    label: WAC
+  - value: ne.category.router
+    label: router
+  - value: ne.category.firewall
+    label: firewall
+  - value: ne.category.fatap
+    label: FatAP
+  - value: ne.category.unknown
+    label: Network Device
+  - value: ne.category.server.chassis
+    label: Blade Server
+  - value: ne.category.server.rack
+    label: Rack Server
+  - value: ne.category.server.highdensity
+    label: High Density Server
+  - value: ne.category.server.kunlun
+    label: Kunlun Server
+  - value: ne.category.server.taishan
+    label: Taishan Server
+  - value: ne.category.server.heterogeneous
+    label: Heterogeneous Server
+  - value: ne.category.server.enclosure
+    label: Enclosure
+  - value: ne.category.server.litechassisserver
+    label: Lite chassis Server
+  - value: ne.category.server.other
+    label: Other server
+  - value: ne.category.server.blade
+    label: Blade server
+  - value: ne.category.server.switch
+    label: Switch board
+  - value: ne.category.server.edge
+    label: Intelligent edge station
+  - value: ne.category.server.subrack
+    label: Tiangong chassis server
+  - value: HuaweiStorage
+    label: Storage Device
+  - value: FcSwitch
+    label: Fibre Channel Switch
+  - value: ThirdPartyStorage
+    label: Third-Party Storage Device
+  - value: ne.category.olt
+    label: OLT
+  - value: ne.category.pon.onu
+    label: ONU
+  - value: ne.category.pon.spl
+    label: GPON
+  - value: WAC
+    label: WAC
+  - value: ne.category.printer
+    label: Printer
+  - value: ne.category.ups
+    label: UPS
+  - value: ne.category.lb
+    label: LB
+  V_DEVICE_ALL.TOP_LEVEL_FIELD:
+  - value: EntCollaborationElement
+    label: Collaboration Device
+  - value: HuaweiStorageDevice
+    label: Storage Device
+  - value: PhysicalServer
+    label: Server Device
+  - value: EntNetworkElement
+    label: Network Device
+  - value: EntPonElement
+    label: Pon Device
+  V_SITE.SITE_TYPE:
+  - value: '1'
+    label: 'On-Cloud site: OC_IMASTERCLOUD (cross-domain IP+optical site)'
+  - value: '2'
+    label: 'On-Cloud site: OC_CLOUDCAMPUS'
+  - value: '4'
+    label: 'On-Cloud site: OC_QIANKUN'
+  - value: '8'
+    label: 'On-Cloud site: OC_CLOUDOPTIX'
+  - value: '16'
+    label: 'On-Cloud site: OC_DMEIQ'
+  - value: '32'
+    label: 'On-Cloud site: OC_IDEAMANAGER'
+  - value: '2048'
+    label: 'On-Premises System: OP_NEOSIGHT'
+  - value: '4096'
+    label: 'On-Premises System: OP_NCE_CAMPUS'
+  - value: '8192'
+    label: 'On-Premises System: OP_IMASTERCLOUDCLIENT'
+relations:
+  EntCollaborationElement_T_CURRENT_ALARM: Links collaboration devices to alarms
+  EntCollaborationElement_V_TENANT: Links collaboration devices to tenants
+  EntNetworkElementView_EnterpriseFrame: Links network devices to their frames
+  EntNetworkElement_EnterpriseFrame: Links network devices to their frames
+  EntNetworkElementView_EnterpriseNetworkLTP: Links network devices to their interfaces
+  EntNetworkElement_EnterpriseNetworkLTP: Links network devices to their interfaces
+  EntNetworkElementView_EnterpriseOpticalModule: Links network devices to their optical modules
+  EntNetworkElement_EnterpriseOpticalModule: Links network devices to their optical modules
+  EntNetworkElementView_EnterprisePhysicalLink_a: Links network devices to the A end of a physical link
+  EntNetworkElementView_EnterprisePhysicalLink_z: Links network devices to the Z end of a physical link
+  EntNetworkElement_EnterprisePhysicalLink_a: Links network devices to the A end of a physical link
+  EntNetworkElement_EnterprisePhysicalLink_z: Links network devices to the Z end of a physical link
+  EntNetworkElementView_EnterpriseSlot: Links network devices to their boards
+  EntNetworkElement_EnterpriseSlot: Links network devices to their boards
+  EntNetworkElementView_NetworkAPKPI: Links network devices to AP KPIs
+  EntNetworkElement_NetworkAPKPI: Links network devices to AP KPIs
+  EntNetworkElementView_NetworkApRadioKPI: Links network devices to AP radio KPIs
+  EntNetworkElement_NetworkApRadioKPI: Links network devices to AP radio KPIs
+  EntNetworkElementView_NetworkApRadioSsidKPI: Links network devices to SSID KPIs for AP radios
+  EntNetworkElement_NetworkApRadioSsidKPI: Links network devices to SSID KPIs for AP radios
+  EntNetworkElementView_NetworkDeviceKPI: Links network devices to their KPIs
+  EntNetworkElement_NetworkDeviceKPI: Links network devices to their KPIs
+  EntNetworkElementView_T_CURRENT_ALARM: Links network devices to alarms
+  EntNetworkElement_T_CURRENT_ALARM: Links network devices to alarms
+  EntNetworkElementView_V_SITE: Links network devices to the site view
+  EntNetworkElementView_V_TENANT: Links network devices to tenants
+  EntPonElementAssociationEntPonElement: Links PON devices by matching the OLT ID to the ONU's parentOltResId
+  EntPonElementAssociationEnterprisePhysicalLink_a: Links PON devices to the A end of a physical link
+  EntPonElementAssociationEnterprisePhysicalLink_z: Links PON devices to the Z end of a physical link
+  EntPonElementAssociationPonDeviceEthernetPortKPI: Links PON devices to Ethernet port KPI statistics
+  EntPonElementAssociationPonDeviceKPI: Links PON devices to their KPIs
+  EntPonElementAssociationPonDeviceOnuKPI: Links ONUs, a type of PON device, to their KPI records
+  EntPonElementAssociationPonDevicePonPortKPI: Links PON devices to PON port KPI statistics
+  EntPonElementAssociationT_CURRENT_ALARM: Links PON devices to alarms
+  EntPonElementAssociationV_SITE: Links PON devices to sites
+  EntPonElementAssociation_V_TENANT: Links PON devices to tenants
+  EntTerminalElement_EntNetworkElement: Links terminal devices to network devices
+  EntTerminalElement_EntNetworkElementView: Links terminal devices to network devices
+  EntTerminalElement_EntPonElement: Links terminal devices to PON devices
+  EntTerminalElement_V_SITE: Links terminal devices to sites
+  EntTerminalElement_V_TENANT: Links terminal devices to tenants
+  EnterpriseFrame_EnterpriseSlot: Links network device frames to their boards
+  EnterpriseFrame_V_TENANT: Links network device frames to tenants
+  EnterpriseNetworkLTP_EnterpriseOpticalModule: Links network ports to optical modules
+  EnterpriseNetworkLTP_EnterprisePhysicalLink_a: Links network ports to the A end of a physical link
+  EnterpriseNetworkLTP_EnterprisePhysicalLink_z: Links network ports to the Z end of a physical link
+  EnterpriseNetworkLTP_NetworkDeviceInterfaceKPI: Links network interfaces to their KPIs
+  EnterpriseNetworkLTP_V_TENANT: Links network interfaces to tenants
+  EnterpriseOpticalModule_V_TENANT: Links network optical modules to tenants
+  EnterpriseSlot_NetworkDeviceBoardKPI: Links network device boards to their KPIs
+  EnterpriseSlot_V_TENANT: Links network device boards to tenants
+  FCSwitchDevice_EnterprisePhysicalLink_a: Links FC switches to the A end of a physical link
+  FCSwitchDevice_EnterprisePhysicalLink_z: Links FC switches to the Z end of a physical link
+  FCSwitchDevice_SYS_StoragePort: Links FC switches to their ports
+  FCSwitchDevice_StorageDeviceKPI: Links FC switches to storage device KPIs
+  FCSwitchDevice_T_CURRENT_ALARM: Links FC switches to alarms
+  FCSwitchDevice_V_SITE: Links FC switches to sites
+  FCSwitchDevice_V_TENANT: Links FC switches to tenants
+  HuaweiStorageDevice_EnterprisePhysicalLink_a: Links storage devices to the A end of a physical link
+  HuaweiStorageDevice_EnterprisePhysicalLink_z: Links storage devices to the Z end of a physical link
+  HuaweiStorageDeviceAssociationSYS_BackupPower: Links Huawei storage devices to backup power units
+  HuaweiStorageDeviceCompositionSYS_Chassis: Links Huawei storage devices to their chassis
+  HuaweiStorageDeviceAssociationSYS_Controller: Links Huawei storage devices to their controllers
+  HuaweiStorageDeviceAssociationSYS_Fan: Links Huawei storage devices to their fans
+  HuaweiStorageDeviceAssociationSYS_PowerSupply: Links storage devices to their power supplies
+  HuaweiStorageDeviceAssociationSYS_StorageDisk: Links Huawei storage devices to their disks
+  HuaweiStorageDeviceAssociationSYS_StoragePort: Links storage devices to their ports
+  HuaweiStorageDeviceAssociationStorageDeviceKPI: Links storage devices to performance data
+  HuaweiStorageDeviceAggregationT_CURRENT_ALARM: Links storage devices to alarms
+  HuaweiStorageDeviceAssociationV_SITE: Links Huawei storage devices to sites
+  HuaweiStorageDeviceAssociation_V_TENANT: Links Huawei storage devices to tenants
+  PhysicalServerDisk_V_TENANT: Links server disks to tenants
+  PhysicalServerFan_V_TENANT: Links server fans to tenants
+  PhysicalServerMemory_V_TENANT: Links server memory to tenants
+  PhysicalServerNetworkAdapter_V_TENANT: Links server network adapters to tenants
+  PhysicalServerOpticalModule_V_TENANT: Links server optical modules to tenants
+  PhysicalServerPSU_V_TENANT: Links server power supplies to tenants
+  PhysicalServerPort_V_TENANT: Links server ports to tenants
+  PhysicalServerProcessor_V_TENANT: Links server processors to tenants
+  PhysicalServerView_EnterprisePhysicalLink_a: Links servers to the A end of a physical link
+  PhysicalServerView_EnterprisePhysicalLink_z: Links servers to the Z end of a physical link
+  PhysicalServerView_PhysicalServerDisk: Links servers to their disks
+  PhysicalServerView_PhysicalServerFan: Links servers to their fans
+  PhysicalServerView_PhysicalServerMemory: Links servers to their memory modules
+  PhysicalServerView_PhysicalServerNetworkAdapter: Links servers to their network adapters
+  PhysicalServerView_PhysicalServerOpticalModule: Links servers to their optical modules
+  PhysicalServerView_PhysicalServerPSU: Links servers to their power supply units (PSUs)
+  PhysicalServerView_PhysicalServerPort: Links servers to their ports
+  PhysicalServerView_PhysicalServerProcessor: Links servers to their processors
+  PhysicalServerView_ServerDeviceKPI: Links servers to their KPIs
+  PhysicalServerView_T_CURRENT_ALARM: Links servers to alarm information
+  PhysicalServerView_V_SITE: Links servers to sites
+  PhysicalServerView_V_TENANT: Links servers to tenants
+  SYS_BackupPowerAssociation_V_TENANT: Links backup power units to tenants
+  SYS_ChassisAssociation_V_TENANT: Links storage chassis to tenants
+  SYS_ControllerAssociation_V_TENANT: Links storage controllers to tenants
+  SYS_FanAssociation_V_TENANT: Links storage device fans to tenants
+  SYS_PowerSupplyAssociation_V_TENANT: Links storage device power supplies to tenants
+  SYS_StorageDisk_StorageHardDriveKPI: Links storage disks to their KPIs
+  SYS_StorageDiskAssociation_V_TENANT: Links storage disks to tenants
+  SYS_StoragePortAssociation_V_TENANT: Links storage ports to tenants
+  V_SITE_T_CURRENT_ALARM: Links sites to alarms
+  V_TENANT_PhysicalLink: Links tenants to physical links
+  V_TENANT_T_CURRENT_ALARM: Links tenants to alarms
+  V_TENANT_V_SITE: Links tenants to sites

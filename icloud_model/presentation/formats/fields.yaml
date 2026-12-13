@@ -1,0 +1,3072 @@
+AlarmRecord.csn:
+  storage: integer
+  role: dimension
+AlarmRecord.cleared:
+  storage: integer
+  role: dimension
+AlarmRecord.clearUtc:
+  storage: long
+  role: timestamp
+AlarmRecord.clearCategory:
+  storage: integer
+  role: measure
+AlarmRecord.acked:
+  storage: integer
+  role: dimension
+AlarmRecord.ackUtc:
+  storage: long
+  role: timestamp
+AlarmRecord.arriveUtc:
+  storage: long
+  role: timestamp
+AlarmRecord.latestOccurUtc:
+  storage: long
+  role: timestamp
+AlarmRecord.meDn:
+  storage: uuid
+  role: measure
+AlarmRecord.meName:
+  storage: string
+  role: dimension
+AlarmRecord.meType:
+  storage: string
+  role: dimension
+AlarmRecord.eventType:
+  storage: integer
+  role: dimension
+AlarmRecord.alarmId:
+  storage: string
+  role: dimension
+AlarmRecord.alarmName:
+  storage: string
+  role: dimension
+AlarmRecord.severity:
+  storage: integer
+  role: dimension
+AlarmRecord.probableCause:
+  storage: string
+  role: dimension
+AlarmRecord.additionalInformation:
+  storage: string
+  role: dimension
+AlarmRecord.nativeMeDn:
+  storage: string
+  role: dimension
+AlarmRecord.moi:
+  storage: string
+  role: dimension
+DeviceOnlineKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+DeviceOnlineKPI.resId:
+  storage: string
+  role: dimension
+DeviceOnlineKPI.tenantId:
+  storage: string
+  role: dimension
+DeviceOnlineKPI.parentId:
+  storage: string
+  role: dimension
+DeviceOnlineKPI.projectId:
+  storage: string
+  role: dimension
+DeviceOnlineKPI.onlineRate:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+DeviceOnlineKPI.onlineRateEffcnt:
+  storage: integer
+  role: measure
+EntCollaborationElement.unifiedStatus:
+  storage: string
+  role: dimension
+EntCollaborationElement.tenantId:
+  storage: string
+  role: dimension
+EntCollaborationElement.name:
+  storage: string
+  role: dimension
+EntCollaborationElement.createTime:
+  storage: long
+  role: timestamp
+  valueFormat:
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  sourceTimeFormat: YYYY-MM-DD
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+EntCollaborationElement.remark:
+  storage: string
+  role: dimension
+EntCollaborationElement.id:
+  storage: uuid
+  role: dimension
+EntCollaborationElement.parentResId:
+  storage: uuid
+  role: measure
+EntCollaborationElement.projectId:
+  storage: string
+  role: dimension
+EntCollaborationElement.version:
+  storage: string
+  role: dimension
+EntCollaborationElement.productName:
+  storage: string
+  role: dimension
+EntCollaborationElement.classification:
+  storage: string
+  role: dimension
+EntCollaborationElement.ipAddress:
+  storage: string
+  role: dimension
+EntCollaborationElement.mac:
+  storage: string
+  role: dimension
+EntCollaborationElement.sn:
+  storage: string
+  role: dimension
+EntNetworkElementView.nePatchVersion:
+  storage: string
+  role: dimension
+EntNetworkElementView.classification:
+  storage: string
+  role: dimension
+EntNetworkElementView.neOsVersion:
+  storage: string
+  role: dimension
+EntNetworkElementView.projectId:
+  storage: string
+  role: dimension
+EntNetworkElementView.id:
+  storage: string
+  role: dimension
+EntNetworkElementView.tenantId:
+  storage: string
+  role: dimension
+EntNetworkElementView.createTime:
+  storage: long
+  role: timestamp
+  valueFormat:
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  sourceTimeFormat: YYYY-MM-DD
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+EntNetworkElementView.name:
+  storage: string
+  role: dimension
+EntNetworkElementView.remark:
+  storage: string
+  role: dimension
+EntNetworkElementView.refParentSubnet:
+  storage: string
+  role: dimension
+EntNetworkElementView.language:
+  storage: string
+  role: dimension
+EntNetworkElementView.mac:
+  storage: string
+  role: dimension
+EntNetworkElementView.productName:
+  storage: string
+  role: dimension
+EntNetworkElementView.manufacturer:
+  storage: string
+  role: dimension
+EntNetworkElementView.alias:
+  storage: string
+  role: dimension
+EntNetworkElementView.sn:
+  storage: string
+  role: dimension
+EntNetworkElementView.ipAddress:
+  storage: string
+  role: dimension
+EntNetworkElementView.timeZone:
+  storage: string
+  role: dimension
+EntNetworkElementView.version:
+  storage: string
+  role: dimension
+EntNetworkElementView.typeId:
+  storage: string
+  role: dimension
+EntNetworkElementView.location:
+  storage: string
+  role: dimension
+EntNetworkElementView.unifiedStatus:
+  storage: string
+  role: dimension
+EntNetworkElementView.refParentNE:
+  storage: string
+  role: dimension
+EntPonElement.id:
+  storage: uuid
+  role: dimension
+EntPonElement.version:
+  storage: string
+  role: dimension
+EntPonElement.ipAddress:
+  storage: string
+  role: dimension
+EntPonElement.mac:
+  storage: string
+  role: dimension
+EntPonElement.sn:
+  storage: string
+  role: dimension
+EntPonElement.manufacturer:
+  storage: string
+  role: dimension
+EntPonElement.manufactureDate:
+  storage: string
+  role: dimension
+  timeEncoding: DateText
+  timeSemantics: Date
+EntPonElement.adminState:
+  storage: string
+  role: dimension
+EntPonElement.alias:
+  storage: string
+  role: dimension
+EntPonElement.productName:
+  storage: string
+  role: dimension
+EntPonElement.refParentSubnet:
+  storage: string
+  role: dimension
+EntPonElement.tenantId:
+  storage: string
+  role: dimension
+EntPonElement.classification:
+  storage: string
+  role: dimension
+EntPonElement.createTime:
+  storage: long
+  role: timestamp
+  valueFormat:
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  sourceTimeFormat: YYYY-MM-DD
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+EntPonElement.name:
+  storage: string
+  role: dimension
+EntPonElement.remark:
+  storage: string
+  role: dimension
+EntPonElement.nePatchVersion:
+  storage: string
+  role: dimension
+EntPonElement.neOsVersion:
+  storage: string
+  role: dimension
+EntPonElement.parentOltResId:
+  storage: uuid
+  role: dimension
+EntPonElement.esn:
+  storage: string
+  role: dimension
+EntPonElement.projectId:
+  storage: string
+  role: dimension
+EntPonElement.unifiedStatus:
+  storage: string
+  role: dimension
+EntTerminalElement.tenantId:
+  storage: string
+  role: dimension
+EntTerminalElement.projectId:
+  storage: string
+  role: dimension
+EntTerminalElement.resId:
+  storage: string
+  role: dimension
+EntTerminalElement.mac:
+  storage: string
+  role: dimension
+EntTerminalElement.name:
+  storage: string
+  role: dimension
+EntTerminalElement.ip:
+  storage: string
+  role: dimension
+EntTerminalElement.ipv6:
+  storage: string
+  role: dimension
+EntTerminalElement.status:
+  storage: integer
+  role: dimension
+EntTerminalElement.type:
+  storage: string
+  role: dimension
+EntTerminalElement.vendor:
+  storage: string
+  role: dimension
+EntTerminalElement.model:
+  storage: string
+  role: dimension
+EntTerminalElement.serialNumber:
+  storage: string
+  role: dimension
+EntTerminalElement.osName:
+  storage: string
+  role: dimension
+EntTerminalElement.priority:
+  storage: integer
+  role: dimension
+EntTerminalElement.source:
+  storage: integer
+  role: dimension
+EntTerminalElement.remark:
+  storage: string
+  role: dimension
+EntTerminalElement.accessDeviceId:
+  storage: string
+  role: dimension
+EntTerminalElement.accessIfName:
+  storage: string
+  role: dimension
+EntTerminalElement.vlanId:
+  storage: integer
+  role: dimension
+EntTerminalElement.siteId:
+  storage: string
+  role: dimension
+EntTerminalElement.unauthorized:
+  storage: integer
+  role: dimension
+EntTerminalElement.isBlocked:
+  storage: integer
+  role: dimension
+EntTerminalElement.blockStatus:
+  storage: integer
+  role: dimension
+EntTerminalElement.blockTime:
+  storage: long
+  role: timestamp
+  valueFormat:
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+EnterpriseFrame.unifiedRunningStatus:
+  storage: integer
+  role: measure
+EnterpriseFrame.manufacturer:
+  storage: string
+  role: dimension
+EnterpriseFrame.softVersion:
+  storage: string
+  role: dimension
+EnterpriseFrame.name:
+  storage: string
+  role: dimension
+EnterpriseFrame.remark:
+  storage: string
+  role: dimension
+EnterpriseFrame.tenantId:
+  storage: string
+  role: dimension
+EnterpriseFrame.projectId:
+  storage: string
+  role: dimension
+EnterpriseFrame.refParentNE:
+  storage: uuid
+  role: dimension
+EnterpriseFrame.frameDn:
+  storage: string
+  role: dimension
+EnterpriseFrame.adminState:
+  storage: integer
+  role: dimension
+EnterpriseNetworkLTP.derivedOccupied:
+  storage: integer
+  role: measure
+EnterpriseNetworkLTP.interfaceType:
+  storage: string
+  role: dimension
+EnterpriseNetworkLTP.isPort:
+  storage: boolean
+  role: dimension
+EnterpriseNetworkLTP.adminState:
+  storage: enum
+  role: dimension
+EnterpriseNetworkLTP.bandwidth:
+  storage: double
+  role: dimension
+  unitName: bits_per_second
+  unitType: bit_rate
+  valueFormat:
+    type: bitRate
+    decimal: 2
+    unit: bps
+EnterpriseNetworkLTP.alias:
+  storage: string
+  role: dimension
+EnterpriseNetworkLTP.portIndex:
+  storage: string
+  role: dimension
+EnterpriseNetworkLTP.name:
+  storage: string
+  role: dimension
+EnterpriseNetworkLTP.nativeId:
+  storage: string
+  role: dimension
+EnterpriseNetworkLTP.remark:
+  storage: string
+  role: dimension
+EnterpriseNetworkLTP.id:
+  storage: uuid
+  role: dimension
+EnterpriseNetworkLTP.tenantId:
+  storage: string
+  role: dimension
+EnterpriseNetworkLTP.duplexMode:
+  storage: string
+  role: dimension
+EnterpriseNetworkLTP.operState:
+  storage: string
+  role: dimension
+EnterpriseNetworkLTP.refParentNE:
+  storage: uuid
+  role: dimension
+EnterpriseNetworkLTP.ipAddress:
+  storage: string
+  role: dimension
+EnterpriseNetworkLTP.ifMtu:
+  storage: integer
+  role: dimension
+EnterpriseNetworkLTP.parentResId:
+  storage: string
+  role: dimension
+EnterpriseNetworkLTP.ifPhysAddress:
+  storage: string
+  role: dimension
+EnterpriseNetworkLTP.ifType:
+  storage: integer
+  role: dimension
+EnterpriseNetworkLTP.projectId:
+  storage: string
+  role: dimension
+EnterpriseOpticalModule.tenantId:
+  storage: string
+  role: dimension
+EnterpriseOpticalModule.neResId:
+  storage: string
+  role: dimension
+EnterpriseOpticalModule.version:
+  storage: string
+  role: dimension
+EnterpriseOpticalModule.vendorPn:
+  storage: string
+  role: dimension
+EnterpriseOpticalModule.vendorName:
+  storage: string
+  role: dimension
+EnterpriseOpticalModule.vendorSn:
+  storage: string
+  role: dimension
+EnterpriseOpticalModule.ifName:
+  storage: string
+  role: dimension
+EnterpriseOpticalModule.projectId:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.direction:
+  storage: enum
+  role: dimension
+EnterprisePhysicalLink.alias:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.aEndME:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.zEndME:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.name:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.createTime:
+  storage: long
+  role: timestamp
+  valueFormat:
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+EnterprisePhysicalLink.id:
+  storage: uuid
+  role: dimension
+EnterprisePhysicalLink.tenantId:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.speed:
+  storage: string
+  role: dimension
+  unitName: megabits_per_second
+  unitType: bit_rate
+EnterprisePhysicalLink.zNeResId:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.linkStatus:
+  storage: integer
+  role: dimension
+EnterprisePhysicalLink.linkType:
+  storage: integer
+  role: dimension
+EnterprisePhysicalLink.projectId:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.zPortIp:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.zPortAlias:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.zPortName:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.zPortDn:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.zNeIp:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.zNeName:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.aPortIp:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.aNeResId:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.aPortAlias:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.aPortName:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.aPortDn:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.aNeIp:
+  storage: string
+  role: dimension
+EnterprisePhysicalLink.aNeName:
+  storage: string
+  role: dimension
+EnterpriseSlot.productModel:
+  storage: string
+  role: dimension
+EnterpriseSlot.unifiedHealthStatus:
+  storage: integer
+  role: measure
+EnterpriseSlot.functionType:
+  storage: string
+  role: dimension
+EnterpriseSlot.productName:
+  storage: string
+  role: dimension
+EnterpriseSlot.isDaughterCard:
+  storage: boolean
+  role: dimension
+EnterpriseSlot.frameNativeId:
+  storage: string
+  role: dimension
+EnterpriseSlot.slotNativeId:
+  storage: string
+  role: dimension
+EnterpriseSlot.manufacturer:
+  storage: string
+  role: dimension
+EnterpriseSlot.hardVersion:
+  storage: string
+  role: dimension
+EnterpriseSlot.softVersion:
+  storage: string
+  role: dimension
+EnterpriseSlot.sn:
+  storage: string
+  role: dimension
+EnterpriseSlot.name:
+  storage: string
+  role: dimension
+EnterpriseSlot.id:
+  storage: uuid
+  role: dimension
+EnterpriseSlot.tenantId:
+  storage: string
+  role: dimension
+EnterpriseSlot.refParentNE:
+  storage: uuid
+  role: dimension
+EnterpriseSlot.adminstatus:
+  storage: integer
+  role: dimension
+EnterpriseSlot.projectId:
+  storage: string
+  role: dimension
+FCSwitchDevice.mac:
+  storage: string
+  role: dimension
+FCSwitchDevice.neOsVersion:
+  storage: string
+  role: dimension
+FCSwitchDevice.unifiedStatus:
+  storage: string
+  role: dimension
+FCSwitchDevice.nativeId:
+  storage: string
+  role: dimension
+FCSwitchDevice.location:
+  storage: string
+  role: dimension
+FCSwitchDevice.tenantId:
+  storage: string
+  role: dimension
+FCSwitchDevice.regionId:
+  storage: uuid
+  role: dimension
+FCSwitchDevice.createTime:
+  storage: long
+  role: timestamp
+  valueFormat:
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  sourceTimeFormat: YYYY-MM-DD
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+FCSwitchDevice.usedCapacityRate:
+  storage: float
+  role: measure
+  unitName: one
+  unitType: ratio
+  valueFormat:
+    type: percentage
+    decimal: 3
+FCSwitchDevice.totalStoragePoolCapacity:
+  storage: double
+  role: measure
+  unitName: megabyte
+  unitType: data_size
+  valueFormat:
+    type: byte
+    decimal: 3
+    roundingMode: truncate
+    unit: MB
+FCSwitchDevice.usedCapacity:
+  storage: double
+  role: dimension
+  unitName: megabyte
+  unitType: data_size
+  valueFormat:
+    type: byte
+    decimal: 3
+    roundingMode: truncate
+    unit: MB
+FCSwitchDevice.hotPatchVersion:
+  storage: string
+  role: dimension
+FCSwitchDevice.sn:
+  storage: string
+  role: dimension
+FCSwitchDevice.manufacturer:
+  storage: string
+  role: dimension
+FCSwitchDevice.projectId:
+  storage: string
+  role: dimension
+FCSwitchDevice.belongSeries:
+  storage: string
+  role: dimension
+FCSwitchDevice.name:
+  storage: string
+  role: dimension
+FCSwitchDevice.unUsedCapacity:
+  storage: double
+  role: measure
+  unitName: megabyte
+  unitType: data_size
+  valueFormat:
+    type: byte
+    decimal: 3
+    roundingMode: truncate
+    unit: MB
+FCSwitchDevice.version:
+  storage: string
+  role: dimension
+FCSwitchDevice.ipAddress:
+  storage: string
+  role: dimension
+FCSwitchDevice.productmodel:
+  storage: string
+  role: dimension
+FCSwitchDevice.id:
+  storage: uuid
+  role: dimension
+FCSwitchDevice.totalCapacity:
+  storage: double
+  role: dimension
+  unitName: megabyte
+  unitType: data_size
+  valueFormat:
+    type: byte
+    decimal: 3
+    roundingMode: truncate
+    unit: MB
+FCSwitchDevice.parentResId:
+  storage: string
+  role: dimension
+FCSwitchDevice.virtualFabricId:
+  storage: string
+  role: dimension
+FCSwitchDevice.portNum:
+  storage: integer
+  role: dimension
+FCSwitchDevice.domainId:
+  storage: string
+  role: dimension
+FCSwitchDevice.fabricWwn:
+  storage: string
+  role: dimension
+FCSwitchDevice.wwn:
+  storage: string
+  role: dimension
+FusionComputeClusterKPI.ts:
+  storage: datetime
+  role: timestamp
+FusionComputeClusterKPI.resId:
+  storage: string
+  role: dimension
+FusionComputeClusterKPI.tenantId:
+  storage: string
+  role: dimension
+FusionComputeClusterKPI.parentId:
+  storage: string
+  role: dimension
+FusionComputeClusterKPI.projectId:
+  storage: string
+  role: dimension
+FusionComputeClusterKPI.cpuUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionComputeClusterKPI.memUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionComputeClusterKPI.cpuUsageEffcnt:
+  storage: integer
+  role: measure
+FusionComputeClusterKPI.memUsageEffcnt:
+  storage: integer
+  role: measure
+FusionComputeHostKPI.ts:
+  storage: datetime
+  role: timestamp
+FusionComputeHostKPI.resId:
+  storage: string
+  role: dimension
+FusionComputeHostKPI.tenantId:
+  storage: string
+  role: dimension
+FusionComputeHostKPI.parentId:
+  storage: string
+  role: dimension
+FusionComputeHostKPI.projectId:
+  storage: string
+  role: dimension
+FusionComputeHostKPI.cpuUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionComputeHostKPI.memUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionComputeHostKPI.cpuUsageEffcnt:
+  storage: integer
+  role: measure
+FusionComputeHostKPI.memUsageEffcnt:
+  storage: integer
+  role: measure
+FusionComputeVmKPI.ts:
+  storage: datetime
+  role: timestamp
+FusionComputeVmKPI.resId:
+  storage: string
+  role: dimension
+FusionComputeVmKPI.tenantId:
+  storage: string
+  role: dimension
+FusionComputeVmKPI.parentId:
+  storage: string
+  role: dimension
+FusionComputeVmKPI.projectId:
+  storage: string
+  role: dimension
+FusionComputeVmKPI.cpuUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionComputeVmKPI.memUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionComputeVmKPI.diskUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionComputeVmKPI.cpuUsageEffcnt:
+  storage: integer
+  role: measure
+FusionComputeVmKPI.memUsageEffcnt:
+  storage: integer
+  role: measure
+FusionComputeVmKPI.diskUsageEffcnt:
+  storage: integer
+  role: measure
+FusionCubeClusterKPI.ts:
+  storage: datetime
+  role: timestamp
+FusionCubeClusterKPI.resId:
+  storage: string
+  role: dimension
+FusionCubeClusterKPI.tenantId:
+  storage: string
+  role: dimension
+FusionCubeClusterKPI.parentId:
+  storage: string
+  role: dimension
+FusionCubeClusterKPI.projectId:
+  storage: string
+  role: dimension
+FusionCubeClusterKPI.cpuUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionCubeClusterKPI.memUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionCubeClusterKPI.cpuUsageEffcnt:
+  storage: integer
+  role: measure
+FusionCubeClusterKPI.memUsageEffcnt:
+  storage: integer
+  role: measure
+FusionCubeHostKPI.ts:
+  storage: datetime
+  role: timestamp
+FusionCubeHostKPI.resId:
+  storage: string
+  role: dimension
+FusionCubeHostKPI.tenantId:
+  storage: string
+  role: dimension
+FusionCubeHostKPI.parentId:
+  storage: string
+  role: dimension
+FusionCubeHostKPI.projectId:
+  storage: string
+  role: dimension
+FusionCubeHostKPI.cpuUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionCubeHostKPI.memUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionCubeHostKPI.cpuUsageEffcnt:
+  storage: integer
+  role: measure
+FusionCubeHostKPI.memUsageEffcnt:
+  storage: integer
+  role: measure
+FusionCubeVmKPI.ts:
+  storage: datetime
+  role: timestamp
+FusionCubeVmKPI.resId:
+  storage: string
+  role: dimension
+FusionCubeVmKPI.tenantId:
+  storage: string
+  role: dimension
+FusionCubeVmKPI.parentId:
+  storage: string
+  role: dimension
+FusionCubeVmKPI.projectId:
+  storage: string
+  role: dimension
+FusionCubeVmKPI.cpuUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionCubeVmKPI.memUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionCubeVmKPI.diskUsage:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+FusionCubeVmKPI.cpuUsageEffcnt:
+  storage: integer
+  role: measure
+FusionCubeVmKPI.memUsageEffcnt:
+  storage: integer
+  role: measure
+FusionCubeVmKPI.diskUsageEffcnt:
+  storage: integer
+  role: measure
+HuaweiStorageDevice.mac:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.unifiedStatus:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.usedCapacityRate:
+  storage: float
+  role: measure
+  unitName: one
+  unitType: ratio
+  valueFormat:
+    type: percentage
+    decimal: 3
+HuaweiStorageDevice.totalStoragePoolCapacity:
+  storage: double
+  role: measure
+  unitName: megabyte
+  unitType: data_size
+  valueFormat:
+    type: byte
+    decimal: 3
+    roundingMode: truncate
+    unit: MB
+HuaweiStorageDevice.unUsedCapacity:
+  storage: double
+  role: measure
+  unitName: megabyte
+  unitType: data_size
+  valueFormat:
+    type: byte
+    decimal: 3
+    roundingMode: truncate
+    unit: MB
+HuaweiStorageDevice.subClassName:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.nativeId:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.name:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.createTime:
+  storage: long
+  role: timestamp
+  valueFormat:
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  sourceTimeFormat: YYYY-MM-DD
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+HuaweiStorageDevice.regionId:
+  storage: uuid
+  role: dimension
+HuaweiStorageDevice.tenantId:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.id:
+  storage: uuid
+  role: dimension
+HuaweiStorageDevice.belongSeries:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.projectId:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.neOsVersion:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.hotPatchVersion:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.deviceType:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.parentResId:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.usedCapacity:
+  storage: double
+  role: dimension
+  unitName: megabyte
+  unitType: data_size
+  valueFormat:
+    type: byte
+    decimal: 3
+    roundingMode: truncate
+    unit: MB
+HuaweiStorageDevice.totalCapacity:
+  storage: double
+  role: dimension
+  unitName: megabyte
+  unitType: data_size
+  valueFormat:
+    type: byte
+    decimal: 3
+    roundingMode: truncate
+    unit: MB
+HuaweiStorageDevice.manufacturer:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.sn:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.productmodel:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.location:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.ipAddress:
+  storage: string
+  role: dimension
+HuaweiStorageDevice.version:
+  storage: string
+  role: dimension
+LinkOnlineKPI.ts:
+  storage: datetime
+  role: timestamp
+LinkOnlineKPI.resId:
+  storage: string
+  role: dimension
+LinkOnlineKPI.tenantId:
+  storage: string
+  role: dimension
+LinkOnlineKPI.parentId:
+  storage: string
+  role: dimension
+LinkOnlineKPI.projectId:
+  storage: string
+  role: dimension
+LinkOnlineKPI.linkOnlineRate:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+LinkOnlineKPI.linkOnlineRateEffcnt:
+  storage: integer
+  role: measure
+NetworkAPKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+NetworkAPKPI.resId:
+  storage: string
+  role: dimension
+NetworkAPKPI.tenantId:
+  storage: string
+  role: dimension
+NetworkAPKPI.parentId:
+  storage: string
+  role: dimension
+NetworkAPKPI.projectId:
+  storage: string
+  role: dimension
+NetworkAPKPI.hwCurrAssStationCount:
+  storage: long
+  role: measure
+NetworkAPKPI.hwApEthportUpRate:
+  storage: double
+  role: measure
+  unitName: kilobits_per_second
+  unitType: bit_rate
+  valueFormat:
+    type: number
+    unit: Kbps
+NetworkAPKPI.hwApEthportDownRate:
+  storage: double
+  role: measure
+  unitName: kilobits_per_second
+  unitType: bit_rate
+  valueFormat:
+    type: number
+    unit: Kbps
+NetworkAPKPI.hwAPUpPortPER:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+NetworkApRadioKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+NetworkApRadioKPI.resId:
+  storage: string
+  role: dimension
+NetworkApRadioKPI.tenantId:
+  storage: string
+  role: dimension
+NetworkApRadioKPI.parentId:
+  storage: string
+  role: dimension
+NetworkApRadioKPI.projectId:
+  storage: string
+  role: dimension
+NetworkApRadioKPI.frequency:
+  storage: string
+  role: dimension
+NetworkApRadioKPI.channel:
+  storage: string
+  role: dimension
+NetworkApRadioKPI.radioName:
+  storage: string
+  role: dimension
+NetworkApRadioKPI.hwRadioChUtilizationRate:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+NetworkApRadioKPI.hwRadioNoise:
+  storage: double
+  role: measure
+  unitName: decibel_milliwatt
+  unitType: power_level
+  valueFormat:
+    type: number
+    unit: dBm
+NetworkApRadioKPI.hwWlanRadioRetryFramesRate:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+NetworkApRadioSsidKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+NetworkApRadioSsidKPI.resId:
+  storage: string
+  role: dimension
+NetworkApRadioSsidKPI.tenantId:
+  storage: string
+  role: dimension
+NetworkApRadioSsidKPI.parentId:
+  storage: string
+  role: dimension
+NetworkApRadioSsidKPI.projectId:
+  storage: string
+  role: dimension
+NetworkApRadioSsidKPI.ssidName:
+  storage: string
+  role: dimension
+NetworkApRadioSsidKPI.hwSsidAirportRecvBytes:
+  storage: long
+  role: measure
+  unitName: byte
+  unitType: data_size
+  valueFormat:
+    type: byte
+NetworkApRadioSsidKPI.hwSsidAirportTransmitBytes:
+  storage: long
+  role: measure
+  unitName: byte
+  unitType: data_size
+  valueFormat:
+    type: byte
+NetworkApRadioSsidKPI.connectedTerminals:
+  storage: integer
+  role: measure
+NetworkDeviceBoardKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+NetworkDeviceBoardKPI.resId:
+  storage: string
+  role: dimension
+NetworkDeviceBoardKPI.tenantId:
+  storage: string
+  role: dimension
+NetworkDeviceBoardKPI.parentId:
+  storage: string
+  role: dimension
+NetworkDeviceBoardKPI.projectId:
+  storage: string
+  role: dimension
+NetworkDeviceBoardKPI.cpuUsage:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+NetworkDeviceBoardKPI.memUsage:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+NetworkDeviceBoardKPI.hwEntityTemperature:
+  storage: double
+  role: measure
+  unitName: degree_celsius
+  unitType: thermodynamic_temperature
+  valueFormat:
+    type: number
+    unit: ℃
+NetworkDeviceInterfaceKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+NetworkDeviceInterfaceKPI.resId:
+  storage: string
+  role: dimension
+NetworkDeviceInterfaceKPI.tenantId:
+  storage: string
+  role: dimension
+NetworkDeviceInterfaceKPI.parentId:
+  storage: string
+  role: dimension
+NetworkDeviceInterfaceKPI.projectId:
+  storage: string
+  role: dimension
+NetworkDeviceInterfaceKPI.interfaceName:
+  storage: string
+  role: dimension
+NetworkDeviceInterfaceKPI.ifInBandRate:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+NetworkDeviceInterfaceKPI.ifOutBandRate:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+NetworkDeviceInterfaceKPI.ifHCInOctetsSpeed:
+  storage: double
+  role: measure
+  unitName: bytes_per_second
+  unitType: byte_rate
+  valueFormat:
+    type: bitRate
+    unit: bps
+    rate: 8
+NetworkDeviceInterfaceKPI.ifHCOutOctetsSpeed:
+  storage: double
+  role: measure
+  unitName: bytes_per_second
+  unitType: byte_rate
+  valueFormat:
+    type: bitRate
+    unit: bps
+    rate: 8
+NetworkDeviceInterfaceKPI.ifOutPktSpeed:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    unit: packets/s
+NetworkDeviceInterfaceKPI.ifInPktSpeed:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    unit: packets/s
+NetworkDeviceInterfaceKPI.ifHCInMulticastPktsSpeed:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    unit: packets/s
+NetworkDeviceInterfaceKPI.ifHCOutMulticastPktsSpeed:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    unit: packets/s
+NetworkDeviceInterfaceKPI.ifHCInBroadtPktSpeed:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    unit: packets/s
+NetworkDeviceInterfaceKPI.ifHCOutBroadPktSpeed:
+  storage: double
+  role: measure
+  valueFormat:
+    type: number
+    unit: packets/s
+NetworkDeviceInterfaceKPI.ifOutErrors:
+  storage: long
+  role: measure
+NetworkDeviceInterfaceKPI.ifInErrors:
+  storage: long
+  role: measure
+NetworkDeviceKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+NetworkDeviceKPI.resId:
+  storage: string
+  role: dimension
+NetworkDeviceKPI.tenantId:
+  storage: string
+  role: dimension
+NetworkDeviceKPI.parentId:
+  storage: string
+  role: dimension
+NetworkDeviceKPI.projectId:
+  storage: string
+  role: dimension
+NetworkDeviceKPI.deviceName:
+  storage: string
+  role: dimension
+NetworkDeviceKPI.cpuUsage:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+NetworkDeviceKPI.memUsage:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+NetworkDeviceKPI_1h.cpuUsageAvgAgg:
+  storage: double
+  role: measure
+PhysicalServerDisk.unifiedHealthStatus:
+  storage: integer
+  role: measure
+PhysicalServerDisk.name:
+  storage: string
+  role: dimension
+PhysicalServerDisk.tenantId:
+  storage: string
+  role: dimension
+PhysicalServerDisk.id:
+  storage: uuid
+  role: dimension
+PhysicalServerDisk.remainingLifespan:
+  storage: string
+  role: dimension
+  unitName: percent
+  unitType: ratio
+PhysicalServerDisk.serialNumber:
+  storage: string
+  role: dimension
+PhysicalServerDisk.interfaceType:
+  storage: string
+  role: dimension
+PhysicalServerDisk.mediaType:
+  storage: string
+  role: dimension
+PhysicalServerDisk.capacity:
+  storage: integer
+  role: dimension
+  unitName: megabyte
+  unitType: data_size
+  valueFormat:
+    type: byte
+    decimal: 3
+    unit: MB
+PhysicalServerDisk.model:
+  storage: string
+  role: dimension
+PhysicalServerDisk.manufacturer:
+  storage: string
+  role: dimension
+PhysicalServerDisk.projectId:
+  storage: string
+  role: dimension
+PhysicalServerDisk.parentResId:
+  storage: string
+  role: dimension
+PhysicalServerFan.unifiedHealthStatus:
+  storage: integer
+  role: dimension
+PhysicalServerFan.name:
+  storage: string
+  role: dimension
+PhysicalServerFan.tenantId:
+  storage: string
+  role: dimension
+PhysicalServerFan.id:
+  storage: uuid
+  role: dimension
+PhysicalServerFan.parentResId:
+  storage: string
+  role: dimension
+PhysicalServerFan.sn:
+  storage: string
+  role: dimension
+PhysicalServerFan.slotId:
+  storage: integer
+  role: dimension
+PhysicalServerFan.manufacturer:
+  storage: string
+  role: dimension
+PhysicalServerFan.projectId:
+  storage: string
+  role: dimension
+PhysicalServerMemory.name:
+  storage: string
+  role: dimension
+PhysicalServerMemory.tenantId:
+  storage: string
+  role: dimension
+PhysicalServerMemory.id:
+  storage: uuid
+  role: dimension
+PhysicalServerMemory.partNumber:
+  storage: string
+  role: dimension
+PhysicalServerMemory.manufacturer:
+  storage: string
+  role: dimension
+PhysicalServerMemory.type:
+  storage: string
+  role: dimension
+PhysicalServerMemory.serialNumber:
+  storage: string
+  role: dimension
+PhysicalServerMemory.bitWidth:
+  storage: integer
+  role: measure
+PhysicalServerMemory.frequency:
+  storage: integer
+  role: measure
+PhysicalServerMemory.capacity:
+  storage: integer
+  role: measure
+  unitName: megabyte
+  unitType: data_size
+  valueFormat:
+    type: byte
+    decimal: 3
+    unit: MB
+PhysicalServerMemory.model:
+  storage: string
+  role: dimension
+PhysicalServerMemory.healthStatus:
+  storage: integer
+  role: dimension
+PhysicalServerMemory.dn:
+  storage: string
+  role: dimension
+PhysicalServerMemory.projectId:
+  storage: string
+  role: dimension
+PhysicalServerMemory.parentResId:
+  storage: string
+  role: dimension
+PhysicalServerNetworkAdapter.name:
+  storage: string
+  role: dimension
+PhysicalServerNetworkAdapter.tenantId:
+  storage: string
+  role: dimension
+PhysicalServerNetworkAdapter.id:
+  storage: uuid
+  role: dimension
+PhysicalServerNetworkAdapter.parentResId:
+  storage: string
+  role: dimension
+PhysicalServerNetworkAdapter.position:
+  storage: string
+  role: dimension
+PhysicalServerNetworkAdapter.cardModel:
+  storage: string
+  role: dimension
+PhysicalServerNetworkAdapter.cardManufacturer:
+  storage: string
+  role: dimension
+PhysicalServerNetworkAdapter.healthState:
+  storage: string
+  role: dimension
+PhysicalServerNetworkAdapter.driverVersion:
+  storage: string
+  role: dimension
+PhysicalServerNetworkAdapter.driverName:
+  storage: string
+  role: dimension
+PhysicalServerNetworkAdapter.createTime:
+  storage: long
+  role: timestamp
+  valueFormat:
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+PhysicalServerNetworkAdapter.nativeId:
+  storage: string
+  role: dimension
+PhysicalServerNetworkAdapter.projectId:
+  storage: string
+  role: dimension
+PhysicalServerNetworkAdapter.model:
+  storage: string
+  role: dimension
+PhysicalServerOpticalModule.tenantId:
+  storage: string
+  role: dimension
+PhysicalServerOpticalModule.id:
+  storage: uuid
+  role: dimension
+PhysicalServerOpticalModule.partNumber:
+  storage: string
+  role: dimension
+PhysicalServerOpticalModule.channelNum:
+  storage: integer
+  role: dimension
+PhysicalServerOpticalModule.portResId:
+  storage: string
+  role: dimension
+PhysicalServerOpticalModule.cardResId:
+  storage: string
+  role: dimension
+PhysicalServerOpticalModule.serialNumber:
+  storage: string
+  role: dimension
+PhysicalServerOpticalModule.operStatus:
+  storage: string
+  role: dimension
+PhysicalServerOpticalModule.adminStatus:
+  storage: string
+  role: dimension
+PhysicalServerOpticalModule.transType:
+  storage: string
+  role: dimension
+PhysicalServerOpticalModule.vendorSn:
+  storage: string
+  role: dimension
+PhysicalServerOpticalModule.vendorName:
+  storage: string
+  role: dimension
+PhysicalServerOpticalModule.neResId:
+  storage: string
+  role: dimension
+PhysicalServerOpticalModule.projectId:
+  storage: string
+  role: dimension
+PhysicalServerOpticalModule.ifName:
+  storage: string
+  role: dimension
+PhysicalServerPSU.productModel:
+  storage: string
+  role: dimension
+PhysicalServerPSU.unifiedHealthStatus:
+  storage: integer
+  role: measure
+PhysicalServerPSU.name:
+  storage: string
+  role: dimension
+PhysicalServerPSU.tenantId:
+  storage: string
+  role: dimension
+PhysicalServerPSU.id:
+  storage: uuid
+  role: dimension
+PhysicalServerPSU.parentResId:
+  storage: string
+  role: dimension
+PhysicalServerPSU.redundancyMode:
+  storage: string
+  role: dimension
+PhysicalServerPSU.workMode:
+  storage: string
+  role: dimension
+PhysicalServerPSU.ratedPower:
+  storage: integer
+  role: dimension
+  unitName: watt
+  unitType: power
+PhysicalServerPSU.sn:
+  storage: string
+  role: dimension
+PhysicalServerPSU.slotId:
+  storage: integer
+  role: dimension
+PhysicalServerPSU.manufacturer:
+  storage: string
+  role: dimension
+PhysicalServerPSU.projectId:
+  storage: string
+  role: dimension
+PhysicalServerPSU.resId:
+  storage: string
+  role: dimension
+PhysicalServerPort.name:
+  storage: string
+  role: dimension
+PhysicalServerPort.tenantId:
+  storage: string
+  role: dimension
+PhysicalServerPort.id:
+  storage: uuid
+  role: dimension
+PhysicalServerPort.portType:
+  storage: string
+  role: dimension
+PhysicalServerPort.linkStatus:
+  storage: string
+  role: dimension
+PhysicalServerPort.cardResId:
+  storage: string
+  role: dimension
+PhysicalServerPort.macAddress:
+  storage: string
+  role: dimension
+PhysicalServerPort.projectId:
+  storage: string
+  role: dimension
+PhysicalServerPort.parentResId:
+  storage: string
+  role: dimension
+PhysicalServerProcessor.tenantId:
+  storage: string
+  role: dimension
+PhysicalServerProcessor.id:
+  storage: uuid
+  role: dimension
+PhysicalServerProcessor.slotId:
+  storage: integer
+  role: dimension
+PhysicalServerProcessor.frequency:
+  storage: integer
+  role: dimension
+  unitName: hertz
+  unitType: frequency
+PhysicalServerProcessor.model:
+  storage: string
+  role: dimension
+PhysicalServerProcessor.manufacturer:
+  storage: string
+  role: dimension
+PhysicalServerProcessor.processorType:
+  storage: string
+  role: dimension
+PhysicalServerProcessor.processorId:
+  storage: string
+  role: dimension
+PhysicalServerProcessor.parentResId:
+  storage: uuid
+  role: dimension
+PhysicalServerProcessor.operStatus:
+  storage: string
+  role: dimension
+PhysicalServerProcessor.adminStatus:
+  storage: string
+  role: dimension
+PhysicalServerProcessor.name:
+  storage: string
+  role: dimension
+PhysicalServerProcessor.projectId:
+  storage: string
+  role: dimension
+PhysicalServerProcessor.serialNumber:
+  storage: string
+  role: dimension
+PhysicalServerView.version:
+  storage: string
+  role: dimension
+PhysicalServerView.ipAddress:
+  storage: string
+  role: dimension
+PhysicalServerView.sn:
+  storage: string
+  role: dimension
+PhysicalServerView.location:
+  storage: string
+  role: dimension
+PhysicalServerView.productName:
+  storage: string
+  role: dimension
+PhysicalServerView.manufacturer:
+  storage: string
+  role: dimension
+PhysicalServerView.refParentSubnet:
+  storage: string
+  role: dimension
+PhysicalServerView.classification:
+  storage: string
+  role: dimension
+PhysicalServerView.mac:
+  storage: string
+  role: dimension
+PhysicalServerView.assetNumber:
+  storage: string
+  role: dimension
+PhysicalServerView.biosVersion:
+  storage: string
+  role: dimension
+PhysicalServerView.assetManager:
+  storage: string
+  role: dimension
+PhysicalServerView.serviceStartTime:
+  storage: long
+  role: timestamp
+  valueFormat:
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+PhysicalServerView.serviceDuration:
+  storage: integer
+  role: dimension
+PhysicalServerView.oriResId:
+  storage: string
+  role: dimension
+PhysicalServerView.bmcHostName:
+  storage: string
+  role: dimension
+PhysicalServerView.projectId:
+  storage: string
+  role: dimension
+PhysicalServerView.id:
+  storage: string
+  role: dimension
+PhysicalServerView.tenantId:
+  storage: string
+  role: dimension
+PhysicalServerView.createTime:
+  storage: long
+  role: timestamp
+  valueFormat:
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  sourceTimeFormat: YYYY-MM-DD
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+PhysicalServerView.name:
+  storage: string
+  role: dimension
+PhysicalServerView.unifiedStatus:
+  storage: string
+  role: dimension
+PonDeviceEthernetPortKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+PonDeviceEthernetPortKPI.resId:
+  storage: string
+  role: dimension
+PonDeviceEthernetPortKPI.tenantId:
+  storage: string
+  role: dimension
+PonDeviceEthernetPortKPI.parentId:
+  storage: string
+  role: dimension
+PonDeviceEthernetPortKPI.projectId:
+  storage: string
+  role: dimension
+PonDeviceEthernetPortKPI.portName:
+  storage: string
+  role: dimension
+PonDeviceEthernetPortKPI.hwOpticsRxPower:
+  storage: double
+  role: measure
+  unitName: decibel_milliwatt
+  unitType: power_level
+  valueFormat:
+    type: number
+    unit: dBm
+PonDeviceEthernetPortKPI.hwOpticsTxPower:
+  storage: double
+  role: measure
+  unitName: decibel_milliwatt
+  unitType: power_level
+  valueFormat:
+    type: number
+    unit: dBm
+PonDeviceEthernetPortKPI.ifHCInOctets:
+  storage: double
+  role: measure
+  unitName: byte
+  unitType: data_size
+  valueFormat:
+    type: number
+    unit: bytes
+PonDeviceEthernetPortKPI.ifHCOutOctets:
+  storage: double
+  role: measure
+  unitName: byte
+  unitType: data_size
+  valueFormat:
+    type: number
+    unit: bytes
+PonDeviceEthernetPortKPI.ifInBandRate:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+PonDeviceEthernetPortKPI.ifOutBandRate:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+PonDeviceEthernetPortKPI.ifHCInOctetsSpeed:
+  storage: double
+  role: measure
+  unitName: bytes_per_second
+  unitType: byte_rate
+  valueFormat:
+    type: bitRate
+    unit: bps
+    rate: 8
+PonDeviceEthernetPortKPI.ifHCOutOctetsSpeed:
+  storage: double
+  role: measure
+  unitName: bytes_per_second
+  unitType: byte_rate
+  valueFormat:
+    type: bitRate
+    unit: bps
+    rate: 8
+PonDeviceKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+PonDeviceKPI.resId:
+  storage: string
+  role: dimension
+PonDeviceKPI.tenantId:
+  storage: string
+  role: dimension
+PonDeviceKPI.parentId:
+  storage: string
+  role: dimension
+PonDeviceKPI.projectId:
+  storage: string
+  role: dimension
+PonDeviceKPI.cpuUsage:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+PonDeviceKPI.memUsage:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+PonDeviceKPI.neContrlableRate:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+PonDeviceKPI.nePingRespTime:
+  storage: double
+  role: measure
+  unitName: millisecond
+  unitType: time
+  valueFormat:
+    type: number
+    unit: ms
+PonDeviceOnuKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+PonDeviceOnuKPI.resId:
+  storage: string
+  role: dimension
+PonDeviceOnuKPI.tenantId:
+  storage: string
+  role: dimension
+PonDeviceOnuKPI.parentId:
+  storage: string
+  role: dimension
+PonDeviceOnuKPI.projectId:
+  storage: string
+  role: dimension
+PonDeviceOnuKPI.onuHwOpticsRxPower:
+  storage: double
+  role: measure
+  unitName: decibel_milliwatt
+  unitType: power_level
+  valueFormat:
+    type: number
+    unit: dBm
+PonDeviceOnuKPI.onuHwOpticsTxPower:
+  storage: double
+  role: measure
+  unitName: decibel_milliwatt
+  unitType: power_level
+  valueFormat:
+    type: number
+    unit: dBm
+PonDeviceOnuKPI.hwGponOntOpticsOltRxOntPower:
+  storage: double
+  role: measure
+  unitName: decibel_milliwatt
+  unitType: power_level
+  valueFormat:
+    type: number
+    unit: dBm
+PonDeviceOnuKPI.onuhwOpticsTemperature:
+  storage: double
+  role: measure
+  unitName: degree_celsius
+  unitType: thermodynamic_temperature
+  valueFormat:
+    type: number
+    unit: ℃
+PonDeviceOnuKPI.temperature:
+  storage: double
+  role: measure
+  unitName: degree_celsius
+  unitType: thermodynamic_temperature
+  valueFormat:
+    type: number
+    unit: ℃
+PonDeviceOnuKPI.memUsage:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+PonDeviceOnuKPI.cpuUsage:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+PonDeviceOnuKPI.ifHCInOctetsSpeed:
+  storage: double
+  role: measure
+  unitName: bytes_per_second
+  unitType: byte_rate
+  valueFormat:
+    type: bitRate
+    unit: bps
+    rate: 8
+PonDeviceOnuKPI.ifHCOutOctetsSpeed:
+  storage: double
+  role: measure
+  unitName: bytes_per_second
+  unitType: byte_rate
+  valueFormat:
+    type: bitRate
+    unit: bps
+    rate: 8
+PonDeviceOnuKPI.ifInBandRate:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+PonDeviceOnuKPI.ifOutBandRate:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+PonDeviceOnuKPI.downBipError:
+  storage: long
+  role: measure
+PonDevicePonPortKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+PonDevicePonPortKPI.resId:
+  storage: string
+  role: dimension
+PonDevicePonPortKPI.tenantId:
+  storage: string
+  role: dimension
+PonDevicePonPortKPI.parentId:
+  storage: string
+  role: dimension
+PonDevicePonPortKPI.projectId:
+  storage: string
+  role: dimension
+PonDevicePonPortKPI.portName:
+  storage: string
+  role: dimension
+PonDevicePonPortKPI.ifInBandRate:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+PonDevicePonPortKPI.ifOutBandRate:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+PonDevicePonPortKPI.onuHwOpticsTxPower:
+  storage: double
+  role: measure
+  unitName: decibel_milliwatt
+  unitType: power_level
+  valueFormat:
+    type: number
+    unit: dBm
+PonDevicePonPortKPI.hwOpticsTemperature:
+  storage: double
+  role: measure
+  unitName: degree_celsius
+  unitType: thermodynamic_temperature
+  valueFormat:
+    type: number
+    unit: ℃
+PonDevicePonPortKPI.ifHCInOctetsSpeed:
+  storage: double
+  role: measure
+  unitName: bytes_per_second
+  unitType: byte_rate
+  valueFormat:
+    type: bitRate
+    unit: bps
+    rate: 8
+PonDevicePonPortKPI.ifHCOutOctetsSpeed:
+  storage: double
+  role: measure
+  unitName: bytes_per_second
+  unitType: byte_rate
+  valueFormat:
+    type: bitRate
+    unit: bps
+    rate: 8
+SYS_BackupPower.name:
+  storage: string
+  role: dimension
+SYS_BackupPower.id:
+  storage: uuid
+  role: dimension
+SYS_BackupPower.tenantId:
+  storage: string
+  role: dimension
+SYS_BackupPower.elecLabel:
+  storage: string
+  role: dimension
+SYS_BackupPower.sn:
+  storage: string
+  role: dimension
+SYS_BackupPower.backupPowerType:
+  storage: string
+  role: dimension
+SYS_BackupPower.parentResId:
+  storage: string
+  role: dimension
+SYS_BackupPower.projectId:
+  storage: string
+  role: dimension
+SYS_BackupPower.location:
+  storage: string
+  role: dimension
+SYS_BackupPower.chargeTimes:
+  storage: string
+  role: dimension
+SYS_BackupPower.parentId:
+  storage: string
+  role: dimension
+SYS_BackupPower.controllerId:
+  storage: string
+  role: dimension
+SYS_BackupPower.firmwareVer:
+  storage: string
+  role: dimension
+SYS_BackupPower.runningStatus:
+  storage: string
+  role: dimension
+SYS_BackupPower.healthStatus:
+  storage: string
+  role: dimension
+SYS_BackupPower.manufacturedDate:
+  storage: string
+  role: dimension
+  timeEncoding: DateText
+  timeSemantics: Date
+SYS_BackupPower.backupPowerId:
+  storage: string
+  role: dimension
+SYS_BackupPower.remainLifeDays:
+  storage: string
+  role: dimension
+  unitName: day
+  unitType: time
+SYS_Chassis.unifiedRunningStatus:
+  storage: integer
+  role: measure
+SYS_Chassis.tenantId:
+  storage: string
+  role: dimension
+SYS_Chassis.id:
+  storage: uuid
+  role: dimension
+SYS_Chassis.projectId:
+  storage: string
+  role: dimension
+SYS_Chassis.name:
+  storage: string
+  role: dimension
+SYS_Chassis.oriResId:
+  storage: string
+  role: dimension
+SYS_Chassis.parentResId:
+  storage: string
+  role: dimension
+SYS_Chassis.curSupplyMode:
+  storage: string
+  role: dimension
+SYS_Chassis.systemSupplyMode:
+  storage: string
+  role: dimension
+SYS_Chassis.macAddress:
+  storage: string
+  role: dimension
+SYS_Chassis.logicType:
+  storage: string
+  role: dimension
+SYS_Chassis.height:
+  storage: string
+  role: dimension
+SYS_Chassis.model:
+  storage: string
+  role: dimension
+SYS_Chassis.wwn:
+  storage: string
+  role: dimension
+SYS_Chassis.temperature:
+  storage: string
+  role: dimension
+  unitName: degree_celsius
+  unitType: thermodynamic_temperature
+  valueFormat:
+    type: number
+    unit: ℃
+SYS_Chassis.boardType:
+  storage: string
+  role: dimension
+SYS_Chassis.slot:
+  storage: string
+  role: dimension
+SYS_Chassis.chassisId:
+  storage: string
+  role: dimension
+SYS_Chassis.sn:
+  storage: string
+  role: dimension
+SYS_Chassis.healthStatus:
+  storage: string
+  role: dimension
+SYS_Controller.tenantId:
+  storage: string
+  role: dimension
+SYS_Controller.id:
+  storage: uuid
+  role: dimension
+SYS_Controller.createTime:
+  storage: long
+  role: timestamp
+  valueFormat:
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+SYS_Controller.name:
+  storage: string
+  role: dimension
+SYS_Controller.parentId:
+  storage: string
+  role: dimension
+SYS_Controller.model:
+  storage: string
+  role: dimension
+SYS_Controller.temperature:
+  storage: string
+  role: dimension
+  unitName: degree_celsius
+  unitType: thermodynamic_temperature
+  valueFormat:
+    type: number
+    unit: °C
+SYS_Controller.cpuCount:
+  storage: integer
+  role: dimension
+SYS_Controller.oriResId:
+  storage: string
+  role: dimension
+SYS_Controller.bomId:
+  storage: string
+  role: dimension
+SYS_Controller.barCode:
+  storage: string
+  role: dimension
+SYS_Controller.parentResId:
+  storage: string
+  role: dimension
+SYS_Controller.memorySize:
+  storage: string
+  role: dimension
+  unitName: megabyte
+  unitType: data_size
+  valueFormat:
+    type: byte
+    decimal: 3
+    roundingMode: truncate
+    unit: MB
+SYS_Controller.softVer:
+  storage: string
+  role: dimension
+SYS_Controller.location:
+  storage: string
+  role: dimension
+SYS_Controller.healthStatus:
+  storage: string
+  role: dimension
+SYS_Controller.runningStatus:
+  storage: string
+  role: dimension
+SYS_Controller.role:
+  storage: string
+  role: dimension
+SYS_Fan.unifiedHealthStatus:
+  storage: integer
+  role: dimension
+SYS_Fan.id:
+  storage: uuid
+  role: dimension
+SYS_Fan.tenantId:
+  storage: string
+  role: dimension
+SYS_Fan.projectId:
+  storage: string
+  role: dimension
+SYS_Fan.name:
+  storage: string
+  role: dimension
+SYS_Fan.elecLabel:
+  storage: string
+  role: dimension
+SYS_Fan.parentResId:
+  storage: string
+  role: dimension
+SYS_Fan.type:
+  storage: string
+  role: dimension
+SYS_Fan.slot:
+  storage: string
+  role: dimension
+SYS_Fan.location:
+  storage: string
+  role: dimension
+SYS_Fan.description:
+  storage: string
+  role: dimension
+SYS_Fan.boardType:
+  storage: string
+  role: dimension
+SYS_Fan.bomId:
+  storage: string
+  role: dimension
+SYS_Fan.barCode:
+  storage: string
+  role: dimension
+SYS_Fan.runningStatus:
+  storage: string
+  role: dimension
+SYS_Fan.runLevel:
+  storage: string
+  role: dimension
+SYS_PowerSupply.unifiedHealthStatus:
+  storage: integer
+  role: measure
+SYS_PowerSupply.id:
+  storage: uuid
+  role: dimension
+SYS_PowerSupply.tenantId:
+  storage: string
+  role: dimension
+SYS_PowerSupply.name:
+  storage: string
+  role: dimension
+SYS_PowerSupply.slot:
+  storage: string
+  role: dimension
+SYS_PowerSupply.elecLabel:
+  storage: string
+  role: dimension
+SYS_PowerSupply.parentResId:
+  storage: string
+  role: dimension
+SYS_PowerSupply.bomCode:
+  storage: string
+  role: dimension
+SYS_PowerSupply.powerMode:
+  storage: integer
+  role: dimension
+SYS_PowerSupply.sn:
+  storage: string
+  role: dimension
+SYS_PowerSupply.description:
+  storage: string
+  role: dimension
+SYS_PowerSupply.boardType:
+  storage: string
+  role: dimension
+SYS_PowerSupply.barCode:
+  storage: string
+  role: dimension
+SYS_PowerSupply.location:
+  storage: string
+  role: dimension
+SYS_PowerSupply.temperature:
+  storage: string
+  role: dimension
+  unitName: degree_celsius
+  unitType: thermodynamic_temperature
+SYS_PowerSupply.productModel:
+  storage: string
+  role: dimension
+SYS_PowerSupply.powerVersion:
+  storage: string
+  role: dimension
+SYS_PowerSupply.produceDate:
+  storage: string
+  role: dimension
+  timeEncoding: DateText
+  timeSemantics: Date
+SYS_PowerSupply.powerType:
+  storage: string
+  role: dimension
+SYS_PowerSupply.runningStatus:
+  storage: string
+  role: dimension
+SYS_PowerSupply.manufacturer:
+  storage: string
+  role: dimension
+SYS_PowerSupply.projectId:
+  storage: string
+  role: dimension
+SYS_StorageDisk.unifiedHealthStatus:
+  storage: integer
+  role: measure
+SYS_StorageDisk.vendor:
+  storage: string
+  role: dimension
+SYS_StorageDisk.tenantId:
+  storage: string
+  role: dimension
+SYS_StorageDisk.name:
+  storage: string
+  role: dimension
+SYS_StorageDisk.description:
+  storage: string
+  role: dimension
+SYS_StorageDisk.virtualDisk:
+  storage: boolean
+  role: dimension
+SYS_StorageDisk.parentResId:
+  storage: string
+  role: dimension
+SYS_StorageDisk.devRole:
+  storage: string
+  role: dimension
+SYS_StorageDisk.bomId:
+  storage: string
+  role: dimension
+SYS_StorageDisk.barCode:
+  storage: string
+  role: dimension
+SYS_StorageDisk.role:
+  storage: string
+  role: dimension
+SYS_StorageDisk.totalCapacity:
+  storage: string
+  role: dimension
+  unitName: megabyte
+  unitType: data_size
+  valueFormat:
+    type: byte
+    decimal: 3
+    roundingMode: truncate
+    unit: MB
+SYS_StorageDisk.remainLife:
+  storage: string
+  role: dimension
+  unitName: day
+  unitType: time
+SYS_StorageDisk.wearRate:
+  storage: string
+  role: dimension
+SYS_StorageDisk.diskId:
+  storage: string
+  role: dimension
+SYS_StorageDisk.speed:
+  storage: string
+  role: dimension
+SYS_StorageDisk.sn:
+  storage: string
+  role: dimension
+SYS_StorageDisk.firmware:
+  storage: string
+  role: dimension
+SYS_StorageDisk.slotNumber:
+  storage: string
+  role: dimension
+SYS_StorageDisk.projectId:
+  storage: string
+  role: dimension
+SYS_StorageDisk.logicalType:
+  storage: string
+  role: dimension
+SYS_StorageDisk.diskType:
+  storage: string
+  role: dimension
+SYS_StoragePort.ipAddress:
+  storage: string
+  role: dimension
+SYS_StoragePort.bandwidth:
+  storage: double
+  role: measure
+  unitName: bits_per_second
+  unitType: bit_rate
+  valueFormat:
+    type: bitRate
+    decimal: 2
+    unit: bps
+SYS_StoragePort.id:
+  storage: uuid
+  role: dimension
+SYS_StoragePort.tenantId:
+  storage: string
+  role: dimension
+SYS_StoragePort.name:
+  storage: string
+  role: dimension
+SYS_StoragePort.remotePortWwn:
+  storage: string
+  role: dimension
+SYS_StoragePort.remoteNodeWwn:
+  storage: string
+  role: dimension
+SYS_StoragePort.lostSync:
+  storage: string
+  role: dimension
+SYS_StoragePort.ipv6Mask:
+  storage: string
+  role: dimension
+SYS_StoragePort.ipv4Mask:
+  storage: string
+  role: dimension
+SYS_StoragePort.firmwareVersion:
+  storage: string
+  role: dimension
+SYS_StoragePort.parentResId:
+  storage: string
+  role: dimension
+SYS_StoragePort.ipv6Gateway:
+  storage: string
+  role: dimension
+SYS_StoragePort.ipv4Gateway:
+  storage: string
+  role: dimension
+SYS_StoragePort.logicType:
+  storage: string
+  role: dimension
+SYS_StoragePort.maxSpeed:
+  storage: string
+  role: dimension
+  unitName: gigabits_per_second
+  unitType: bit_rate
+  valueFormat:
+    type: number
+    unit: Gbit/s
+SYS_StoragePort.phySlotNum:
+  storage: string
+  role: dimension
+SYS_StoragePort.location:
+  storage: string
+  role: dimension
+SYS_StoragePort.speed:
+  storage: integer
+  role: dimension
+  unitName: megabits_per_second
+  unitType: bit_rate
+  valueFormat:
+    type: number
+    unit: Mbit/s
+SYS_StoragePort.bondName:
+  storage: string
+  role: dimension
+SYS_StoragePort.mgmtIpv6:
+  storage: string
+  role: dimension
+SYS_StoragePort.mgmtIp:
+  storage: string
+  role: dimension
+SYS_StoragePort.mac:
+  storage: string
+  role: dimension
+SYS_StoragePort.wwn:
+  storage: string
+  role: dimension
+SYS_StoragePort.portType:
+  storage: string
+  role: dimension
+SYS_StoragePort.healthStatus:
+  storage: string
+  role: dimension
+SYS_StoragePort.runningStatus:
+  storage: string
+  role: dimension
+SYS_StoragePort.connectStatus:
+  storage: string
+  role: dimension
+SYS_StoragePort.portId:
+  storage: string
+  role: dimension
+ServerDeviceKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+ServerDeviceKPI.resId:
+  storage: string
+  role: dimension
+ServerDeviceKPI.tenantId:
+  storage: string
+  role: dimension
+ServerDeviceKPI.parentId:
+  storage: string
+  role: dimension
+ServerDeviceKPI.projectId:
+  storage: string
+  role: dimension
+ServerDeviceKPI.cpuUsage:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+ServerDeviceKPI.memUsage:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    unit: '%'
+ServerDeviceKPI.systemPower:
+  storage: double
+  role: measure
+  unitName: watt
+  unitType: power
+  valueFormat:
+    type: number
+    unit: W
+ServerDeviceKPI.averagePower:
+  storage: double
+  role: measure
+  unitName: watt
+  unitType: power
+  valueFormat:
+    type: number
+    unit: W
+ServerDeviceKPI.peakPower:
+  storage: double
+  role: measure
+  unitName: watt
+  unitType: power
+  valueFormat:
+    type: number
+    unit: W
+StorageDeviceKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+StorageDeviceKPI.resId:
+  storage: string
+  role: dimension
+StorageDeviceKPI.tenantId:
+  storage: string
+  role: dimension
+StorageDeviceKPI.parentId:
+  storage: string
+  role: dimension
+StorageDeviceKPI.projectId:
+  storage: string
+  role: dimension
+StorageDeviceKPI.cpuusage:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+StorageDeviceKPI.memoryusage:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+StorageHardDriveKPI.ts:
+  storage: datetime
+  role: timestamp
+  timeEncoding: Rfc3339Text
+  timeSemantics: Utc
+StorageHardDriveKPI.resId:
+  storage: string
+  role: dimension
+StorageHardDriveKPI.tenantId:
+  storage: string
+  role: dimension
+StorageHardDriveKPI.parentId:
+  storage: string
+  role: dimension
+StorageHardDriveKPI.projectId:
+  storage: string
+  role: dimension
+StorageHardDriveKPI.utility:
+  storage: double
+  role: measure
+  unitName: percent
+  unitType: ratio
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: '%'
+StorageHardDriveKPI.avgreadiosize:
+  storage: double
+  role: measure
+  unitName: kilobyte
+  unitType: data_size
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: KB
+StorageHardDriveKPI.avgwriteiosize:
+  storage: double
+  role: measure
+  unitName: kilobyte
+  unitType: data_size
+  valueFormat:
+    type: number
+    decimal: 2
+    unit: KB
+TBL_DEVICE_EOX_RESULT.RES_ID:
+  storage: string
+  role: dimension
+TBL_DEVICE_EOX_RESULT.BASE_ID:
+  storage: string
+  role: dimension
+TBL_DEVICE_EOX_RESULT.EOX_STATUS:
+  storage: string
+  role: dimension
+TBL_DEVICE_EOX_RESULT.EOX_TIME:
+  storage: long
+  role: timestamp
+TBL_DEVICE_EOX_RESULT.UPDATE_TIME:
+  storage: long
+  role: timestamp
+TBL_DEVICE_EOX_RESULT.TENANT_ID:
+  storage: string
+  role: dimension
+TBL_DEVICE_EOX_RESULT.DEVICE_TYPE:
+  storage: string
+  role: dimension
+TBL_TERMINAL_INFO.ID:
+  storage: string
+  role: dimension
+TBL_TERMINAL_INFO.NAME:
+  storage: string
+  role: dimension
+TBL_TERMINAL_INFO.CATEGORY:
+  storage: string
+  role: dimension
+TBL_TERMINAL_INFO.IP:
+  storage: string
+  role: dimension
+TBL_TERMINAL_INFO.MAC:
+  storage: string
+  role: dimension
+TBL_TERMINAL_INFO.CLASS_NAME:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.CSN:
+  storage: integer
+  role: measure
+T_CURRENT_ALARM.CLEARED:
+  storage: integer
+  role: dimension
+T_CURRENT_ALARM.CLEARUSER:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.CLEARUTC:
+  storage: long
+  role: timestamp
+  valueFormat:
+    nullValues:
+    - 0
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+T_CURRENT_ALARM.CLEARCATEGORY:
+  storage: integer
+  role: dimension
+T_CURRENT_ALARM.ACKED:
+  storage: integer
+  role: dimension
+T_CURRENT_ALARM.ACKUSER:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.ACKUTC:
+  storage: long
+  role: timestamp
+  valueFormat:
+    nullValues:
+    - 0
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+T_CURRENT_ALARM.OCCURUTC:
+  storage: long
+  role: timestamp
+  valueFormat:
+    nullValues:
+    - 0
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+T_CURRENT_ALARM.ARRIVEUTC:
+  storage: long
+  role: timestamp
+  valueFormat:
+    nullValues:
+    - 0
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+T_CURRENT_ALARM.LATESTOCCURUTC:
+  storage: long
+  role: timestamp
+  valueFormat:
+    nullValues:
+    - 0
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+T_CURRENT_ALARM.MEDN:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.MENAME:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.METYPE:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.ORIGINSYSTEMTYPE:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.MOI:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.IDENTIFIER:
+  storage: integer
+  role: dimension
+T_CURRENT_ALARM.SUBCSN:
+  storage: long
+  role: dimension
+T_CURRENT_ALARM.EVENTTYPE:
+  storage: integer
+  role: dimension
+T_CURRENT_ALARM.ALARMNAME:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.SEVERITY:
+  storage: integer
+  role: dimension
+T_CURRENT_ALARM.PROBABLECAUSE:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.AFFECTEDSERVICE:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.ADDITIONALINFORMATION:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.COMMENT:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.TENANT:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.TENANTID:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.ORIGINSYSTEMNAME:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.REGION:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.DOMAIN:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.MOC:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.MECATEGORY:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.VERSION:
+  storage: long
+  role: dimension
+T_CURRENT_ALARM.CHANGEFLAG:
+  storage: integer
+  role: dimension
+T_CURRENT_ALARM.LOCATION:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.CLEARTIME:
+  storage: long
+  role: timestamp
+  valueFormat:
+    nullValues:
+    - 0
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+T_CURRENT_ALARM.OCCURTIME:
+  storage: long
+  role: timestamp
+  valueFormat:
+    nullValues:
+    - 0
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+T_CURRENT_ALARM.LATESTOCCURTIME:
+  storage: long
+  role: timestamp
+  valueFormat:
+    nullValues:
+    - 0
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+T_CURRENT_ALARM.PRODUCTNAME:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.MODN:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.MONAME:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.STREXT8:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.STREXT13:
+  storage: string
+  role: dimension
+T_CURRENT_ALARM.COMMENTUTC:
+  storage: long
+  role: timestamp
+  valueFormat:
+    nullValues:
+    - 0
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+T_CURRENT_ALARM.COMMENTUSER:
+  storage: string
+  role: dimension
+V_DEVICE_ALL.RES_ID:
+  storage: string
+  role: dimension
+V_DEVICE_ALL.DEVICE_NAME:
+  storage: string
+  role: dimension
+V_DEVICE_ALL.CLASSIFICATION:
+  storage: string
+  role: dimension
+V_DEVICE_ALL.IP_ADDRESS:
+  storage: string
+  role: dimension
+V_DEVICE_ALL.MAC:
+  storage: string
+  role: dimension
+V_DEVICE_ALL.ESN:
+  storage: string
+  role: dimension
+V_DEVICE_ALL.PRODUCT_NAME:
+  storage: string
+  role: dimension
+V_DEVICE_ALL.TOP_LEVEL_FIELD:
+  storage: string
+  role: dimension
+V_SITE.SITE_ID:
+  storage: string
+  role: dimension
+V_SITE.TENANT_ID:
+  storage: string
+  role: dimension
+V_SITE.NAME:
+  storage: string
+  role: dimension
+V_SITE.REF_PARENT_SUBNET:
+  storage: string
+  role: dimension
+V_SITE.ALIAS:
+  storage: string
+  role: dimension
+V_SITE.SITE_TYPE:
+  storage: string
+  role: dimension
+V_SITE.CREATE_TIME:
+  storage: long
+  role: timestamp
+  valueFormat:
+    nullValues:
+    - 0
+    type: time
+    format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
+V_TENANT.REL_TENANT_ID:
+  storage: string
+  role: dimension
+V_TENANT.TENANT_NAME:
+  storage: string
+  role: dimension
+V_TENANT.MAIN_TENANT_ID:
+  storage: string
+  role: dimension

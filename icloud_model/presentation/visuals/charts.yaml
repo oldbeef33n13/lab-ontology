@@ -1,0 +1,23 @@
+status: suggestion
+defaultView: table
+autoAggregate: false
+trend:
+  mark: line
+  xRole: timestamp
+  yRole: measure
+  numericOnly: true
+  requireSameUnit: true
+  labels: auto
+  tooltip: formatted
+severity:
+  field: T_CURRENT_ALARM.SEVERITY
+  showLabel: true
+  colors:
+  - value: 1
+    color: '#cf1322'
+  - value: 2
+    color: '#d46b08'
+  - value: 3
+    color: '#ad6800'
+  - value: 4
+    color: '#1677ff'
