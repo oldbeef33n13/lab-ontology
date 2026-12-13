@@ -1,0 +1,28 @@
+missing: —
+unknownValue: preserve
+timeZone: Asia/Shanghai
+units:
+  percent: '%'
+  megabyte: MB
+  bytes_per_second: B/s
+  decibel_milliwatt: dBm
+  degree_celsius: °C
+  byte: B
+  watt: W
+  bits_per_second: bps
+  megabits_per_second: Mbps
+  one: ''
+  kilobits_per_second: Kbps
+  kilobyte: KB
+  day: d
+  hertz: Hz
+  millisecond: ms
+  gigabits_per_second: Gbps
+percentage:
+  one: 100
+  percent: 1
+priority:
+- nullValues
+- enum
+- valueFormat
+- unitName

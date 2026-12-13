@@ -1,0 +1,1024 @@
+fields:
+  DeviceOnlineKPI.resId:
+    displayPriority: never
+  DeviceOnlineKPI.tenantId:
+    displayPriority: never
+  DeviceOnlineKPI.parentId:
+    displayPriority: never
+  DeviceOnlineKPI.projectId:
+    displayPriority: never
+  EntCollaborationElement.tenantId:
+    displayPriority: never
+  EntCollaborationElement.name:
+    displayPriority: high
+  EntCollaborationElement.createTime:
+    displayPriority: normal
+  EntCollaborationElement.remark:
+    displayPriority: normal
+  EntCollaborationElement.id:
+    displayPriority: never
+  EntCollaborationElement.parentResId:
+    displayPriority: never
+  EntCollaborationElement.projectId:
+    displayPriority: never
+  EntCollaborationElement.version:
+    displayPriority: normal
+  EntCollaborationElement.productName:
+    displayPriority: normal
+  EntCollaborationElement.classification:
+    displayPriority: normal
+  EntCollaborationElement.ipAddress:
+    displayPriority: normal
+  EntCollaborationElement.mac:
+    displayPriority: normal
+  EntCollaborationElement.sn:
+    displayPriority: normal
+  EntNetworkElementView.nePatchVersion:
+    displayPriority: normal
+  EntNetworkElementView.classification:
+    displayPriority: high
+  EntNetworkElementView.neOsVersion:
+    displayPriority: normal
+  EntNetworkElementView.projectId:
+    displayPriority: never
+  EntNetworkElementView.id:
+    displayPriority: never
+  EntNetworkElementView.tenantId:
+    displayPriority: never
+  EntNetworkElementView.createTime:
+    displayPriority: normal
+    alias: 设备创建时间
+  EntNetworkElementView.name:
+    displayPriority: high
+  EntNetworkElementView.remark:
+    displayPriority: normal
+  EntNetworkElementView.refParentSubnet:
+    displayPriority: never
+  EntNetworkElementView.mac:
+    displayPriority: normal
+  EntNetworkElementView.productName:
+    displayPriority: normal
+  EntNetworkElementView.manufacturer:
+    displayPriority: normal
+  EntNetworkElementView.sn:
+    displayPriority: normal
+  EntNetworkElementView.ipAddress:
+    displayPriority: high
+  EntNetworkElementView.typeId:
+    displayPriority: never
+  EntNetworkElementView.location:
+    displayPriority: normal
+  EntNetworkElementView.refParentNE:
+    displayPriority: never
+  EntPonElement.id:
+    displayPriority: never
+  EntPonElement.version:
+    displayPriority: normal
+  EntPonElement.ipAddress:
+    displayPriority: normal
+  EntPonElement.mac:
+    displayPriority: normal
+  EntPonElement.sn:
+    displayPriority: normal
+  EntPonElement.manufacturer:
+    displayPriority: normal
+  EntPonElement.adminState:
+    displayPriority: normal
+  EntPonElement.alias:
+    displayPriority: normal
+  EntPonElement.productName:
+    displayPriority: normal
+  EntPonElement.refParentSubnet:
+    displayPriority: never
+  EntPonElement.tenantId:
+    displayPriority: never
+  EntPonElement.classification:
+    displayPriority: normal
+  EntPonElement.createTime:
+    displayPriority: normal
+  EntPonElement.name:
+    displayPriority: high
+  EntPonElement.remark:
+    displayPriority: normal
+  EntPonElement.neOsVersion:
+    displayPriority: normal
+  EntPonElement.parentOltResId:
+    displayPriority: never
+  EntPonElement.esn:
+    displayPriority: normal
+  EntPonElement.projectId:
+    displayPriority: never
+  EntTerminalElement.tenantId:
+    displayPriority: never
+  EntTerminalElement.projectId:
+    displayPriority: never
+  EntTerminalElement.resId:
+    displayPriority: never
+  EntTerminalElement.name:
+    displayPriority: high
+  EntTerminalElement.accessDeviceId:
+    displayPriority: never
+  EntTerminalElement.vlanId:
+    displayPriority: never
+  EntTerminalElement.siteId:
+    displayPriority: never
+  EntTerminalElement.blockTime:
+    displayPriority: normal
+    alias: 阻断时间
+  EnterpriseFrame.unifiedRunningStatus:
+    displayPriority: high
+  EnterpriseFrame.softVersion:
+    displayPriority: normal
+  EnterpriseFrame.name:
+    displayPriority: high
+  EnterpriseFrame.tenantId:
+    displayPriority: never
+  EnterpriseFrame.projectId:
+    displayPriority: never
+  EnterpriseFrame.refParentNE:
+    displayPriority: never
+  EnterpriseFrame.frameDn:
+    displayPriority: never
+  EnterpriseFrame.adminState:
+    displayPriority: normal
+  EnterpriseNetworkLTP.derivedOccupied:
+    displayPriority: never
+  EnterpriseNetworkLTP.interfaceType:
+    displayPriority: normal
+  EnterpriseNetworkLTP.isPort:
+    displayPriority: never
+  EnterpriseNetworkLTP.adminState:
+    displayPriority: normal
+  EnterpriseNetworkLTP.bandwidth:
+    displayPriority: normal
+  EnterpriseNetworkLTP.portIndex:
+    displayPriority: never
+  EnterpriseNetworkLTP.name:
+    displayPriority: high
+  EnterpriseNetworkLTP.nativeId:
+    displayPriority: never
+  EnterpriseNetworkLTP.id:
+    displayPriority: never
+  EnterpriseNetworkLTP.tenantId:
+    displayPriority: never
+  EnterpriseNetworkLTP.operState:
+    displayPriority: normal
+  EnterpriseNetworkLTP.refParentNE:
+    displayPriority: never
+  EnterpriseNetworkLTP.ipAddress:
+    displayPriority: normal
+  EnterpriseNetworkLTP.parentResId:
+    displayPriority: never
+  EnterpriseNetworkLTP.ifType:
+    displayPriority: normal
+  EnterpriseNetworkLTP.projectId:
+    displayPriority: never
+  EnterpriseOpticalModule.tenantId:
+    displayPriority: never
+  EnterpriseOpticalModule.neResId:
+    displayPriority: never
+  EnterpriseOpticalModule.version:
+    displayPriority: normal
+  EnterpriseOpticalModule.vendorPn:
+    displayPriority: normal
+  EnterpriseOpticalModule.vendorSn:
+    displayPriority: normal
+  EnterpriseOpticalModule.ifName:
+    displayPriority: high
+  EnterpriseOpticalModule.projectId:
+    displayPriority: never
+  EnterprisePhysicalLink.direction:
+    displayPriority: normal
+  EnterprisePhysicalLink.aEndME:
+    displayPriority: never
+  EnterprisePhysicalLink.zEndME:
+    displayPriority: never
+  EnterprisePhysicalLink.name:
+    displayPriority: high
+  EnterprisePhysicalLink.createTime:
+    displayPriority: normal
+  EnterprisePhysicalLink.id:
+    displayPriority: never
+  EnterprisePhysicalLink.tenantId:
+    displayPriority: never
+  EnterprisePhysicalLink.speed:
+    displayPriority: normal
+  EnterprisePhysicalLink.zNeResId:
+    displayPriority: never
+  EnterprisePhysicalLink.linkStatus:
+    displayPriority: high
+  EnterprisePhysicalLink.linkType:
+    displayPriority: normal
+  EnterprisePhysicalLink.projectId:
+    displayPriority: never
+  EnterprisePhysicalLink.zPortIp:
+    displayPriority: normal
+  EnterprisePhysicalLink.zPortAlias:
+    displayPriority: normal
+  EnterprisePhysicalLink.zPortName:
+    displayPriority: normal
+  EnterprisePhysicalLink.zPortDn:
+    displayPriority: never
+  EnterprisePhysicalLink.zNeIp:
+    displayPriority: normal
+  EnterprisePhysicalLink.zNeName:
+    displayPriority: high
+  EnterprisePhysicalLink.aPortIp:
+    displayPriority: normal
+  EnterprisePhysicalLink.aNeResId:
+    displayPriority: never
+  EnterprisePhysicalLink.aPortAlias:
+    displayPriority: normal
+  EnterprisePhysicalLink.aPortName:
+    displayPriority: normal
+  EnterprisePhysicalLink.aPortDn:
+    displayPriority: never
+  EnterprisePhysicalLink.aNeIp:
+    displayPriority: normal
+  EnterprisePhysicalLink.aNeName:
+    displayPriority: high
+  EnterpriseSlot.functionType:
+    displayPriority: never
+  EnterpriseSlot.isDaughterCard:
+    displayPriority: never
+  EnterpriseSlot.frameNativeId:
+    displayPriority: never
+  EnterpriseSlot.slotNativeId:
+    displayPriority: never
+  EnterpriseSlot.hardVersion:
+    displayPriority: normal
+  EnterpriseSlot.softVersion:
+    displayPriority: normal
+  EnterpriseSlot.sn:
+    displayPriority: normal
+  EnterpriseSlot.name:
+    displayPriority: high
+  EnterpriseSlot.id:
+    displayPriority: never
+  EnterpriseSlot.tenantId:
+    displayPriority: never
+  EnterpriseSlot.refParentNE:
+    displayPriority: never
+  EnterpriseSlot.adminstatus:
+    displayPriority: normal
+  EnterpriseSlot.projectId:
+    displayPriority: never
+  FCSwitchDevice.mac:
+    displayPriority: normal
+  FCSwitchDevice.createTime:
+    displayPriority: normal
+  FCSwitchDevice.usedCapacityRate:
+    displayPriority: high
+  FCSwitchDevice.totalStoragePoolCapacity:
+    displayPriority: high
+  FCSwitchDevice.usedCapacity:
+    displayPriority: high
+  FCSwitchDevice.sn:
+    displayPriority: high
+  FCSwitchDevice.manufacturer:
+    displayPriority: high
+  FCSwitchDevice.projectId:
+    displayPriority: never
+  FCSwitchDevice.name:
+    displayPriority: high
+  FCSwitchDevice.unUsedCapacity:
+    displayPriority: high
+  FCSwitchDevice.ipAddress:
+    displayPriority: high
+  FCSwitchDevice.id:
+    displayPriority: never
+  FCSwitchDevice.totalCapacity:
+    displayPriority: high
+  FCSwitchDevice.parentResId:
+    displayPriority: never
+  FCSwitchDevice.virtualFabricId:
+    displayPriority: never
+  FCSwitchDevice.domainId:
+    displayPriority: never
+  FusionComputeClusterKPI.resId:
+    displayPriority: never
+  FusionComputeClusterKPI.tenantId:
+    displayPriority: never
+  FusionComputeClusterKPI.parentId:
+    displayPriority: never
+  FusionComputeClusterKPI.projectId:
+    displayPriority: never
+  FusionComputeHostKPI.resId:
+    displayPriority: never
+  FusionComputeHostKPI.tenantId:
+    displayPriority: never
+  FusionComputeHostKPI.parentId:
+    displayPriority: never
+  FusionComputeHostKPI.projectId:
+    displayPriority: never
+  FusionComputeVmKPI.resId:
+    displayPriority: never
+  FusionComputeVmKPI.tenantId:
+    displayPriority: never
+  FusionComputeVmKPI.parentId:
+    displayPriority: never
+  FusionComputeVmKPI.projectId:
+    displayPriority: never
+  FusionCubeClusterKPI.resId:
+    displayPriority: never
+  FusionCubeClusterKPI.tenantId:
+    displayPriority: never
+  FusionCubeClusterKPI.parentId:
+    displayPriority: never
+  FusionCubeClusterKPI.projectId:
+    displayPriority: never
+  FusionCubeHostKPI.resId:
+    displayPriority: never
+  FusionCubeHostKPI.tenantId:
+    displayPriority: never
+  FusionCubeHostKPI.parentId:
+    displayPriority: never
+  FusionCubeHostKPI.projectId:
+    displayPriority: never
+  FusionCubeVmKPI.resId:
+    displayPriority: never
+  FusionCubeVmKPI.tenantId:
+    displayPriority: never
+  FusionCubeVmKPI.parentId:
+    displayPriority: never
+  FusionCubeVmKPI.projectId:
+    displayPriority: never
+  HuaweiStorageDevice.mac:
+    displayPriority: normal
+  HuaweiStorageDevice.usedCapacityRate:
+    displayPriority: high
+  HuaweiStorageDevice.totalStoragePoolCapacity:
+    displayPriority: high
+  HuaweiStorageDevice.unUsedCapacity:
+    displayPriority: high
+  HuaweiStorageDevice.subClassName:
+    displayPriority: never
+  HuaweiStorageDevice.nativeId:
+    displayPriority: never
+  HuaweiStorageDevice.name:
+    displayPriority: high
+  HuaweiStorageDevice.createTime:
+    displayPriority: normal
+  HuaweiStorageDevice.regionId:
+    displayPriority: never
+  HuaweiStorageDevice.tenantId:
+    displayPriority: never
+  HuaweiStorageDevice.id:
+    displayPriority: never
+  HuaweiStorageDevice.projectId:
+    displayPriority: never
+  HuaweiStorageDevice.deviceType:
+    displayPriority: normal
+  HuaweiStorageDevice.parentResId:
+    displayPriority: never
+  HuaweiStorageDevice.usedCapacity:
+    displayPriority: high
+  HuaweiStorageDevice.totalCapacity:
+    displayPriority: high
+  HuaweiStorageDevice.manufacturer:
+    displayPriority: high
+  HuaweiStorageDevice.sn:
+    displayPriority: high
+  HuaweiStorageDevice.ipAddress:
+    displayPriority: high
+  LinkOnlineKPI.resId:
+    displayPriority: never
+  LinkOnlineKPI.tenantId:
+    displayPriority: never
+  LinkOnlineKPI.parentId:
+    displayPriority: never
+  LinkOnlineKPI.projectId:
+    displayPriority: never
+  NetworkAPKPI.resId:
+    displayPriority: never
+  NetworkAPKPI.tenantId:
+    displayPriority: never
+  NetworkAPKPI.parentId:
+    displayPriority: never
+  NetworkAPKPI.projectId:
+    displayPriority: never
+  NetworkAPKPI.hwApEthportUpRate:
+    displayPriority: normal
+  NetworkAPKPI.hwApEthportDownRate:
+    displayPriority: normal
+  NetworkAPKPI.hwAPUpPortPER:
+    displayPriority: normal
+  NetworkApRadioKPI.resId:
+    displayPriority: never
+  NetworkApRadioKPI.tenantId:
+    displayPriority: never
+  NetworkApRadioKPI.parentId:
+    displayPriority: never
+  NetworkApRadioKPI.projectId:
+    displayPriority: never
+  NetworkApRadioKPI.hwRadioChUtilizationRate:
+    displayPriority: normal
+  NetworkApRadioKPI.hwRadioNoise:
+    displayPriority: normal
+  NetworkApRadioKPI.hwWlanRadioRetryFramesRate:
+    displayPriority: normal
+  NetworkApRadioSsidKPI.resId:
+    displayPriority: never
+  NetworkApRadioSsidKPI.tenantId:
+    displayPriority: never
+  NetworkApRadioSsidKPI.parentId:
+    displayPriority: never
+  NetworkApRadioSsidKPI.projectId:
+    displayPriority: never
+  NetworkApRadioSsidKPI.hwSsidAirportRecvBytes:
+    displayPriority: normal
+  NetworkApRadioSsidKPI.hwSsidAirportTransmitBytes:
+    displayPriority: normal
+  NetworkDeviceBoardKPI.resId:
+    displayPriority: never
+  NetworkDeviceBoardKPI.tenantId:
+    displayPriority: never
+  NetworkDeviceBoardKPI.parentId:
+    displayPriority: never
+  NetworkDeviceBoardKPI.projectId:
+    displayPriority: never
+  NetworkDeviceBoardKPI.cpuUsage:
+    displayPriority: normal
+  NetworkDeviceBoardKPI.memUsage:
+    displayPriority: normal
+  NetworkDeviceBoardKPI.hwEntityTemperature:
+    displayPriority: normal
+  NetworkDeviceInterfaceKPI.resId:
+    displayPriority: never
+  NetworkDeviceInterfaceKPI.tenantId:
+    displayPriority: never
+  NetworkDeviceInterfaceKPI.parentId:
+    displayPriority: never
+  NetworkDeviceInterfaceKPI.projectId:
+    displayPriority: never
+  NetworkDeviceInterfaceKPI.ifInBandRate:
+    displayPriority: normal
+  NetworkDeviceInterfaceKPI.ifOutBandRate:
+    displayPriority: normal
+  NetworkDeviceInterfaceKPI.ifHCInOctetsSpeed:
+    displayPriority: normal
+  NetworkDeviceInterfaceKPI.ifHCOutOctetsSpeed:
+    displayPriority: normal
+  NetworkDeviceInterfaceKPI.ifOutPktSpeed:
+    displayPriority: normal
+  NetworkDeviceInterfaceKPI.ifInPktSpeed:
+    displayPriority: normal
+  NetworkDeviceInterfaceKPI.ifHCInMulticastPktsSpeed:
+    displayPriority: normal
+  NetworkDeviceInterfaceKPI.ifHCOutMulticastPktsSpeed:
+    displayPriority: normal
+  NetworkDeviceInterfaceKPI.ifHCInBroadtPktSpeed:
+    displayPriority: normal
+  NetworkDeviceInterfaceKPI.ifHCOutBroadPktSpeed:
+    displayPriority: normal
+  NetworkDeviceKPI.resId:
+    displayPriority: never
+  NetworkDeviceKPI.tenantId:
+    displayPriority: never
+  NetworkDeviceKPI.parentId:
+    displayPriority: never
+  NetworkDeviceKPI.projectId:
+    displayPriority: never
+  NetworkDeviceKPI.cpuUsage:
+    displayPriority: normal
+  NetworkDeviceKPI.memUsage:
+    displayPriority: normal
+  PhysicalServerDisk.unifiedHealthStatus:
+    displayPriority: high
+  PhysicalServerDisk.name:
+    displayPriority: high
+  PhysicalServerDisk.tenantId:
+    displayPriority: never
+  PhysicalServerDisk.id:
+    displayPriority: never
+  PhysicalServerDisk.capacity:
+    displayPriority: normal
+  PhysicalServerDisk.model:
+    displayPriority: high
+  PhysicalServerDisk.manufacturer:
+    displayPriority: high
+  PhysicalServerDisk.projectId:
+    displayPriority: never
+  PhysicalServerDisk.parentResId:
+    displayPriority: never
+  PhysicalServerFan.unifiedHealthStatus:
+    displayPriority: high
+  PhysicalServerFan.name:
+    displayPriority: high
+  PhysicalServerFan.tenantId:
+    displayPriority: never
+  PhysicalServerFan.id:
+    displayPriority: never
+  PhysicalServerFan.parentResId:
+    displayPriority: never
+  PhysicalServerFan.manufacturer:
+    displayPriority: never
+  PhysicalServerFan.projectId:
+    displayPriority: never
+  PhysicalServerMemory.name:
+    displayPriority: high
+  PhysicalServerMemory.id:
+    displayPriority: never
+  PhysicalServerMemory.manufacturer:
+    displayPriority: high
+  PhysicalServerMemory.capacity:
+    displayPriority: normal
+  PhysicalServerMemory.model:
+    displayPriority: high
+  PhysicalServerMemory.healthStatus:
+    displayPriority: high
+  PhysicalServerMemory.projectId:
+    displayPriority: never
+  PhysicalServerMemory.parentResId:
+    displayPriority: never
+  PhysicalServerNetworkAdapter.name:
+    displayPriority: high
+  PhysicalServerNetworkAdapter.id:
+    displayPriority: never
+  PhysicalServerNetworkAdapter.parentResId:
+    displayPriority: never
+  PhysicalServerNetworkAdapter.healthState:
+    displayPriority: high
+  PhysicalServerNetworkAdapter.createTime:
+    displayPriority: normal
+  PhysicalServerNetworkAdapter.nativeId:
+    displayPriority: never
+  PhysicalServerNetworkAdapter.projectId:
+    displayPriority: never
+  PhysicalServerOpticalModule.tenantId:
+    displayPriority: never
+  PhysicalServerOpticalModule.id:
+    displayPriority: never
+  PhysicalServerOpticalModule.portResId:
+    displayPriority: never
+  PhysicalServerOpticalModule.cardResId:
+    displayPriority: never
+  PhysicalServerOpticalModule.operStatus:
+    displayPriority: high
+  PhysicalServerOpticalModule.adminStatus:
+    displayPriority: never
+  PhysicalServerOpticalModule.transType:
+    displayPriority: never
+  PhysicalServerOpticalModule.vendorSn:
+    displayPriority: high
+  PhysicalServerOpticalModule.vendorName:
+    displayPriority: high
+  PhysicalServerOpticalModule.neResId:
+    displayPriority: never
+  PhysicalServerOpticalModule.projectId:
+    displayPriority: never
+  PhysicalServerOpticalModule.ifName:
+    displayPriority: high
+  PhysicalServerPSU.productModel:
+    displayPriority: high
+  PhysicalServerPSU.name:
+    displayPriority: high
+  PhysicalServerPSU.tenantId:
+    displayPriority: never
+  PhysicalServerPSU.id:
+    displayPriority: never
+  PhysicalServerPSU.parentResId:
+    displayPriority: never
+  PhysicalServerPSU.manufacturer:
+    displayPriority: high
+  PhysicalServerPSU.projectId:
+    displayPriority: never
+  PhysicalServerPSU.resId:
+    displayPriority: never
+  PhysicalServerPort.name:
+    displayPriority: high
+  PhysicalServerPort.tenantId:
+    displayPriority: never
+  PhysicalServerPort.id:
+    displayPriority: never
+  PhysicalServerPort.linkStatus:
+    displayPriority: high
+  PhysicalServerPort.cardResId:
+    displayPriority: never
+  PhysicalServerPort.macAddress:
+    displayPriority: high
+  PhysicalServerPort.projectId:
+    displayPriority: never
+  PhysicalServerPort.parentResId:
+    displayPriority: never
+  PhysicalServerProcessor.tenantId:
+    displayPriority: never
+  PhysicalServerProcessor.id:
+    displayPriority: never
+  PhysicalServerProcessor.model:
+    displayPriority: high
+  PhysicalServerProcessor.manufacturer:
+    displayPriority: high
+  PhysicalServerProcessor.processorType:
+    displayPriority: high
+  PhysicalServerProcessor.parentResId:
+    displayPriority: never
+  PhysicalServerProcessor.operStatus:
+    displayPriority: high
+  PhysicalServerProcessor.name:
+    displayPriority: high
+  PhysicalServerProcessor.projectId:
+    displayPriority: never
+  PhysicalServerView.ipAddress:
+    displayPriority: high
+  PhysicalServerView.productName:
+    displayPriority: high
+  PhysicalServerView.manufacturer:
+    displayPriority: high
+  PhysicalServerView.refParentSubnet:
+    displayPriority: never
+  PhysicalServerView.serviceStartTime:
+    displayPriority: normal
+  PhysicalServerView.oriResId:
+    displayPriority: never
+  PhysicalServerView.projectId:
+    displayPriority: never
+  PhysicalServerView.id:
+    displayPriority: never
+  PhysicalServerView.tenantId:
+    displayPriority: never
+  PhysicalServerView.createTime:
+    displayPriority: normal
+  PhysicalServerView.name:
+    displayPriority: high
+  PonDeviceEthernetPortKPI.resId:
+    displayPriority: never
+  PonDeviceEthernetPortKPI.tenantId:
+    displayPriority: never
+  PonDeviceEthernetPortKPI.parentId:
+    displayPriority: never
+  PonDeviceEthernetPortKPI.projectId:
+    displayPriority: never
+  PonDeviceEthernetPortKPI.ifHCInOctetsSpeed:
+    displayPriority: normal
+  PonDeviceEthernetPortKPI.ifHCOutOctetsSpeed:
+    displayPriority: normal
+  PonDeviceKPI.resId:
+    displayPriority: never
+  PonDeviceKPI.tenantId:
+    displayPriority: never
+  PonDeviceKPI.parentId:
+    displayPriority: never
+  PonDeviceKPI.projectId:
+    displayPriority: never
+  PonDeviceOnuKPI.resId:
+    displayPriority: never
+  PonDeviceOnuKPI.tenantId:
+    displayPriority: never
+  PonDeviceOnuKPI.parentId:
+    displayPriority: never
+  PonDeviceOnuKPI.projectId:
+    displayPriority: never
+  PonDevicePonPortKPI.resId:
+    displayPriority: never
+  PonDevicePonPortKPI.tenantId:
+    displayPriority: never
+  PonDevicePonPortKPI.parentId:
+    displayPriority: never
+  PonDevicePonPortKPI.projectId:
+    displayPriority: never
+  PonDevicePonPortKPI.ifHCInOctetsSpeed:
+    displayPriority: normal
+  PonDevicePonPortKPI.ifHCOutOctetsSpeed:
+    displayPriority: normal
+  SYS_BackupPower.tenantId:
+    displayPriority: never
+  SYS_BackupPower.elecLabel:
+    displayPriority: high
+  SYS_BackupPower.parentResId:
+    displayPriority: never
+  SYS_BackupPower.projectId:
+    displayPriority: never
+  SYS_BackupPower.location:
+    displayPriority: high
+  SYS_BackupPower.chargeTimes:
+    displayPriority: high
+  SYS_BackupPower.parentId:
+    displayPriority: never
+  SYS_BackupPower.controllerId:
+    displayPriority: never
+  SYS_BackupPower.firmwareVer:
+    displayPriority: high
+  SYS_BackupPower.runningStatus:
+    displayPriority: high
+  SYS_BackupPower.healthStatus:
+    displayPriority: high
+  SYS_BackupPower.backupPowerId:
+    displayPriority: never
+  SYS_BackupPower.remainLifeDays:
+    displayPriority: high
+  SYS_Chassis.unifiedRunningStatus:
+    displayPriority: high
+  SYS_Chassis.id:
+    displayPriority: never
+  SYS_Chassis.projectId:
+    displayPriority: never
+  SYS_Chassis.name:
+    displayPriority: high
+  SYS_Chassis.oriResId:
+    displayPriority: never
+  SYS_Chassis.parentResId:
+    displayPriority: never
+  SYS_Chassis.logicType:
+    displayPriority: high
+  SYS_Chassis.model:
+    displayPriority: high
+  SYS_Chassis.wwn:
+    displayPriority: high
+  SYS_Chassis.temperature:
+    displayPriority: high
+  SYS_Chassis.slot:
+    displayPriority: high
+  SYS_Chassis.chassisId:
+    displayPriority: never
+  SYS_Chassis.sn:
+    displayPriority: high
+  SYS_Chassis.healthStatus:
+    displayPriority: high
+  SYS_Controller.tenantId:
+    displayPriority: never
+  SYS_Controller.id:
+    displayPriority: never
+  SYS_Controller.createTime:
+    displayPriority: normal
+  SYS_Controller.name:
+    displayPriority: high
+  SYS_Controller.parentId:
+    displayPriority: never
+  SYS_Controller.temperature:
+    displayPriority: high
+  SYS_Controller.oriResId:
+    displayPriority: never
+  SYS_Controller.bomId:
+    displayPriority: high
+  SYS_Controller.barCode:
+    displayPriority: high
+  SYS_Controller.parentResId:
+    displayPriority: never
+  SYS_Controller.memorySize:
+    displayPriority: high
+  SYS_Controller.softVer:
+    displayPriority: high
+  SYS_Controller.location:
+    displayPriority: high
+  SYS_Controller.healthStatus:
+    displayPriority: high
+  SYS_Controller.runningStatus:
+    displayPriority: high
+  SYS_Controller.role:
+    displayPriority: high
+  SYS_Fan.unifiedHealthStatus:
+    displayPriority: high
+  SYS_Fan.id:
+    displayPriority: never
+  SYS_Fan.tenantId:
+    displayPriority: never
+  SYS_Fan.projectId:
+    displayPriority: never
+  SYS_Fan.name:
+    displayPriority: high
+  SYS_Fan.parentResId:
+    displayPriority: never
+  SYS_Fan.slot:
+    displayPriority: high
+  SYS_Fan.location:
+    displayPriority: high
+  SYS_Fan.bomId:
+    displayPriority: high
+  SYS_Fan.barCode:
+    displayPriority: high
+  SYS_Fan.runningStatus:
+    displayPriority: high
+  SYS_Fan.runLevel:
+    displayPriority: high
+  SYS_PowerSupply.id:
+    displayPriority: never
+  SYS_PowerSupply.tenantId:
+    displayPriority: never
+  SYS_PowerSupply.name:
+    displayPriority: high
+  SYS_PowerSupply.slot:
+    displayPriority: high
+  SYS_PowerSupply.parentResId:
+    displayPriority: never
+  SYS_PowerSupply.bomCode:
+    displayPriority: high
+  SYS_PowerSupply.barCode:
+    displayPriority: high
+  SYS_PowerSupply.location:
+    displayPriority: high
+  SYS_PowerSupply.productModel:
+    displayPriority: high
+  SYS_PowerSupply.powerVersion:
+    displayPriority: high
+  SYS_PowerSupply.powerType:
+    displayPriority: high
+  SYS_PowerSupply.runningStatus:
+    displayPriority: high
+  SYS_PowerSupply.manufacturer:
+    displayPriority: high
+  SYS_PowerSupply.projectId:
+    displayPriority: never
+  SYS_StorageDisk.unifiedHealthStatus:
+    displayPriority: high
+  SYS_StorageDisk.tenantId:
+    displayPriority: never
+  SYS_StorageDisk.name:
+    displayPriority: high
+  SYS_StorageDisk.parentResId:
+    displayPriority: never
+  SYS_StorageDisk.bomId:
+    displayPriority: high
+  SYS_StorageDisk.barCode:
+    displayPriority: high
+  SYS_StorageDisk.totalCapacity:
+    displayPriority: high
+  SYS_StorageDisk.diskId:
+    displayPriority: never
+  SYS_StorageDisk.speed:
+    displayPriority: high
+  SYS_StorageDisk.sn:
+    displayPriority: high
+  SYS_StorageDisk.firmware:
+    displayPriority: high
+  SYS_StorageDisk.projectId:
+    displayPriority: never
+  SYS_StorageDisk.logicalType:
+    displayPriority: high
+  SYS_StoragePort.ipAddress:
+    displayPriority: normal
+  SYS_StoragePort.bandwidth:
+    displayPriority: normal
+  SYS_StoragePort.id:
+    displayPriority: never
+  SYS_StoragePort.tenantId:
+    displayPriority: never
+  SYS_StoragePort.name:
+    displayPriority: high
+  SYS_StoragePort.remotePortWwn:
+    displayPriority: never
+  SYS_StoragePort.remoteNodeWwn:
+    displayPriority: never
+  SYS_StoragePort.parentResId:
+    displayPriority: never
+  SYS_StoragePort.phySlotNum:
+    displayPriority: high
+  SYS_StoragePort.speed:
+    displayPriority: high
+  SYS_StoragePort.bondName:
+    displayPriority: never
+  SYS_StoragePort.mgmtIpv6:
+    displayPriority: high
+  SYS_StoragePort.mgmtIp:
+    displayPriority: high
+  SYS_StoragePort.mac:
+    displayPriority: high
+  SYS_StoragePort.wwn:
+    displayPriority: high
+  SYS_StoragePort.portType:
+    displayPriority: high
+  SYS_StoragePort.healthStatus:
+    displayPriority: high
+  SYS_StoragePort.runningStatus:
+    displayPriority: high
+  SYS_StoragePort.connectStatus:
+    displayPriority: high
+  SYS_StoragePort.portId:
+    displayPriority: high
+  ServerDeviceKPI.resId:
+    displayPriority: never
+  ServerDeviceKPI.projectId:
+    displayPriority: never
+  StorageDeviceKPI.resId:
+    displayPriority: never
+  StorageDeviceKPI.tenantId:
+    displayPriority: never
+  StorageDeviceKPI.parentId:
+    displayPriority: never
+  StorageDeviceKPI.projectId:
+    displayPriority: never
+  StorageHardDriveKPI.resId:
+    displayPriority: never
+  StorageHardDriveKPI.tenantId:
+    displayPriority: never
+  StorageHardDriveKPI.parentId:
+    displayPriority: never
+  StorageHardDriveKPI.projectId:
+    displayPriority: never
+  TBL_TERMINAL_INFO.ID:
+    displayPriority: never
+  TBL_TERMINAL_INFO.NAME:
+    displayPriority: never
+  TBL_TERMINAL_INFO.CATEGORY:
+    displayPriority: never
+  TBL_TERMINAL_INFO.IP:
+    displayPriority: never
+  TBL_TERMINAL_INFO.MAC:
+    displayPriority: never
+  TBL_TERMINAL_INFO.CLASS_NAME:
+    displayPriority: never
+  T_CURRENT_ALARM.CSN:
+    displayPriority: never
+  T_CURRENT_ALARM.CLEARED:
+    displayPriority: normal
+  T_CURRENT_ALARM.CLEARUTC:
+    displayPriority: normal
+  T_CURRENT_ALARM.ACKED:
+    displayPriority: normal
+  T_CURRENT_ALARM.ACKUTC:
+    displayPriority: normal
+  T_CURRENT_ALARM.OCCURUTC:
+    displayPriority: normal
+  T_CURRENT_ALARM.ARRIVEUTC:
+    displayPriority: normal
+  T_CURRENT_ALARM.LATESTOCCURUTC:
+    displayPriority: normal
+  T_CURRENT_ALARM.MEDN:
+    displayPriority: never
+  T_CURRENT_ALARM.MENAME:
+    displayPriority: high
+  T_CURRENT_ALARM.MOI:
+    displayPriority: high
+  T_CURRENT_ALARM.IDENTIFIER:
+    displayPriority: never
+  T_CURRENT_ALARM.SUBCSN:
+    displayPriority: never
+  T_CURRENT_ALARM.EVENTTYPE:
+    displayPriority: normal
+  T_CURRENT_ALARM.ALARMNAME:
+    displayPriority: high
+  T_CURRENT_ALARM.SEVERITY:
+    displayPriority: high
+  T_CURRENT_ALARM.PROBABLECAUSE:
+    displayPriority: normal
+  T_CURRENT_ALARM.AFFECTEDSERVICE:
+    displayPriority: normal
+  T_CURRENT_ALARM.ADDITIONALINFORMATION:
+    displayPriority: normal
+  T_CURRENT_ALARM.TENANT:
+    displayPriority: never
+  T_CURRENT_ALARM.TENANTID:
+    displayPriority: never
+  T_CURRENT_ALARM.REGION:
+    displayPriority: never
+  T_CURRENT_ALARM.DOMAIN:
+    displayPriority: normal
+  T_CURRENT_ALARM.MECATEGORY:
+    displayPriority: normal
+  T_CURRENT_ALARM.LOCATION:
+    displayPriority: normal
+  T_CURRENT_ALARM.CLEARTIME:
+    displayPriority: normal
+  T_CURRENT_ALARM.OCCURTIME:
+    displayPriority: normal
+  T_CURRENT_ALARM.LATESTOCCURTIME:
+    displayPriority: normal
+  T_CURRENT_ALARM.MODN:
+    displayPriority: never
+  T_CURRENT_ALARM.MONAME:
+    displayPriority: normal
+  T_CURRENT_ALARM.STREXT8:
+    displayPriority: never
+  T_CURRENT_ALARM.STREXT13:
+    displayPriority: never
+  T_CURRENT_ALARM.COMMENTUTC:
+    displayPriority: normal
+  V_DEVICE_ALL.RES_ID:
+    displayPriority: never
+  V_DEVICE_ALL.DEVICE_NAME:
+    displayPriority: never
+  V_DEVICE_ALL.CLASSIFICATION:
+    displayPriority: never
+  V_DEVICE_ALL.IP_ADDRESS:
+    displayPriority: never
+  V_DEVICE_ALL.MAC:
+    displayPriority: never
+  V_DEVICE_ALL.ESN:
+    displayPriority: never
+  V_DEVICE_ALL.PRODUCT_NAME:
+    displayPriority: high
+  V_DEVICE_ALL.TOP_LEVEL_FIELD:
+    displayPriority: never
+  V_SITE.SITE_ID:
+    displayPriority: never
+  V_SITE.TENANT_ID:
+    displayPriority: never
+  V_SITE.NAME:
+    displayPriority: high
+  V_SITE.REF_PARENT_SUBNET:
+    displayPriority: never
+  V_SITE.ALIAS:
+    displayPriority: high
+  V_SITE.SITE_TYPE:
+    displayPriority: normal
+  V_SITE.CREATE_TIME:
+    displayPriority: normal
+    alias: 创建时间
+  V_TENANT.REL_TENANT_ID:
+    displayPriority: never
+  V_TENANT.TENANT_NAME:
+    displayPriority: high
+  V_TENANT.MAIN_TENANT_ID:
+    displayPriority: never
+defaultPriority: normal
+allowMetadataActions: false

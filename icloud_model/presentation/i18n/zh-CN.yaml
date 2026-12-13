@@ -1,0 +1,2318 @@
+datasets:
+  AlarmRecord: 告警模型
+  DeviceOnlineKPI: 设备在线率KPI统计表
+  EntCollaborationElement: 协作设备表
+  EntNetworkElementView: 网络设备信息
+  EntPonElement: PON光设备资源模型逻辑实体
+  EntTerminalElement: 终端资源
+  EnterpriseFrame: 网络设备的机框信息
+  EnterpriseNetworkLTP: 网络设备的接口信息
+  EnterpriseOpticalModule: 网络设备的光模块信息
+  EnterprisePhysicalLink: 企业物理链路信息
+  EnterpriseSlot: 网络设备的单板 子卡信息
+  FCSwitchDevice: 存储领域FC交换机信息
+  FusionComputeClusterKPI: FusionCompute集群KPI统计表
+  FusionComputeHostKPI: FusionCompute主机KPI统计表
+  FusionComputeVmKPI: FusionCompute虚拟机KPI统计表
+  FusionCubeClusterKPI: 超融合集群KPI统计表
+  FusionCubeHostKPI: 超融合主机KPI统计表
+  FusionCubeVmKPI: 超融合虚拟机KPI统计表
+  HuaweiStorageDevice: 存储领域设备基本信息
+  LinkOnlineKPI: 链路在线率KPI统计表
+  NetworkAPKPI: 网络AP设备KPI统计表
+  NetworkApRadioKPI: 网络AP设备射频KPI统计表
+  NetworkApRadioSsidKPI: 网络AP设备射频SSID KPI统计表
+  NetworkDeviceBoardKPI: 网络设备单板KPI统计表
+  NetworkDeviceInterfaceKPI: 网络设备接口KPI统计表
+  NetworkDeviceKPI: 网络设备KPI统计表
+  NetworkDeviceKPI_1h: 网络设备KPI统计表1小时
+  PhysicalServerDisk: 服务器硬盘
+  PhysicalServerFan: 服务器风扇
+  PhysicalServerMemory: 服务器设备内存
+  PhysicalServerNetworkAdapter: 服务器网卡
+  PhysicalServerOpticalModule: 服务器光模块资源
+  PhysicalServerPSU: 服务器电源资源信息表
+  PhysicalServerPort: 服务器物理网口
+  PhysicalServerProcessor: 服务器处理器资源表
+  PhysicalServerView: 服务器设备信息
+  PonDeviceEthernetPortKPI: 光设备以太端口KPI统计表
+  PonDeviceKPI: 光设备KPI统计表
+  PonDeviceOnuKPI: 光设备ONU KPI统计表
+  PonDevicePonPortKPI: 光设备PON端口KPI统计表
+  SYS_BackupPower: 存储设备备用电源信息
+  SYS_Chassis: 存储设备的机框资源信息
+  SYS_Controller: 存储设备控制器信息
+  SYS_Fan: 存储设备风扇信息
+  SYS_PowerSupply: 存储设备电源信息
+  SYS_StorageDisk: 存储设备硬盘信息
+  SYS_StoragePort: 存储设备端口信息
+  ServerDeviceKPI: 服务器设备KPI统计表
+  StorageDeviceKPI: 存储设备KPI统计表
+  StorageHardDriveKPI: 存储硬盘KPI统计表
+  TBL_DEVICE_EOX_RESULT: 设备硬件生命周期记录表
+  TBL_TERMINAL_INFO: ChatBI终端信息检索表
+  T_CURRENT_ALARM: 告警表
+  V_DEVICE_ALL: ChatBI设备信息检索表
+  V_SITE: 站点表
+  V_TENANT: 客户信息表
+fields:
+  AlarmRecord.csn: 网管告警流水号
+  AlarmRecord.cleared: 告警是否清除
+  AlarmRecord.clearUtc: 告警清除UTC时间
+  AlarmRecord.clearCategory: 告警是否可自动清除
+  AlarmRecord.acked: 告警是否确认
+  AlarmRecord.ackUtc: 确认/反确认UTC时间
+  AlarmRecord.arriveUtc: 告警到达网管的UTC时间
+  AlarmRecord.latestOccurUtc: 告警发生的UTC时间
+  AlarmRecord.meDn: 告警对应的对象标识
+  AlarmRecord.meName: 告警对应的对象名称
+  AlarmRecord.meType: 对象类型
+  AlarmRecord.eventType: 事件类型
+  AlarmRecord.alarmId: 告警ID（标识）
+  AlarmRecord.alarmName: 告警名称
+  AlarmRecord.severity: 告警级别
+  AlarmRecord.probableCause: X733ProbableCause字典值对应的字符告警名
+  AlarmRecord.additionalInformation: 附加信息
+  AlarmRecord.nativeMeDn: Driver层的资源标识
+  AlarmRecord.moi: 定位信息
+  DeviceOnlineKPI.ts: 采集时间
+  DeviceOnlineKPI.resId: 设备id
+  DeviceOnlineKPI.tenantId: 客户id
+  DeviceOnlineKPI.parentId: 父资源id
+  DeviceOnlineKPI.projectId: 项目ID
+  DeviceOnlineKPI.onlineRate: 在线率
+  DeviceOnlineKPI.onlineRateEffcnt: 设备在线率有效计数
+  EntCollaborationElement.unifiedStatus: 设备状态
+  EntCollaborationElement.tenantId: 客户 ID
+  EntCollaborationElement.name: 设备名称
+  EntCollaborationElement.createTime: 创建时间
+  EntCollaborationElement.remark: 备注
+  EntCollaborationElement.id: 设备ID
+  EntCollaborationElement.parentResId: 父资源ID
+  EntCollaborationElement.projectId: 项目ID
+  EntCollaborationElement.version: 版本号
+  EntCollaborationElement.productName: 设备型号
+  EntCollaborationElement.classification: 设备分类
+  EntCollaborationElement.ipAddress: IP地址
+  EntCollaborationElement.mac: MAC地址
+  EntCollaborationElement.sn: 序列号
+  EntNetworkElementView.nePatchVersion: 补丁版本
+  EntNetworkElementView.classification: 设备分类
+  EntNetworkElementView.neOsVersion: 软件版本
+  EntNetworkElementView.projectId: 项目id
+  EntNetworkElementView.id: 资源id
+  EntNetworkElementView.tenantId: 资源所属客户id
+  EntNetworkElementView.createTime: 创建时间
+  EntNetworkElementView.name: 设备名称
+  EntNetworkElementView.remark: 备注
+  EntNetworkElementView.refParentSubnet: 站点ID
+  EntNetworkElementView.language: 语言
+  EntNetworkElementView.mac: MAC 地址
+  EntNetworkElementView.productName: 设备具体型号
+  EntNetworkElementView.manufacturer: 厂商
+  EntNetworkElementView.alias: 别名
+  EntNetworkElementView.sn: 序列号
+  EntNetworkElementView.ipAddress: IP 地址
+  EntNetworkElementView.timeZone: 时区
+  EntNetworkElementView.version: 设备版本
+  EntNetworkElementView.typeId: 设备类型id
+  EntNetworkElementView.location: 位置
+  EntNetworkElementView.unifiedStatus: 设备状态
+  EntNetworkElementView.refParentNE: 父设备ID
+  EntPonElement.id: 设备ID
+  EntPonElement.version: 设备软件版本
+  EntPonElement.ipAddress: IP 地址
+  EntPonElement.mac: MAC 地址
+  EntPonElement.sn: 出厂序列号
+  EntPonElement.manufacturer: 厂商
+  EntPonElement.manufactureDate: 设备制造日期
+  EntPonElement.adminState: 管理状态
+  EntPonElement.alias: 别名
+  EntPonElement.productName: 设备型号
+  EntPonElement.refParentSubnet: 站点ID
+  EntPonElement.tenantId: 设备所属客户id
+  EntPonElement.classification: 设备分类
+  EntPonElement.createTime: 创建时间
+  EntPonElement.name: 设备名称
+  EntPonElement.remark: 备注
+  EntPonElement.nePatchVersion: 补丁版本
+  EntPonElement.neOsVersion: 操作系统软件版本
+  EntPonElement.parentOltResId: ONU父设备OLT ID
+  EntPonElement.esn: ESN
+  EntPonElement.projectId: 项目id
+  EntPonElement.unifiedStatus: 设备状态
+  EntTerminalElement.tenantId: 客户ID
+  EntTerminalElement.projectId: 线下系统ID
+  EntTerminalElement.resId: 终端ID
+  EntTerminalElement.mac: MAC地址
+  EntTerminalElement.name: 设备名称
+  EntTerminalElement.ip: IP 地址
+  EntTerminalElement.ipv6: ipv6地址
+  EntTerminalElement.status: 状态
+  EntTerminalElement.type: 类型
+  EntTerminalElement.vendor: 厂商
+  EntTerminalElement.model: 型号
+  EntTerminalElement.serialNumber: 序列号
+  EntTerminalElement.osName: 操作系统
+  EntTerminalElement.priority: 优先级
+  EntTerminalElement.source: 原始数据来源
+  EntTerminalElement.remark: 备注
+  EntTerminalElement.accessDeviceId: 接入设备id
+  EntTerminalElement.accessIfName: 接入端口名称
+  EntTerminalElement.vlanId: VlanId
+  EntTerminalElement.siteId: 站点ID
+  EntTerminalElement.unauthorized: 是否私接终端
+  EntTerminalElement.isBlocked: 是否在黑名单中
+  EntTerminalElement.blockStatus: 阻断状态
+  EntTerminalElement.blockTime: 阻断时间
+  EnterpriseFrame.unifiedRunningStatus: 运行状态
+  EnterpriseFrame.manufacturer: 厂商
+  EnterpriseFrame.softVersion: 软件版本
+  EnterpriseFrame.name: 机框名称
+  EnterpriseFrame.remark: 备注
+  EnterpriseFrame.tenantId: 客户id
+  EnterpriseFrame.projectId: 项目ID
+  EnterpriseFrame.refParentNE: 所属设备Id
+  EnterpriseFrame.frameDn: 机框 ID
+  EnterpriseFrame.adminState: 管理状态
+  EnterpriseNetworkLTP.derivedOccupied: 占用状态
+  EnterpriseNetworkLTP.interfaceType: 接口类型
+  EnterpriseNetworkLTP.isPort: 是否端口
+  EnterpriseNetworkLTP.adminState: 管理状态
+  EnterpriseNetworkLTP.bandwidth: 带宽
+  EnterpriseNetworkLTP.alias: 别名
+  EnterpriseNetworkLTP.portIndex: 接口索引
+  EnterpriseNetworkLTP.name: 接口名称
+  EnterpriseNetworkLTP.nativeId: native ID
+  EnterpriseNetworkLTP.remark: 备注
+  EnterpriseNetworkLTP.id: 资源ID
+  EnterpriseNetworkLTP.tenantId: 客户id
+  EnterpriseNetworkLTP.duplexMode: 双工模式
+  EnterpriseNetworkLTP.operState: 运行状态
+  EnterpriseNetworkLTP.refParentNE: 所属设备ID
+  EnterpriseNetworkLTP.ipAddress: IP 地址
+  EnterpriseNetworkLTP.ifMtu: 接口最大传输单元MTU
+  EnterpriseNetworkLTP.parentResId: 父对象ID
+  EnterpriseNetworkLTP.ifPhysAddress: MAC地址
+  EnterpriseNetworkLTP.ifType: 接口类型
+  EnterpriseNetworkLTP.projectId: 项目ID
+  EnterpriseOpticalModule.tenantId: 客户id
+  EnterpriseOpticalModule.neResId: 父设备ID
+  EnterpriseOpticalModule.version: 光模块版本
+  EnterpriseOpticalModule.vendorPn: 制造厂商编号
+  EnterpriseOpticalModule.vendorName: 制造厂商
+  EnterpriseOpticalModule.vendorSn: 厂商序列码
+  EnterpriseOpticalModule.ifName: 接口名称
+  EnterpriseOpticalModule.projectId: 项目ID
+  EnterprisePhysicalLink.direction: 链路方向
+  EnterprisePhysicalLink.alias: 别名
+  EnterprisePhysicalLink.aEndME: 源端网元的本地ID
+  EnterprisePhysicalLink.zEndME: 目的端网元本地ID
+  EnterprisePhysicalLink.name: 链路名称
+  EnterprisePhysicalLink.createTime: 创建时间
+  EnterprisePhysicalLink.id: ID
+  EnterprisePhysicalLink.tenantId: 客户id
+  EnterprisePhysicalLink.speed: 传输速率
+  EnterprisePhysicalLink.zNeResId: Z端网元的资源ID
+  EnterprisePhysicalLink.linkStatus: 链路状态
+  EnterprisePhysicalLink.linkType: 来源
+  EnterprisePhysicalLink.projectId: 项目id
+  EnterprisePhysicalLink.zPortIp: Z端端口IP
+  EnterprisePhysicalLink.zPortAlias: Z端端口别名
+  EnterprisePhysicalLink.zPortName: Z端端口
+  EnterprisePhysicalLink.zPortDn: Z端端口ID
+  EnterprisePhysicalLink.zNeIp: Z端网元IP
+  EnterprisePhysicalLink.zNeName: Z端网元
+  EnterprisePhysicalLink.aPortIp: A端端口IP
+  EnterprisePhysicalLink.aNeResId: A端网元的资源ID
+  EnterprisePhysicalLink.aPortAlias: A端端口别名
+  EnterprisePhysicalLink.aPortName: A端端口
+  EnterprisePhysicalLink.aPortDn: A端端口ID
+  EnterprisePhysicalLink.aNeIp: A端网元IP
+  EnterprisePhysicalLink.aNeName: A端网元
+  EnterpriseSlot.productModel: 型号
+  EnterpriseSlot.unifiedHealthStatus: 运行状态
+  EnterpriseSlot.functionType: 功能类型
+  EnterpriseSlot.productName: 单板型号
+  EnterpriseSlot.isDaughterCard: 是否子卡
+  EnterpriseSlot.frameNativeId: 所属机框ID
+  EnterpriseSlot.slotNativeId: 板卡 ID
+  EnterpriseSlot.manufacturer: 单板厂商
+  EnterpriseSlot.hardVersion: 硬件版本
+  EnterpriseSlot.softVersion: 软件版本
+  EnterpriseSlot.sn: 序列号
+  EnterpriseSlot.name: 名称
+  EnterpriseSlot.id: ID
+  EnterpriseSlot.tenantId: 客户id
+  EnterpriseSlot.refParentNE: 父设备ID
+  EnterpriseSlot.adminstatus: 管理状态
+  EnterpriseSlot.projectId: 项目ID
+  FCSwitchDevice.mac: MAC 地址
+  FCSwitchDevice.neOsVersion: 软件版本
+  FCSwitchDevice.unifiedStatus: 设备状态
+  FCSwitchDevice.nativeId: 资源原生系统标识
+  FCSwitchDevice.location: 设备位置信息
+  FCSwitchDevice.tenantId: 资源所属客户标识符
+  FCSwitchDevice.regionId: 所属地区/区域id
+  FCSwitchDevice.createTime: 创建时间
+  FCSwitchDevice.usedCapacityRate: 容量利用率
+  FCSwitchDevice.totalStoragePoolCapacity: 总容量
+  FCSwitchDevice.usedCapacity: 已用容量
+  FCSwitchDevice.hotPatchVersion: 热补丁版本
+  FCSwitchDevice.sn: 设备SN
+  FCSwitchDevice.manufacturer: 厂商
+  FCSwitchDevice.projectId: 项目id
+  FCSwitchDevice.belongSeries: 所属系列
+  FCSwitchDevice.name: 设备名称
+  FCSwitchDevice.unUsedCapacity: 空闲容量
+  FCSwitchDevice.version: 设备版本号
+  FCSwitchDevice.ipAddress: IP地址
+  FCSwitchDevice.productmodel: 设备型号
+  FCSwitchDevice.id: 资源标识符
+  FCSwitchDevice.totalCapacity: 裸容量
+  FCSwitchDevice.parentResId: 站点ID
+  FCSwitchDevice.virtualFabricId: 虚拟网络ID
+  FCSwitchDevice.portNum: 逻辑端口总数
+  FCSwitchDevice.domainId: VSAN域标识码
+  FCSwitchDevice.fabricWwn: Fabric WWN编号
+  FCSwitchDevice.wwn: wwn
+  FusionComputeClusterKPI.ts: 采集时间
+  FusionComputeClusterKPI.resId: 集群ID
+  FusionComputeClusterKPI.tenantId: 客户ID
+  FusionComputeClusterKPI.parentId: 父ID
+  FusionComputeClusterKPI.projectId: 项目ID
+  FusionComputeClusterKPI.cpuUsage: CPU使用率
+  FusionComputeClusterKPI.memUsage: 内存使用率
+  FusionComputeClusterKPI.cpuUsageEffcnt: CPU使用率有效计数
+  FusionComputeClusterKPI.memUsageEffcnt: 内存使用率有效计数
+  FusionComputeHostKPI.ts: 采集时间
+  FusionComputeHostKPI.resId: 主机ID
+  FusionComputeHostKPI.tenantId: 客户ID
+  FusionComputeHostKPI.parentId: 父ID
+  FusionComputeHostKPI.projectId: 项目ID
+  FusionComputeHostKPI.cpuUsage: CPU占用率
+  FusionComputeHostKPI.memUsage: 内存占用率
+  FusionComputeHostKPI.cpuUsageEffcnt: CPU占用率有效计数
+  FusionComputeHostKPI.memUsageEffcnt: 内存占用率有效计数
+  FusionComputeVmKPI.ts: 采集时间
+  FusionComputeVmKPI.resId: 虚拟机ID
+  FusionComputeVmKPI.tenantId: 客户ID
+  FusionComputeVmKPI.parentId: 父ID
+  FusionComputeVmKPI.projectId: 项目ID
+  FusionComputeVmKPI.cpuUsage: CPU占用率
+  FusionComputeVmKPI.memUsage: 内存占用率
+  FusionComputeVmKPI.diskUsage: 磁盘占用率
+  FusionComputeVmKPI.cpuUsageEffcnt: CPU占用率有效计数
+  FusionComputeVmKPI.memUsageEffcnt: 内存占用率有效计数
+  FusionComputeVmKPI.diskUsageEffcnt: 磁盘占用率有效计数
+  FusionCubeClusterKPI.ts: 采集时间
+  FusionCubeClusterKPI.resId: 集群ID
+  FusionCubeClusterKPI.tenantId: 客户ID
+  FusionCubeClusterKPI.parentId: 父ID
+  FusionCubeClusterKPI.projectId: 项目ID
+  FusionCubeClusterKPI.cpuUsage: CPU使用率
+  FusionCubeClusterKPI.memUsage: 内存使用率
+  FusionCubeClusterKPI.cpuUsageEffcnt: CPU使用率有效计数
+  FusionCubeClusterKPI.memUsageEffcnt: 内存使用率有效计数
+  FusionCubeHostKPI.ts: 采集时间
+  FusionCubeHostKPI.resId: 主机ID
+  FusionCubeHostKPI.tenantId: 客户ID
+  FusionCubeHostKPI.parentId: 父ID
+  FusionCubeHostKPI.projectId: 项目ID
+  FusionCubeHostKPI.cpuUsage: CPU占用率
+  FusionCubeHostKPI.memUsage: 内存占用率
+  FusionCubeHostKPI.cpuUsageEffcnt: CPU占用率有效计数
+  FusionCubeHostKPI.memUsageEffcnt: 内存占用率有效计数
+  FusionCubeVmKPI.ts: 采集时间
+  FusionCubeVmKPI.resId: 虚拟机ID
+  FusionCubeVmKPI.tenantId: 客户ID
+  FusionCubeVmKPI.parentId: 父ID
+  FusionCubeVmKPI.projectId: 项目ID
+  FusionCubeVmKPI.cpuUsage: CPU占用率
+  FusionCubeVmKPI.memUsage: 内存占用率
+  FusionCubeVmKPI.diskUsage: 磁盘占用率
+  FusionCubeVmKPI.cpuUsageEffcnt: CPU占用率有效计数
+  FusionCubeVmKPI.memUsageEffcnt: 内存占用率有效计数
+  FusionCubeVmKPI.diskUsageEffcnt: 磁盘占用率有效计数
+  HuaweiStorageDevice.mac: MAC 地址
+  HuaweiStorageDevice.unifiedStatus: 设备状态
+  HuaweiStorageDevice.usedCapacityRate: 容量利用率
+  HuaweiStorageDevice.totalStoragePoolCapacity: 总容量
+  HuaweiStorageDevice.unUsedCapacity: 空闲容量
+  HuaweiStorageDevice.subClassName: 设备子类型
+  HuaweiStorageDevice.nativeId: 资源原生系统标识
+  HuaweiStorageDevice.name: 设备名称
+  HuaweiStorageDevice.createTime: 创建时间
+  HuaweiStorageDevice.regionId: 所属地区/区域id
+  HuaweiStorageDevice.tenantId: 资源所属客户标识符
+  HuaweiStorageDevice.id: 资源标识符
+  HuaweiStorageDevice.belongSeries: 所属系列
+  HuaweiStorageDevice.projectId: 项目id
+  HuaweiStorageDevice.neOsVersion: 软件版本
+  HuaweiStorageDevice.hotPatchVersion: 热补丁版本
+  HuaweiStorageDevice.deviceType: 设备类型
+  HuaweiStorageDevice.parentResId: 站点ID
+  HuaweiStorageDevice.usedCapacity: 已用容量
+  HuaweiStorageDevice.totalCapacity: 裸容量
+  HuaweiStorageDevice.manufacturer: 厂商
+  HuaweiStorageDevice.sn: 设备SN
+  HuaweiStorageDevice.productmodel: 设备型号
+  HuaweiStorageDevice.location: 设备位置信息
+  HuaweiStorageDevice.ipAddress: IP地址
+  HuaweiStorageDevice.version: 设备版本号
+  LinkOnlineKPI.ts: 采集时间
+  LinkOnlineKPI.resId: 链路id
+  LinkOnlineKPI.tenantId: 客户id
+  LinkOnlineKPI.parentId: 父资源id
+  LinkOnlineKPI.projectId: 项目ID
+  LinkOnlineKPI.linkOnlineRate: 在线率
+  LinkOnlineKPI.linkOnlineRateEffcnt: 链路在线率有效计数
+  NetworkAPKPI.ts: 采集时间
+  NetworkAPKPI.resId: 设备id
+  NetworkAPKPI.tenantId: 客户id
+  NetworkAPKPI.parentId: 父设备id
+  NetworkAPKPI.projectId: 项目ID
+  NetworkAPKPI.hwCurrAssStationCount: 关联当前移动终端数
+  NetworkAPKPI.hwApEthportUpRate: 上行发送速率
+  NetworkAPKPI.hwApEthportDownRate: 下行接收速率
+  NetworkAPKPI.hwAPUpPortPER: 上行误包率
+  NetworkApRadioKPI.ts: 采集时间
+  NetworkApRadioKPI.resId: 射频资源id
+  NetworkApRadioKPI.tenantId: 客户ID
+  NetworkApRadioKPI.parentId: 射频所属AP id
+  NetworkApRadioKPI.projectId: 项目ID
+  NetworkApRadioKPI.frequency: 频率
+  NetworkApRadioKPI.channel: 信道
+  NetworkApRadioKPI.radioName: 射频名称
+  NetworkApRadioKPI.hwRadioChUtilizationRate: 信道利用率
+  NetworkApRadioKPI.hwRadioNoise: 干扰强度
+  NetworkApRadioKPI.hwWlanRadioRetryFramesRate: 射频重传率
+  NetworkApRadioSsidKPI.ts: 采集时间
+  NetworkApRadioSsidKPI.resId: SSID ID
+  NetworkApRadioSsidKPI.tenantId: 客户id
+  NetworkApRadioSsidKPI.parentId: ssid 所属 AP id
+  NetworkApRadioSsidKPI.projectId: 项目ID
+  NetworkApRadioSsidKPI.ssidName: SSID 名称
+  NetworkApRadioSsidKPI.hwSsidAirportRecvBytes: SSID接收字节数
+  NetworkApRadioSsidKPI.hwSsidAirportTransmitBytes: SSID发送字节数
+  NetworkApRadioSsidKPI.connectedTerminals: 连接终端数
+  NetworkDeviceBoardKPI.ts: 采集时间
+  NetworkDeviceBoardKPI.resId: 资源id
+  NetworkDeviceBoardKPI.tenantId: 客户id
+  NetworkDeviceBoardKPI.parentId: 设备id
+  NetworkDeviceBoardKPI.projectId: 项目ID
+  NetworkDeviceBoardKPI.cpuUsage: 单板CPU利用率
+  NetworkDeviceBoardKPI.memUsage: 单板内存利用率
+  NetworkDeviceBoardKPI.hwEntityTemperature: 温度
+  NetworkDeviceInterfaceKPI.ts: 采集时间
+  NetworkDeviceInterfaceKPI.resId: 接口id
+  NetworkDeviceInterfaceKPI.tenantId: 客户id
+  NetworkDeviceInterfaceKPI.parentId: 接口所属的设备id
+  NetworkDeviceInterfaceKPI.projectId: 项目ID
+  NetworkDeviceInterfaceKPI.interfaceName: 接口名称
+  NetworkDeviceInterfaceKPI.ifInBandRate: 接口流入带宽利用率
+  NetworkDeviceInterfaceKPI.ifOutBandRate: 接口流出带宽利用率
+  NetworkDeviceInterfaceKPI.ifHCInOctetsSpeed: 接口接收速率
+  NetworkDeviceInterfaceKPI.ifHCOutOctetsSpeed: 接口发送速率
+  NetworkDeviceInterfaceKPI.ifOutPktSpeed: 接口发送包速率
+  NetworkDeviceInterfaceKPI.ifInPktSpeed: 接口接收包速率
+  NetworkDeviceInterfaceKPI.ifHCInMulticastPktsSpeed: 接收组播包数速率
+  NetworkDeviceInterfaceKPI.ifHCOutMulticastPktsSpeed: 发送组播包数速率
+  NetworkDeviceInterfaceKPI.ifHCInBroadtPktSpeed: 接收广播包速率
+  NetworkDeviceInterfaceKPI.ifHCOutBroadPktSpeed: 发送广播包速率
+  NetworkDeviceInterfaceKPI.ifOutErrors: 接口发送错误包数
+  NetworkDeviceInterfaceKPI.ifInErrors: 接口接收错误包数
+  NetworkDeviceKPI.ts: 采集时间
+  NetworkDeviceKPI.resId: 设备ID
+  NetworkDeviceKPI.tenantId: 客户ID
+  NetworkDeviceKPI.parentId: 父资源ID
+  NetworkDeviceKPI.projectId: 项目ID
+  NetworkDeviceKPI.deviceName: 设备名称
+  NetworkDeviceKPI.cpuUsage: CPU使用率
+  NetworkDeviceKPI.memUsage: 内存使用率
+  NetworkDeviceKPI_1h.cpuUsageAvgAgg: CPU使用率平均值
+  PhysicalServerDisk.unifiedHealthStatus: 健康状态
+  PhysicalServerDisk.name: 名称
+  PhysicalServerDisk.tenantId: 资源所属客户id
+  PhysicalServerDisk.id: 资源id
+  PhysicalServerDisk.remainingLifespan: 剩余磨损率
+  PhysicalServerDisk.serialNumber: 序列号
+  PhysicalServerDisk.interfaceType: 接口类型
+  PhysicalServerDisk.mediaType: 介质类型
+  PhysicalServerDisk.capacity: 容量
+  PhysicalServerDisk.model: 型号
+  PhysicalServerDisk.manufacturer: 厂商
+  PhysicalServerDisk.projectId: 项目ID
+  PhysicalServerDisk.parentResId: 父resId
+  PhysicalServerFan.unifiedHealthStatus: 健康状态
+  PhysicalServerFan.name: 名称
+  PhysicalServerFan.tenantId: 资源所属客户id
+  PhysicalServerFan.id: 资源id
+  PhysicalServerFan.parentResId: 父resId
+  PhysicalServerFan.sn: 序列号
+  PhysicalServerFan.slotId: 槽位号
+  PhysicalServerFan.manufacturer: 生产厂商
+  PhysicalServerFan.projectId: 项目ID
+  PhysicalServerMemory.name: 名称
+  PhysicalServerMemory.tenantId: 内存所属客户id
+  PhysicalServerMemory.id: 资源id
+  PhysicalServerMemory.partNumber: 部件编码
+  PhysicalServerMemory.manufacturer: 厂商
+  PhysicalServerMemory.type: 类型
+  PhysicalServerMemory.serialNumber: 序列号
+  PhysicalServerMemory.bitWidth: 位宽
+  PhysicalServerMemory.frequency: 当前频率
+  PhysicalServerMemory.capacity: 容量
+  PhysicalServerMemory.model: 型号
+  PhysicalServerMemory.healthStatus: 健康状态
+  PhysicalServerMemory.dn: 资源 Id
+  PhysicalServerMemory.projectId: 项目ID
+  PhysicalServerMemory.parentResId: 父 resId
+  PhysicalServerNetworkAdapter.name: 网卡名称
+  PhysicalServerNetworkAdapter.tenantId: 资源所属客户id
+  PhysicalServerNetworkAdapter.id: 资源id
+  PhysicalServerNetworkAdapter.parentResId: 父 resId
+  PhysicalServerNetworkAdapter.position: 位置
+  PhysicalServerNetworkAdapter.cardModel: 网卡类型
+  PhysicalServerNetworkAdapter.cardManufacturer: 厂商
+  PhysicalServerNetworkAdapter.healthState: 健康状态
+  PhysicalServerNetworkAdapter.driverVersion: 驱动版本
+  PhysicalServerNetworkAdapter.driverName: 驱动名称
+  PhysicalServerNetworkAdapter.createTime: 创建时间
+  PhysicalServerNetworkAdapter.nativeId: Native ID
+  PhysicalServerNetworkAdapter.projectId: 项目ID
+  PhysicalServerNetworkAdapter.model: 型号
+  PhysicalServerOpticalModule.tenantId: 资源所属客户id
+  PhysicalServerOpticalModule.id: 资源id
+  PhysicalServerOpticalModule.partNumber: 部件号
+  PhysicalServerOpticalModule.channelNum: 通道数
+  PhysicalServerOpticalModule.portResId: 网口资源Id
+  PhysicalServerOpticalModule.cardResId: 网卡资源Id
+  PhysicalServerOpticalModule.serialNumber: 序列号
+  PhysicalServerOpticalModule.operStatus: 健康状态
+  PhysicalServerOpticalModule.adminStatus: 使能状态
+  PhysicalServerOpticalModule.transType: 收发器类型
+  PhysicalServerOpticalModule.vendorSn: 序列号
+  PhysicalServerOpticalModule.vendorName: 厂商
+  PhysicalServerOpticalModule.neResId: 设备资源Id
+  PhysicalServerOpticalModule.projectId: 项目ID
+  PhysicalServerOpticalModule.ifName: 名称
+  PhysicalServerPSU.productModel: 型号
+  PhysicalServerPSU.unifiedHealthStatus: 健康状态
+  PhysicalServerPSU.name: 电源名称
+  PhysicalServerPSU.tenantId: 资源所属客户id
+  PhysicalServerPSU.id: 资源id
+  PhysicalServerPSU.parentResId: 父ResId
+  PhysicalServerPSU.redundancyMode: 冗余模式
+  PhysicalServerPSU.workMode: 工作模式
+  PhysicalServerPSU.ratedPower: 额定功率
+  PhysicalServerPSU.sn: 序列号
+  PhysicalServerPSU.slotId: 槽位号
+  PhysicalServerPSU.manufacturer: 厂商
+  PhysicalServerPSU.projectId: 项目ID
+  PhysicalServerPSU.resId: 资源Id
+  PhysicalServerPort.name: 端口名称
+  PhysicalServerPort.tenantId: 资源所属客户id
+  PhysicalServerPort.id: 资源id
+  PhysicalServerPort.portType: 介质类型
+  PhysicalServerPort.linkStatus: 连接状态
+  PhysicalServerPort.cardResId: 网卡资源 Id
+  PhysicalServerPort.macAddress: mac地址
+  PhysicalServerPort.projectId: 项目ID
+  PhysicalServerPort.parentResId: 父 resId
+  PhysicalServerProcessor.tenantId: 资源所属客户id
+  PhysicalServerProcessor.id: 资源id
+  PhysicalServerProcessor.slotId: 槽位号
+  PhysicalServerProcessor.frequency: 频率
+  PhysicalServerProcessor.model: 型号
+  PhysicalServerProcessor.manufacturer: 厂商
+  PhysicalServerProcessor.processorType: 处理器类型
+  PhysicalServerProcessor.processorId: 处理器Id
+  PhysicalServerProcessor.parentResId: 父ResId
+  PhysicalServerProcessor.operStatus: 健康状态
+  PhysicalServerProcessor.adminStatus: 处理器启用状态
+  PhysicalServerProcessor.name: 名称
+  PhysicalServerProcessor.projectId: 项目ID
+  PhysicalServerProcessor.serialNumber: 序列号
+  PhysicalServerView.version: 固件版本
+  PhysicalServerView.ipAddress: IP地址
+  PhysicalServerView.sn: 序列号
+  PhysicalServerView.location: 资产位置
+  PhysicalServerView.productName: 设备型号
+  PhysicalServerView.manufacturer: 厂商
+  PhysicalServerView.refParentSubnet: 站点ID
+  PhysicalServerView.classification: 设备分类
+  PhysicalServerView.mac: mac地址
+  PhysicalServerView.assetNumber: 资产编号
+  PhysicalServerView.biosVersion: bios版本
+  PhysicalServerView.assetManager: 资产管理人
+  PhysicalServerView.serviceStartTime: 服务启动时间
+  PhysicalServerView.serviceDuration: 服务时长
+  PhysicalServerView.oriResId: 设备Id
+  PhysicalServerView.bmcHostName: 主机名称
+  PhysicalServerView.projectId: 项目id
+  PhysicalServerView.id: 资源id
+  PhysicalServerView.tenantId: 资源所属客户id
+  PhysicalServerView.createTime: 创建时间
+  PhysicalServerView.name: 名称
+  PhysicalServerView.unifiedStatus: 设备状态
+  PonDeviceEthernetPortKPI.ts: 采集时间
+  PonDeviceEthernetPortKPI.resId: 端口id
+  PonDeviceEthernetPortKPI.tenantId: 客户id
+  PonDeviceEthernetPortKPI.parentId: 设备ID
+  PonDeviceEthernetPortKPI.projectId: 项目ID
+  PonDeviceEthernetPortKPI.portName: 端口名称
+  PonDeviceEthernetPortKPI.hwOpticsRxPower: 光模块接收光功率
+  PonDeviceEthernetPortKPI.hwOpticsTxPower: 光模块发送光功率
+  PonDeviceEthernetPortKPI.ifHCInOctets: 周期内端口接收流量
+  PonDeviceEthernetPortKPI.ifHCOutOctets: 周期内端口发送流量
+  PonDeviceEthernetPortKPI.ifInBandRate: 周期内端口接收带宽利用率
+  PonDeviceEthernetPortKPI.ifOutBandRate: 周期内端口发送带宽利用率
+  PonDeviceEthernetPortKPI.ifHCInOctetsSpeed: 周期内端口接收速率
+  PonDeviceEthernetPortKPI.ifHCOutOctetsSpeed: 周期内端口发送速率
+  PonDeviceKPI.ts: 采集时间
+  PonDeviceKPI.resId: 设备id
+  PonDeviceKPI.tenantId: 客户id
+  PonDeviceKPI.parentId: 父资源ID
+  PonDeviceKPI.projectId: 项目ID
+  PonDeviceKPI.cpuUsage: CPU使用率
+  PonDeviceKPI.memUsage: 内存使用率
+  PonDeviceKPI.neContrlableRate: 当日不可达比率
+  PonDeviceKPI.nePingRespTime: 响应时间
+  PonDeviceOnuKPI.ts: 采集时间
+  PonDeviceOnuKPI.resId: 设备id
+  PonDeviceOnuKPI.tenantId: 客户id
+  PonDeviceOnuKPI.parentId: 父资源ID
+  PonDeviceOnuKPI.projectId: 项目ID
+  PonDeviceOnuKPI.onuHwOpticsRxPower: 光模块接收光功率
+  PonDeviceOnuKPI.onuHwOpticsTxPower: 光模块发送光功率
+  PonDeviceOnuKPI.hwGponOntOpticsOltRxOntPower: OLT接收ONU光功率
+  PonDeviceOnuKPI.onuhwOpticsTemperature: 光模块温度
+  PonDeviceOnuKPI.temperature: CPU温度
+  PonDeviceOnuKPI.memUsage: 内存利用率
+  PonDeviceOnuKPI.cpuUsage: CPU利用率
+  PonDeviceOnuKPI.ifHCInOctetsSpeed: 周期内接收速率
+  PonDeviceOnuKPI.ifHCOutOctetsSpeed: 周期内发送速率
+  PonDeviceOnuKPI.ifInBandRate: 周期内接收带宽利用率
+  PonDeviceOnuKPI.ifOutBandRate: 周期内发送带宽利用率
+  PonDeviceOnuKPI.downBipError: 周期内LOFI告警数
+  PonDevicePonPortKPI.ts: 采集时间
+  PonDevicePonPortKPI.resId: 端口id
+  PonDevicePonPortKPI.tenantId: 客户id
+  PonDevicePonPortKPI.parentId: 设备id
+  PonDevicePonPortKPI.projectId: 项目ID
+  PonDevicePonPortKPI.portName: 端口名称
+  PonDevicePonPortKPI.ifInBandRate: 周期内端口接收带宽利用率
+  PonDevicePonPortKPI.ifOutBandRate: 周期内端口发送带宽利用率
+  PonDevicePonPortKPI.onuHwOpticsTxPower: 光模块发送光功率
+  PonDevicePonPortKPI.hwOpticsTemperature: PON光模块温度
+  PonDevicePonPortKPI.ifHCInOctetsSpeed: 周期内端口接收速率
+  PonDevicePonPortKPI.ifHCOutOctetsSpeed: 周期内端口发送速率
+  SYS_BackupPower.name: 资源名称
+  SYS_BackupPower.id: ID
+  SYS_BackupPower.tenantId: 客户id
+  SYS_BackupPower.elecLabel: 电子标签
+  SYS_BackupPower.sn: 序列号
+  SYS_BackupPower.backupPowerType: 备用电源型号
+  SYS_BackupPower.parentResId: 父子源ID
+  SYS_BackupPower.projectId: 项目ID
+  SYS_BackupPower.location: 位置信息
+  SYS_BackupPower.chargeTimes: 放电次数
+  SYS_BackupPower.parentId: 机框ID
+  SYS_BackupPower.controllerId: 控制器ID
+  SYS_BackupPower.firmwareVer: 固件版本
+  SYS_BackupPower.runningStatus: 运行状态
+  SYS_BackupPower.healthStatus: 健康状态
+  SYS_BackupPower.manufacturedDate: 出厂日期
+  SYS_BackupPower.backupPowerId: 备用电源ID
+  SYS_BackupPower.remainLifeDays: 剩余寿命-天
+  SYS_Chassis.unifiedRunningStatus: 运行状态
+  SYS_Chassis.tenantId: 资源所属客户id
+  SYS_Chassis.id: 资源id
+  SYS_Chassis.projectId: 项目ID
+  SYS_Chassis.name: 资源名称
+  SYS_Chassis.oriResId: 机框 Id
+  SYS_Chassis.parentResId: 父资源 ID
+  SYS_Chassis.curSupplyMode: 当前的供电模式
+  SYS_Chassis.systemSupplyMode: 系统供电模式
+  SYS_Chassis.macAddress: MAC 地址
+  SYS_Chassis.logicType: 类型
+  SYS_Chassis.height: 高度
+  SYS_Chassis.model: 机框型号
+  SYS_Chassis.wwn: WWN
+  SYS_Chassis.temperature: 温度
+  SYS_Chassis.boardType: 主板类型
+  SYS_Chassis.slot: 槽位号
+  SYS_Chassis.chassisId: 机框 ID
+  SYS_Chassis.sn: 序列号
+  SYS_Chassis.healthStatus: 健康状态
+  SYS_Controller.tenantId: 客户id
+  SYS_Controller.id: 资源标识
+  SYS_Controller.createTime: 创建时间
+  SYS_Controller.name: 名称
+  SYS_Controller.parentId: 父对象id
+  SYS_Controller.model: 控制器类型
+  SYS_Controller.temperature: 控制器温度
+  SYS_Controller.cpuCount: 控制器的cpu数量
+  SYS_Controller.oriResId: 控制器id
+  SYS_Controller.bomId: BOM编码
+  SYS_Controller.barCode: 条形码
+  SYS_Controller.parentResId: 存储设备ID
+  SYS_Controller.memorySize: Cache大小
+  SYS_Controller.softVer: 固件版本
+  SYS_Controller.location: 位置信息
+  SYS_Controller.healthStatus: 健康状态
+  SYS_Controller.runningStatus: 运行状态
+  SYS_Controller.role: 角色
+  SYS_Fan.unifiedHealthStatus: 健康状态
+  SYS_Fan.id: ID
+  SYS_Fan.tenantId: 客户id
+  SYS_Fan.projectId: 项目ID
+  SYS_Fan.name: 名称
+  SYS_Fan.elecLabel: 电子标签
+  SYS_Fan.parentResId: 父资源ID
+  SYS_Fan.type: 管理对象类型编号
+  SYS_Fan.slot: 槽位号
+  SYS_Fan.location: 位置
+  SYS_Fan.description: 风扇描述
+  SYS_Fan.boardType: 型号
+  SYS_Fan.bomId: BOM
+  SYS_Fan.barCode: 华为SN
+  SYS_Fan.runningStatus: 运行状态
+  SYS_Fan.runLevel: 运行档位
+  SYS_PowerSupply.unifiedHealthStatus: 健康状态
+  SYS_PowerSupply.id: ID
+  SYS_PowerSupply.tenantId: 客户id
+  SYS_PowerSupply.name: 名称
+  SYS_PowerSupply.slot: 槽位号
+  SYS_PowerSupply.elecLabel: 电子标签
+  SYS_PowerSupply.parentResId: 存储设备ID
+  SYS_PowerSupply.bomCode: BOM编码
+  SYS_PowerSupply.powerMode: 电源模式
+  SYS_PowerSupply.sn: 序列号
+  SYS_PowerSupply.description: 备注
+  SYS_PowerSupply.boardType: 单板类型
+  SYS_PowerSupply.barCode: 条形码
+  SYS_PowerSupply.location: 位置信息
+  SYS_PowerSupply.temperature: 温度
+  SYS_PowerSupply.productModel: 型号
+  SYS_PowerSupply.powerVersion: 固件版本
+  SYS_PowerSupply.produceDate: 生产日期
+  SYS_PowerSupply.powerType: 电源类型
+  SYS_PowerSupply.runningStatus: 运行状态
+  SYS_PowerSupply.manufacturer: 厂商
+  SYS_PowerSupply.projectId: 项目ID
+  SYS_StorageDisk.unifiedHealthStatus: 健康状态
+  SYS_StorageDisk.vendor: 生产厂商
+  SYS_StorageDisk.tenantId: 客户id
+  SYS_StorageDisk.name: 名称
+  SYS_StorageDisk.description: 描述信息
+  SYS_StorageDisk.virtualDisk: 虚拟磁盘
+  SYS_StorageDisk.parentResId: 存储设备ID
+  SYS_StorageDisk.devRole: 设备角色
+  SYS_StorageDisk.bomId: BOM编码
+  SYS_StorageDisk.barCode: 条形码
+  SYS_StorageDisk.role: 存储介质角色
+  SYS_StorageDisk.totalCapacity: 总容量
+  SYS_StorageDisk.remainLife: 剩余寿命
+  SYS_StorageDisk.wearRate: 磨损率
+  SYS_StorageDisk.diskId: 磁盘ID
+  SYS_StorageDisk.speed: 转速
+  SYS_StorageDisk.sn: 序列号
+  SYS_StorageDisk.firmware: 固件版本号
+  SYS_StorageDisk.slotNumber: 槽位号
+  SYS_StorageDisk.projectId: 项目ID
+  SYS_StorageDisk.logicalType: 逻辑类型
+  SYS_StorageDisk.diskType: 物理类型
+  SYS_StoragePort.ipAddress: IP 地址
+  SYS_StoragePort.bandwidth: 带宽
+  SYS_StoragePort.id: ID
+  SYS_StoragePort.tenantId: 客户id
+  SYS_StoragePort.name: 名称
+  SYS_StoragePort.remotePortWwn: 远端端口WWN
+  SYS_StoragePort.remoteNodeWwn: 远端节点WWN
+  SYS_StoragePort.lostSync: 不同步类型错误数量
+  SYS_StoragePort.ipv6Mask: IPv6子网掩码值
+  SYS_StoragePort.ipv4Mask: IPv4子网掩码
+  SYS_StoragePort.firmwareVersion: 固件版本号
+  SYS_StoragePort.parentResId: 所属存储设备ID
+  SYS_StoragePort.ipv6Gateway: IPv6网关
+  SYS_StoragePort.ipv4Gateway: IPv4网关
+  SYS_StoragePort.logicType: 端口逻辑类型
+  SYS_StoragePort.maxSpeed: 最大运行速率
+  SYS_StoragePort.phySlotNum: 槽位号
+  SYS_StoragePort.location: 位置
+  SYS_StoragePort.speed: 运行速率
+  SYS_StoragePort.bondName: 端口绑定名称
+  SYS_StoragePort.mgmtIpv6: IPV6地址
+  SYS_StoragePort.mgmtIp: IPV4地址
+  SYS_StoragePort.mac: MAC地址
+  SYS_StoragePort.wwn: wwn
+  SYS_StoragePort.portType: 端口类型
+  SYS_StoragePort.healthStatus: 健康状态
+  SYS_StoragePort.runningStatus: 运行状态
+  SYS_StoragePort.connectStatus: 连接状态
+  SYS_StoragePort.portId: 端口ID
+  ServerDeviceKPI.ts: 采集时间
+  ServerDeviceKPI.resId: 设备ID
+  ServerDeviceKPI.tenantId: 客户ID
+  ServerDeviceKPI.parentId: 父ID
+  ServerDeviceKPI.projectId: 项目ID
+  ServerDeviceKPI.cpuUsage: CPU平均利用率
+  ServerDeviceKPI.memUsage: 内存平均利用率
+  ServerDeviceKPI.systemPower: 设备功率
+  ServerDeviceKPI.averagePower: 平均功率
+  ServerDeviceKPI.peakPower: 峰值功率
+  StorageDeviceKPI.ts: 采集时间
+  StorageDeviceKPI.resId: 设备ID
+  StorageDeviceKPI.tenantId: 客户ID
+  StorageDeviceKPI.parentId: 父ID
+  StorageDeviceKPI.projectId: 项目ID
+  StorageDeviceKPI.cpuusage: 设备CPU利用率
+  StorageDeviceKPI.memoryusage: 设备内存占用率
+  StorageHardDriveKPI.ts: 采集时间
+  StorageHardDriveKPI.resId: 磁盘ID
+  StorageHardDriveKPI.tenantId: 客户ID
+  StorageHardDriveKPI.parentId: 设备ID
+  StorageHardDriveKPI.projectId: 项目ID
+  StorageHardDriveKPI.utility: 硬盘利用率
+  StorageHardDriveKPI.avgreadiosize: 硬盘平均读I/O大小
+  StorageHardDriveKPI.avgwriteiosize: 硬盘平均写I/O大小
+  TBL_DEVICE_EOX_RESULT.RES_ID: 设备id
+  TBL_DEVICE_EOX_RESULT.BASE_ID: 设备型号和设备版本
+  TBL_DEVICE_EOX_RESULT.EOX_STATUS: 生命周期状态
+  TBL_DEVICE_EOX_RESULT.EOX_TIME: EOX截止时间
+  TBL_DEVICE_EOX_RESULT.UPDATE_TIME: 更新时间
+  TBL_DEVICE_EOX_RESULT.TENANT_ID: 租户id
+  TBL_DEVICE_EOX_RESULT.DEVICE_TYPE: 设备类型
+  TBL_TERMINAL_INFO.ID: 资源标识符
+  TBL_TERMINAL_INFO.NAME: 资源名称
+  TBL_TERMINAL_INFO.CATEGORY: 资源类别
+  TBL_TERMINAL_INFO.IP: IP地址
+  TBL_TERMINAL_INFO.MAC: MAC物理地址
+  TBL_TERMINAL_INFO.CLASS_NAME: 类名称
+  T_CURRENT_ALARM.CSN: 告警流水号
+  T_CURRENT_ALARM.CLEARED: 清除状态
+  T_CURRENT_ALARM.CLEARUSER: 清除用户
+  T_CURRENT_ALARM.CLEARUTC: 清除时间
+  T_CURRENT_ALARM.CLEARCATEGORY: 清除类别
+  T_CURRENT_ALARM.ACKED: 确认状态
+  T_CURRENT_ALARM.ACKUSER: 告警确认操作员
+  T_CURRENT_ALARM.ACKUTC: 确认时间
+  T_CURRENT_ALARM.OCCURUTC: 告警产生时间
+  T_CURRENT_ALARM.ARRIVEUTC: 告警到达网管时间
+  T_CURRENT_ALARM.LATESTOCCURUTC: 告警最后发生时间
+  T_CURRENT_ALARM.MEDN: 网元标识
+  T_CURRENT_ALARM.MENAME: 网元名称
+  T_CURRENT_ALARM.METYPE: 网元类别
+  T_CURRENT_ALARM.ORIGINSYSTEMTYPE: 来源系统类型
+  T_CURRENT_ALARM.MOI: 定位信息
+  T_CURRENT_ALARM.IDENTIFIER: 根源告警标志
+  T_CURRENT_ALARM.SUBCSN: 告警设备流水号
+  T_CURRENT_ALARM.EVENTTYPE: 事件类型
+  T_CURRENT_ALARM.ALARMNAME: 告警名称
+  T_CURRENT_ALARM.SEVERITY: 告警级别
+  T_CURRENT_ALARM.PROBABLECAUSE: 可能原因描述
+  T_CURRENT_ALARM.AFFECTEDSERVICE: 影响业务名称
+  T_CURRENT_ALARM.ADDITIONALINFORMATION: 附加信息
+  T_CURRENT_ALARM.COMMENT: 备注
+  T_CURRENT_ALARM.TENANT: 所属客户名称
+  T_CURRENT_ALARM.TENANTID: 所属客户标识
+  T_CURRENT_ALARM.ORIGINSYSTEMNAME: 来源系统名称
+  T_CURRENT_ALARM.REGION: 区域名称
+  T_CURRENT_ALARM.DOMAIN: 领域
+  T_CURRENT_ALARM.MOC: 对象类型
+  T_CURRENT_ALARM.MECATEGORY: 网元大类
+  T_CURRENT_ALARM.VERSION: 变更版本号
+  T_CURRENT_ALARM.CHANGEFLAG: 告警变更类型
+  T_CURRENT_ALARM.LOCATION: 告警对象位置
+  T_CURRENT_ALARM.CLEARTIME: 告警清除网元本地时间
+  T_CURRENT_ALARM.OCCURTIME: 告警发生网元本地时间
+  T_CURRENT_ALARM.LATESTOCCURTIME: 最后发生网元本地时间
+  T_CURRENT_ALARM.PRODUCTNAME: 网元类型
+  T_CURRENT_ALARM.MODN: 下级资源标识
+  T_CURRENT_ALARM.MONAME: 下级资源对象名称
+  T_CURRENT_ALARM.STREXT8: 字符串扩展8
+  T_CURRENT_ALARM.STREXT13: 字符串扩展13
+  T_CURRENT_ALARM.COMMENTUTC: 备注时间
+  T_CURRENT_ALARM.COMMENTUSER: 备注用户
+  V_DEVICE_ALL.RES_ID: 资源标识符
+  V_DEVICE_ALL.DEVICE_NAME: 资源名称
+  V_DEVICE_ALL.CLASSIFICATION: 资源类别
+  V_DEVICE_ALL.IP_ADDRESS: IP地址
+  V_DEVICE_ALL.MAC: MAC物理地址
+  V_DEVICE_ALL.ESN: 序列号
+  V_DEVICE_ALL.PRODUCT_NAME: 设备型号
+  V_DEVICE_ALL.TOP_LEVEL_FIELD: 类名称
+  V_SITE.SITE_ID: 站点标识
+  V_SITE.TENANT_ID: 客户id
+  V_SITE.NAME: 站点名称
+  V_SITE.REF_PARENT_SUBNET: 父站点id
+  V_SITE.ALIAS: 站点别名
+  V_SITE.SITE_TYPE: 站点类型
+  V_SITE.CREATE_TIME: 站点创建时间
+  V_TENANT.REL_TENANT_ID: 客户 ID
+  V_TENANT.TENANT_NAME: 客户名称
+  V_TENANT.MAIN_TENANT_ID: 主客户 ID
+enums:
+  EntCollaborationElement.unifiedStatus:
+  - value: '0'
+    label: 正常
+  - value: '1'
+    label: 离线
+  - value: '2'
+    label: 告警
+  - value: '3'
+    label: 离线
+  - value: '4'
+    label: 未上线
+  EntCollaborationElement.classification:
+  - value: Collaboration
+    label: 协作终端
+  EntNetworkElementView.classification:
+  - value: ne.category.switch
+    label: 交换机
+  - value: LSW
+    label: 交换机
+  - value: ne.category.ac
+    label: WAC
+  - value: AC
+    label: WAC
+  - value: WAC
+    label: WAC
+  - value: ne.category.router
+    label: 路由器
+  - value: AR
+    label: 路由器
+  - value: ne.category.firewall
+    label: 防火墙
+  - value: FW
+    label: 防火墙
+  - value: ne.category.fatap
+    label: AP
+  - value: AP
+    label: AP
+  - value: ne.category.ap
+    label: AP
+  - value: TianGuan
+    label: 天关设备
+  - value: ne.category.tianguan
+    label: 天关设备
+  - value: ne.category.printer
+    label: 打印机
+  - value: ne.category.ups
+    label: UPS
+  - value: ne.category.lb
+    label: LB
+  - value: ne.category.unknown
+    label: 其他网络设备
+  EntNetworkElementView.manufacturer: []
+  EntNetworkElementView.unifiedStatus:
+  - value: '0'
+    label: 正常
+  - value: '1'
+    label: 离线
+  - value: '2'
+    label: 告警
+  - value: '3'
+    label: 离线
+  - value: '4'
+    label: 未上线
+  EntPonElement.manufacturer: []
+  EntPonElement.adminState:
+  - value: Enabled
+    label: 启用
+  - value: Disabled
+    label: 禁用
+  - value: active
+    label: 激活
+  - value: deactive
+    label: 未激活
+  EntPonElement.classification:
+  - value: ne.category.olt
+    label: OLT
+  - value: ne.category.pon.onu
+    label: ONU
+  - value: ne.category.pon.spl
+    label: GPON
+  EntPonElement.unifiedStatus:
+  - value: '0'
+    label: 正常
+  - value: '1'
+    label: 离线
+  - value: '2'
+    label: 告警
+  - value: '3'
+    label: 离线
+  - value: '4'
+    label: 未上线
+  EntTerminalElement.status:
+  - value: 99
+    label: 未知
+  - value: 0
+    label: 未上线
+  - value: 1
+    label: 在线
+  - value: -1
+    label: 离线
+  EntTerminalElement.type:
+  - value: AccessPoint
+    label: 接入点
+  - value: AudioImagingOrVideoEquipment
+    label: 音频、图像或视频设备
+  - value: Desktop
+    label: 台式机
+  - value: FirewallAndSecurityAppliance
+    label: 防火墙和安全设备
+  - value: HIT
+    label: 家庭终端
+  - value: IPCamera
+    label: 网络摄像头
+  - value: InternetOfThings
+    label: 物联网设备（IoT）
+  - value: Laptop
+    label: 笔记本电脑
+  - value: MedicalDevice
+    label: 医疗器械
+  - value: MobilePhone
+    label: 手机
+  - value: OperatingSystem
+    label: 操作系统
+  - value: Others
+    label: 其他
+  - value: Bridge
+    label: 网桥
+  - value: FinancialEquipment
+    label: 金融设备
+  - value: Gateway
+    label: 网关
+  - value: HandheldComputers
+    label: 手持式计算机
+  - value: LoadBalancer
+    label: 负载均衡设备
+  - value: MonitoringAndTestingDevice
+    label: 监控和测试装置
+  - value: NetworkAccessDevice
+    label: 网络接入设备
+  - value: PBX
+    label: 专用小交换机
+  - value: PhysicalSecurity
+    label: 物理安全
+  - value: ThinClient
+    label: 瘦客户端
+  - value: WANAccelerator
+    label: 广域网加速器
+  - value: PersonalComputer
+    label: 个人电脑
+  - value: PowerDevice
+    label: 电源设备
+  - value: Printer
+    label: 打印机
+  - value: Router
+    label: 路由器
+  - value: Server
+    label: 服务器
+  - value: SetTopBox
+    label: 机顶盒
+  - value: StorageDevice
+    label: 存储设备
+  - value: Switch
+    label: 交换机
+  - value: Tablet
+    label: 平板电脑
+  - value: VoIPDevice
+    label: VoIP设备
+  - value: Watch
+    label: 手表
+  - value: WirelessDevice
+    label: 无线设备
+  EntTerminalElement.vendor: []
+  EntTerminalElement.priority:
+  - value: 10
+    label: VIP
+  - value: 20
+    label: 重要
+  - value: 30
+    label: 一般
+  EntTerminalElement.source:
+  - value: '0'
+    label: 自动识别
+  - value: '1'
+    label: 管理员添加
+  - value: '2'
+    label: 用户自注册
+  - value: '3'
+    label: boarding自注册
+  - value: '4'
+    label: MDM自注册
+  - value: '5'
+    label: 终端识别发现
+  - value: '6'
+    label: 三方系统添加
+  - value: '7'
+    label: 设备上报
+  - value: '8'
+    label: 设备扫描
+  - value: '9'
+    label: 乾坤OP同步
+  - value: '10'
+    label: IdeaHub
+  EntTerminalElement.blockStatus:
+  - value: '0'
+    label: 未阻断
+  - value: '1'
+    label: mac阻断
+  - value: '2'
+    label: 端口shutdown
+  EnterpriseFrame.unifiedRunningStatus:
+  - value: 0
+    label: 未知
+  - value: 1
+    label: 正常
+  - value: 2
+    label: 运行
+  - value: 3
+    label: 高温休眠
+  - value: 4
+    label: 在线
+  - value: 5
+    label: 离线
+  - value: 6
+    label: 故障
+  EnterpriseFrame.manufacturer: []
+  EnterpriseFrame.adminState:
+  - value: 4
+    label: 正常
+  - value: 11
+    label: 正常
+  - value: 2
+    label: 故障
+  - value: 3
+    label: 故障
+  - value: 12
+    label: 故障
+  - value: 13
+    label: 回环
+  - value: 1
+    label: 未知
+  - value: -1
+    label: 未知
+  EnterpriseNetworkLTP.derivedOccupied:
+  - value: 0
+    label: 占用
+  - value: 1
+    label: 非占用
+  EnterpriseNetworkLTP.interfaceType:
+  - value: '1'
+    label: OTHER
+  - value: '2'
+    label: ETHERNET
+  - value: '3'
+    label: ETH-TRUNK
+  - value: '4'
+    label: VIRTUAL_ETHERNET
+  - value: '5'
+    label: ATM
+  - value: '6'
+    label: POS
+  - value: '7'
+    label: SERIAL
+  - value: '8'
+    label: VLANIF
+  - value: '9'
+    label: E1
+  - value: '10'
+    label: T1
+  - value: '11'
+    label: CPOS
+  - value: '12'
+    label: TUNNEL
+  - value: '13'
+    label: LOOPBACK
+  - value: '14'
+    label: IP-TRUNK
+  - value: '15'
+    label: VIRTUAL-TEMPLATE
+  - value: '16'
+    label: RING-IF
+  - value: '17'
+    label: MFR
+  - value: '18'
+    label: MP-GROUP
+  - value: '19'
+    label: AUX
+  - value: '20'
+    label: E3
+  - value: '21'
+    label: T3
+  - value: '22'
+    label: METH
+  - value: '23'
+    label: 'NULL'
+  - value: '24'
+    label: RPR
+  - value: '25'
+    label: EPON
+  - value: '26'
+    label: WLAN-ESS
+  - value: '27'
+    label: GPON
+  - value: '28'
+    label: WLAN-DBSS
+  - value: '29'
+    label: WLAN-MESH
+  - value: '30'
+    label: VBDIF
+  - value: '31'
+    label: NVE
+  - value: '32'
+    label: CELLULAR
+  - value: '33'
+    label: UBR
+  - value: '34'
+    label: UBR-E
+  - value: '35'
+    label: HL
+  - value: '1025'
+    label: FLEXE-1025
+  - value: '65559'
+    label: FLEXE-65559
+  - value: '65635'
+    label: FLEXE-65635
+  EnterpriseNetworkLTP.adminState:
+  - value: active
+    label: Up
+  - value: inactive
+    label: Down
+  - value: test
+    label: Planning
+  EnterpriseNetworkLTP.operState:
+  - value: active
+    label: Up
+  - value: inactive
+    label: Down
+  - value: unknown
+    label: Unknown
+  EnterpriseNetworkLTP.ifType:
+  - value: 1
+    label: OTHER
+  - value: 2
+    label: ETHERNET
+  - value: 3
+    label: ETH-TRUNK
+  - value: 4
+    label: VIRTUAL_ETHERNET
+  - value: 5
+    label: ATM
+  - value: 6
+    label: POS
+  - value: 7
+    label: SERIAL
+  - value: 8
+    label: VLANIF
+  - value: 9
+    label: E1
+  - value: 10
+    label: T1
+  - value: 11
+    label: CPOS
+  - value: 12
+    label: TUNNEL
+  - value: 13
+    label: LOOPBACK
+  - value: 14
+    label: IP-TRUNK
+  - value: 15
+    label: VIRTUAL-TEMPLATE
+  - value: 16
+    label: RING-IF
+  - value: 17
+    label: MFR
+  - value: 18
+    label: MP-GROUP
+  - value: 19
+    label: AUX
+  - value: 20
+    label: E3
+  - value: 21
+    label: T3
+  - value: 22
+    label: METH
+  - value: 23
+    label: 'NULL'
+  - value: 24
+    label: RPR
+  - value: 25
+    label: EPON
+  - value: 26
+    label: WLAN-ESS
+  - value: 27
+    label: GPON
+  - value: 28
+    label: WLAN-DBSS
+  - value: 29
+    label: WLAN-MESH
+  - value: 30
+    label: VBDIF
+  - value: 31
+    label: NVE
+  - value: 32
+    label: CELLULAR
+  - value: 33
+    label: UBR
+  - value: 34
+    label: UBR-E
+  - value: 35
+    label: HL
+  - value: 1025
+    label: FLEXE-1025
+  - value: 65559
+    label: FLEXE-65559
+  - value: 65635
+    label: FLEXE-65635
+  EnterpriseOpticalModule.vendorName: []
+  EnterprisePhysicalLink.direction:
+  - value: unidirectional
+    label: 单向
+  - value: bidirectional
+    label: 双向
+  EnterprisePhysicalLink.linkStatus:
+  - value: 0
+    label: 正常
+  - value: 1
+    label: 未知
+  - value: 2
+    label: 故障
+  - value: 3
+    label: 故障
+  - value: 4
+    label: 离线
+  - value: 5
+    label: 未管理
+  EnterprisePhysicalLink.linkType:
+  - value: 1
+    label: LLDP发现
+  - value: 2
+    label: SBS发现
+  - value: 3
+    label: MAC发现
+  - value: 4
+    label: CDP发现
+  - value: 5
+    label: IP发现
+  - value: 6
+    label: 由物理链路生成Eth-Trunk链路
+  - value: 7
+    label: CSP发现
+  - value: 8
+    label: 服务器内部发现
+  - value: 9
+    label: 纤缆搜索
+  - value: 10
+    label: FC发现
+  - value: 11
+    label: 规划导入
+  - value: 12
+    label: 空口发现
+  - value: 13
+    label: OMCI发现
+  - value: 99
+    label: 手动创建
+  - value: 100
+    label: 北向导入
+  EnterpriseSlot.unifiedHealthStatus:
+  - value: 0
+    label: 未知
+  - value: 1
+    label: 正常
+  - value: 2
+    label: 故障
+  - value: 3
+    label: 警告
+  - value: 4
+    label: 一般
+  - value: 5
+    label: 严重
+  - value: 6
+    label: 紧急
+  - value: 7
+    label: 错误
+  - value: 8
+    label: 离线
+  - value: 9
+    label: 不一致
+  - value: 10
+    label: 无输入
+  - value: 11
+    label: 不在位
+  EnterpriseSlot.functionType:
+  - value: FAN
+    label: 风扇
+  - value: PWR
+    label: 电源
+  - value: OTHER
+    label: 其他
+  EnterpriseSlot.manufacturer: []
+  EnterpriseSlot.adminstatus:
+  - value: 4
+    label: 正常
+  - value: 11
+    label: 正常
+  - value: 2
+    label: 故障
+  - value: 3
+    label: 故障
+  - value: 12
+    label: 故障
+  - value: 13
+    label: 回环
+  - value: 1
+    label: 未知
+  - value: -1
+    label: 未知
+  FCSwitchDevice.unifiedStatus:
+  - value: '0'
+    label: 正常
+  - value: '1'
+    label: 离线
+  - value: '2'
+    label: 告警
+  - value: '3'
+    label: 离线
+  - value: '4'
+    label: 未上线
+  FCSwitchDevice.manufacturer: []
+  HuaweiStorageDevice.unifiedStatus:
+  - value: '0'
+    label: 正常
+  - value: '1'
+    label: 离线
+  - value: '2'
+    label: 告警
+  - value: '3'
+    label: 离线
+  - value: '4'
+    label: 未上线
+  HuaweiStorageDevice.subClassName:
+  - value: EnterpriseStorage
+    label: 闪存存储设备
+  - value: FusionStorageDevice
+    label: 分布式存储设备
+  - value: SmisStorageDevice
+    label: 联想SISM存储设备
+  - value: HuaweiSmisStorageDevice
+    label: 华为SMIS存储设备
+  - value: SYS_ProtectDevice
+    label: 数据保护一体机、备份集群存储设备
+  - value: DsmStorageDevice
+    label: 移动规范DSM、DFS存储设备
+  - value: HPEStorageDevice
+    label: HPE存储设备
+  - value: VSPStorageDevice
+    label: VSP存储设备
+  - value: ETHSwitchDevice
+    label: 以太交换机
+  - value: FCSwitchDevice
+    label: FC交换机
+  HuaweiStorageDevice.deviceType:
+  - value: storage
+    label: 存储设备
+  - value: fcswitch
+    label: FC交换机
+  HuaweiStorageDevice.manufacturer: []
+  NetworkApRadioKPI.frequency:
+  - value: '1'
+    label: 2.4G
+  - value: '2'
+    label: 5G
+  - value: '3'
+    label: 6G
+  PhysicalServerDisk.unifiedHealthStatus:
+  - value: 0
+    label: 未知
+  - value: 1
+    label: 正常
+  - value: 2
+    label: 故障
+  - value: 3
+    label: 即将故障
+  - value: 4
+    label: 单链路
+  - value: 5
+    label: 亚健康
+  - value: 6
+    label: 擦除中
+  - value: 7
+    label: 擦除校验中
+  - value: 8
+    label: 警告
+  - value: 9
+    label: 一般
+  - value: 10
+    label: 严重
+  - value: 11
+    label: 紧急
+  - value: 12
+    label: 错误
+  PhysicalServerDisk.interfaceType:
+  - value: SPI
+    label: SPI类型
+  - value: PCIe
+    label: PCIe类型
+  - value: AHCI
+    label: AHCI类型
+  - value: UHCI
+    label: UHCI类型
+  - value: SAS
+    label: SAS类型
+  - value: SATA
+    label: SATA类型
+  - value: USB
+    label: USB类型
+  - value: NVMe
+    label: NVMe类型
+  - value: FC
+    label: FC类型
+  - value: iSCSI
+    label: iSCSI类型
+  - value: FCoE
+    label: FCoE类型
+  - value: NVMeOverFabrics
+    label: NVMeOverFabrics类型
+  - value: SMB
+    label: SMB类型
+  - value: NFSv3
+    label: NFSv3类型
+  - value: NFSv4
+    label: NFSv4类型
+  - value: HTTP
+    label: HTTP类型
+  - value: HTTPS
+    label: HTTPS类型
+  - value: FTP
+    label: FTP类型
+  - value: SFTP
+    label: SFTP类型
+  PhysicalServerDisk.mediaType:
+  - value: HDD
+    label: 机械硬盘
+  - value: SSD
+    label: 固态硬盘
+  - value: SMR
+    label: 叠瓦式磁记录
+  PhysicalServerDisk.capacity:
+  - value: -1
+    label: --
+  PhysicalServerDisk.manufacturer: []
+  PhysicalServerFan.unifiedHealthStatus:
+  - value: 0
+    label: 未知
+  - value: 1
+    label: 正常
+  - value: 2
+    label: 故障
+  - value: 3
+    label: 警告
+  - value: 4
+    label: 一般
+  - value: 5
+    label: 严重
+  - value: 6
+    label: 紧急
+  - value: 7
+    label: 错误
+  - value: 8
+    label: 离线
+  PhysicalServerFan.manufacturer: []
+  PhysicalServerMemory.manufacturer: []
+  PhysicalServerMemory.healthStatus:
+  - value: 0
+    label: 正常
+  - value: 1
+    label: 警告
+  - value: 2
+    label: 一般
+  - value: 3
+    label: 严重
+  - value: 4
+    label: 紧急
+  - value: -1
+    label: 错误
+  - value: -2
+    label: 未知
+  PhysicalServerNetworkAdapter.healthState:
+  - value: OK
+    label: 正常
+  - value: Warning
+    label: 警告
+  - value: Critical
+    label: 紧急
+  - value: Unknown
+    label: 未知
+  PhysicalServerOpticalModule.operStatus:
+  - value: OK
+    label: 正常
+  - value: Warning
+    label: 警告
+  - value: Critical
+    label: 紧急
+  - value: Unknown
+    label: 未知
+  PhysicalServerOpticalModule.vendorName: []
+  PhysicalServerPSU.unifiedHealthStatus:
+  - value: 0
+    label: 未知
+  - value: 1
+    label: 正常
+  - value: 2
+    label: 故障
+  - value: 3
+    label: 警告
+  - value: 4
+    label: 一般
+  - value: 5
+    label: 严重
+  - value: 6
+    label: 紧急
+  - value: 7
+    label: 错误
+  - value: 8
+    label: 离线
+  - value: 9
+    label: 不一致
+  - value: 10
+    label: 无输入
+  - value: 11
+    label: 不在位
+  PhysicalServerPSU.redundancyMode:
+  - value: Sharing
+    label: 负载均衡
+  - value: Failover
+    label: 主备模式
+  PhysicalServerPSU.workMode:
+  - value: Active
+    label: 激活电源
+  - value: Backup
+    label: 备电
+  PhysicalServerPSU.manufacturer: []
+  PhysicalServerPort.portType:
+  - value: OpticalPort
+    label: 光口
+  - value: ElectricalPort
+    label: 电口
+  PhysicalServerPort.linkStatus:
+  - value: Up
+    label: LinkUp
+  - value: Down
+    label: LinkDown
+  - value: NoLink
+    label: NoLink
+  - value: Unknown
+    label: 未知
+  PhysicalServerProcessor.frequency:
+  - value: -1
+    label: --
+  PhysicalServerProcessor.manufacturer: []
+  PhysicalServerProcessor.operStatus:
+  - value: 0
+    label: 正常
+  - value: 1
+    label: 警告
+  - value: 2
+    label: 一般
+  - value: 3
+    label: 严重
+  - value: 4
+    label: 紧急
+  - value: -1
+    label: 错误
+  - value: -2
+    label: 未知
+  PhysicalServerProcessor.adminStatus:
+  - value: '0'
+    label: 未知
+  - value: '1'
+    label: 已启用
+  - value: '2'
+    label: 未启用
+  - value: '-1'
+    label: 未知
+  PhysicalServerView.classification:
+  - value: ne.category.server.chassis
+    label: 刀片服务器
+  - value: ne.category.server.rack
+    label: 机架服务器
+  - value: ne.category.server.highdensity
+    label: 高密服务器
+  - value: ne.category.server.kunlun
+    label: 昆仑服务器
+  - value: ne.category.server.taishan
+    label: Taishan服务器
+  - value: ne.category.server.heterogeneous
+    label: 异构服务器
+  - value: ne.category.server.enclosure
+    label: 机柜
+  - value: ne.category.server.litechassisserver
+    label: 轻量型机框服务器
+  - value: ne.category.server.other
+    label: 其他服务器
+  - value: ne.category.server.blade
+    label: 刀片服务器
+  - value: ne.category.server.switch
+    label: 交换板
+  - value: ne.category.server.edge
+    label: 智能小站
+  - value: ne.category.server.subrack
+    label: 天工机框服务器
+  - value: ne.category.server
+    label: 服务器
+  PhysicalServerView.unifiedStatus:
+  - value: '0'
+    label: 正常
+  - value: '1'
+    label: 离线
+  - value: '2'
+    label: 告警
+  - value: '3'
+    label: 离线
+  - value: '4'
+    label: 未上线
+  SYS_BackupPower.backupPowerType:
+  - value: '0'
+    label: BBU
+  SYS_BackupPower.runningStatus:
+  - value: '0'
+    label: 未知
+  - value: '1'
+    label: 正常
+  - value: '2'
+    label: 运行
+  - value: '27'
+    label: 在线
+  - value: '28'
+    label: 离线
+  - value: '48'
+    label: 正在充电
+  - value: '49'
+    label: 充电完成
+  - value: '50'
+    label: 正在放电
+  SYS_BackupPower.healthStatus:
+  - value: '0'
+    label: 未知
+  - value: '1'
+    label: 正常
+  - value: '2'
+    label: 故障
+  - value: '3'
+    label: 即将故障
+  - value: '12'
+    label: 电量不足
+  SYS_BackupPower.remainLifeDays:
+  - value: '-1'
+    label: --
+  SYS_Chassis.unifiedRunningStatus:
+  - value: 0
+    label: 未知
+  - value: 1
+    label: 正常
+  - value: 2
+    label: 运行
+  - value: 3
+    label: 高温休眠
+  - value: 4
+    label: 在线
+  - value: 5
+    label: 离线
+  - value: 6
+    label: 故障
+  SYS_Chassis.logicType:
+  - value: '0'
+    label: 级联框（硬盘框）
+  - value: '1'
+    label: 控制框
+  - value: '2'
+    label: 数据交换机
+  - value: '3'
+    label: 管理交换机
+  - value: '4'
+    label: 管理服务器
+  SYS_Chassis.model:
+  - value: '39'
+    label: 4U 12Gbit/s SAS 75盘位 3.5英寸硬盘框
+  - value: '67'
+    label: 2U SAS 25盘位 2.5英寸硬盘框
+  - value: '69'
+    label: 4U SAS 24盘位 3.5英寸硬盘框
+  - value: '112'
+    label: 4U 四控控制框
+  SYS_Chassis.healthStatus:
+  - value: '0'
+    label: 未知
+  - value: '1'
+    label: 正常
+  - value: '2'
+    label: 故障
+  SYS_Controller.healthStatus:
+  - value: '0'
+    label: 未知
+  - value: '1'
+    label: 正常
+  - value: '2'
+    label: 故障
+  - value: '9'
+    label: 不一致
+  SYS_Controller.runningStatus:
+  - value: '0'
+    label: 未知
+  - value: '1'
+    label: 在线
+  - value: '2'
+    label: 运行
+  - value: '27'
+    label: 在线
+  - value: '28'
+    label: 离线
+  SYS_Controller.role:
+  - value: '0'
+    label: 普通成员
+  - value: '1'
+    label: 集群主
+  - value: '2'
+    label: 集群备
+  SYS_Fan.unifiedHealthStatus:
+  - value: 0
+    label: 未知
+  - value: 1
+    label: 正常
+  - value: 2
+    label: 故障
+  - value: 3
+    label: 警告
+  - value: 4
+    label: 一般
+  - value: 5
+    label: 严重
+  - value: 6
+    label: 紧急
+  - value: 7
+    label: 错误
+  - value: 8
+    label: 离线
+  SYS_Fan.runningStatus:
+  - value: '0'
+    label: 未知
+  - value: '1'
+    label: 正常
+  - value: '2'
+    label: 运行
+  - value: '3'
+    label: 未运行
+  - value: '8'
+    label: 休眠
+  - value: '27'
+    label: 在线
+  - value: '28'
+    label: 离线
+  SYS_Fan.runLevel:
+  - value: '0'
+    label: 低
+  - value: '1'
+    label: 正常
+  - value: '2'
+    label: 高
+  SYS_PowerSupply.unifiedHealthStatus:
+  - value: 0
+    label: 未知
+  - value: 1
+    label: 正常
+  - value: 2
+    label: 故障
+  - value: 3
+    label: 警告
+  - value: 4
+    label: 一般
+  - value: 5
+    label: 严重
+  - value: 6
+    label: 紧急
+  - value: 7
+    label: 错误
+  - value: 8
+    label: 离线
+  - value: 9
+    label: 不一致
+  - value: 10
+    label: 无输入
+  - value: 11
+    label: 不在位
+  SYS_PowerSupply.powerMode:
+  - value: '0'
+    label: 均衡模式
+  - value: '1'
+    label: 主电源模式
+  - value: '2'
+    label: 备用电源模式
+  SYS_PowerSupply.powerType:
+  - value: '0'
+    label: 直流电源
+  - value: '1'
+    label: 交流电源
+  - value: '2'
+    label: 高压直流电源
+  - value: '255'
+    label: --
+  SYS_PowerSupply.runningStatus:
+  - value: '0'
+    label: 未知
+  - value: '1'
+    label: 正常
+  - value: '2'
+    label: 运行
+  - value: '27'
+    label: 在线
+  - value: '28'
+    label: 离线
+  SYS_PowerSupply.manufacturer: []
+  SYS_StorageDisk.unifiedHealthStatus:
+  - value: 0
+    label: 未知
+  - value: 1
+    label: 正常
+  - value: 2
+    label: 故障
+  - value: 3
+    label: 即将故障
+  - value: 4
+    label: 单链路
+  - value: 5
+    label: 亚健康
+  - value: 6
+    label: 擦除中
+  - value: 7
+    label: 擦除校验中
+  - value: 8
+    label: 警告
+  - value: 9
+    label: 一般
+  - value: 10
+    label: 严重
+  - value: 11
+    label: 紧急
+  - value: 12
+    label: 错误
+  SYS_StorageDisk.vendor: []
+  SYS_StorageDisk.devRole:
+  - value: zk_disk
+    label: 元数据盘
+  - value: main_storage
+    label: 存储池主存
+  - value: osd_cache
+    label: 存储池缓存
+  - value: system_disk
+    label: 系统盘
+  - value: no_use
+    label: 未使用
+  SYS_StorageDisk.role:
+  - value: zk_disk
+    label: 元数据盘
+  - value: main_storage
+    label: 存储池主存
+  - value: osd_cache
+    label: 存储池缓存
+  SYS_StorageDisk.logicalType:
+  - value: '1'
+    label: 空闲盘
+  - value: '2'
+    label: 成员盘
+  - value: '3'
+    label: 热备盘
+  - value: '4'
+    label: 缓存盘
+  SYS_StorageDisk.diskType:
+  - value: sas_disk
+    label: SAS盘
+  - value: sata_disk
+    label: SATA盘
+  - value: ssd_card
+    label: SSD卡&NVMe SSD
+  - value: ssd_disk
+    label: SSD盘
+  - value: SSD
+    label: SSD盘
+  - value: SAS
+    label: SAS盘
+  - value: NL_SAS
+    label: NL_SAS盘
+  - value: m2_disk
+    label: M2盘
+  SYS_StoragePort.logicType:
+  - value: '0'
+    label: 主机端口(或业务端口）
+  - value: '1'
+    label: 级联端口
+  - value: '2'
+    label: '管理端口 '
+  - value: '3'
+    label: '内部端口 '
+  - value: '4'
+    label: '维护端口 '
+  - value: '5'
+    label: 管理（或业务混合口)
+  - value: '6'
+    label: 维护(或业务混合口)
+  - value: '13'
+    label: '容器前端端口 '
+  - value: '14'
+    label: '容器后端端口 '
+  SYS_StoragePort.portType:
+  - value: FCoE
+    label: FCoE端口
+  - value: ETH
+    label: 以太网端口
+  - value: RoCE
+    label: RoCE端口
+  - value: SAS
+    label: SAS端口
+  - value: FC
+    label: FC端口
+  SYS_StoragePort.healthStatus:
+  - value: '0'
+    label: 未知
+  - value: '1'
+    label: 正常
+  - value: '2'
+    label: 故障
+  - value: '3'
+    label: 即将故障
+  - value: '7'
+    label: 有误码
+  - value: '10'
+    label: 已连接
+  - value: '11'
+    label: 未连接
+  - value: '9'
+    label: 不一致
+  - value: up
+    label: 健康
+  - value: down
+    label: 故障
+  SYS_StoragePort.runningStatus:
+  - value: '0'
+    label: 未知
+  - value: '1'
+    label: 正常
+  - value: '2'
+    label: 运行
+  - value: '3'
+    label: 未连接
+  - value: '4'
+    label: 不再使用
+  - value: '5'
+    label: 诊断口
+  - value: '10'
+    label: 已连接
+  - value: '11'
+    label: 未连接
+  - value: '33'
+    label: 待恢复
+  - value: up
+    label: 健康
+  - value: down
+    label: 故障
+  SYS_StoragePort.connectStatus:
+  - value: up
+    label: 已连接
+  - value: down
+    label: 未连接
+  T_CURRENT_ALARM.CLEARED:
+  - value: 0
+    label: 未清除
+  - value: 1
+    label: 已清除
+  T_CURRENT_ALARM.CLEARCATEGORY:
+  - value: 1
+    label: 可自动清除
+  - value: 2
+    label: 不可自动清除
+  T_CURRENT_ALARM.ACKED:
+  - value: 0
+    label: 未确认
+  - value: 1
+    label: 已确认
+  T_CURRENT_ALARM.EVENTTYPE:
+  - value: 1
+    label: 通信告警
+  - value: 2
+    label: 设备告警
+  - value: 3
+    label: 处理错误告警
+  - value: 4
+    label: 业务质量告警
+  - value: 5
+    label: 环境告警
+  - value: 6
+    label: 完整性告警
+  - value: 7
+    label: 操作告警
+  - value: 8
+    label: 物理资源告警
+  - value: 9
+    label: 安全告警
+  - value: 10
+    label: 时间域告警
+  - value: 11
+    label: 属性值改变
+  - value: 12
+    label: 对象创建
+  - value: 13
+    label: 对象删除
+  - value: 14
+    label: 关系改变
+  - value: 15
+    label: 状态改变
+  - value: 16
+    label: 路由改变
+  - value: 17
+    label: 保护倒换
+  - value: 18
+    label: 越限
+  - value: 19
+    label: 文件传输状态
+  - value: 20
+    label: 备份状态
+  - value: 21
+    label: 心跳
+  T_CURRENT_ALARM.SEVERITY:
+  - value: 1
+    label: 紧急
+  - value: 2
+    label: 重要
+  - value: 3
+    label: 次要
+  - value: 4
+    label: 提示
+  T_CURRENT_ALARM.CHANGEFLAG:
+  - value: 1
+    label: 新增
+  - value: 2
+    label: 修改
+  - value: 3
+    label: 删除
+  V_DEVICE_ALL.CLASSIFICATION:
+  - value: STORAGE
+    label: 存储设备
+  - value: FW
+    label: 防火墙
+  - value: AR
+    label: 路由器
+  - value: LSW
+    label: 交换机
+  - value: TianGuan
+    label: 天关设备
+  - value: ne.category.tianguan
+    label: 天关设备
+  - value: AC
+    label: WAC
+  - value: AP
+    label: AP
+  - value: ne.category.ap
+    label: AP
+  - value: Collaboration
+    label: 协作设备
+  - value: SERVER
+    label: 服务器
+  - value: ne.category.switch
+    label: 交换机
+  - value: ne.category.ac
+    label: WAC
+  - value: ne.category.router
+    label: 路由器
+  - value: ne.category.firewall
+    label: 防火墙
+  - value: ne.category.fatap
+    label: FatAP
+  - value: ne.category.unknown
+    label: 网络设备
+  - value: ne.category.server.chassis
+    label: 刀片服务器
+  - value: ne.category.server.rack
+    label: 机架服务器
+  - value: ne.category.server.highdensity
+    label: 高密服务器
+  - value: ne.category.server.kunlun
+    label: 昆仑服务器
+  - value: ne.category.server.taishan
+    label: Taishan服务器
+  - value: ne.category.server.heterogeneous
+    label: 异构服务器
+  - value: ne.category.server.enclosure
+    label: 机柜
+  - value: ne.category.server.litechassisserver
+    label: 轻量型机框服务器
+  - value: ne.category.server.other
+    label: 服务器
+  - value: ne.category.server.blade
+    label: 刀片服务器
+  - value: ne.category.server.switch
+    label: 交换板
+  - value: ne.category.server.edge
+    label: 智能小站
+  - value: ne.category.server.subrack
+    label: 天工机框服务器
+  - value: HuaweiStorage
+    label: 存储设备
+  - value: FcSwitch
+    label: FC交换机
+  - value: ThirdPartyStorage
+    label: 三方存储设备
+  - value: ne.category.olt
+    label: OLT
+  - value: ne.category.pon.onu
+    label: ONU
+  - value: ne.category.pon.spl
+    label: GPON
+  - value: WAC
+    label: WAC
+  - value: ne.category.printer
+    label: 打印机
+  - value: ne.category.ups
+    label: UPS
+  - value: ne.category.lb
+    label: LB
+  V_DEVICE_ALL.TOP_LEVEL_FIELD:
+  - value: EntCollaborationElement
+    label: 协作设备
+  - value: HuaweiStorageDevice
+    label: 存储设备
+  - value: PhysicalServer
+    label: 服务器设备
+  - value: EntNetworkElement
+    label: 网络设备
+  - value: EntPonElement
+    label: 光网络设备
+  V_SITE.SITE_TYPE:
+  - value: '1'
+    label: 线上站点：OC_IMASTERCLOUD（跨域 IP+光站点）
+  - value: '2'
+    label: 线上站点：OC_CLOUDCAMPUS
+  - value: '4'
+    label: 线上站点：OC_QIANKUN
+  - value: '8'
+    label: 线上站点：OC_CLOUDOPTIX
+  - value: '16'
+    label: 线上站点：OC_DMEIQ
+  - value: '32'
+    label: 线上站点：OC_IDEAMANAGER
+  - value: '2048'
+    label: 线下站点：OP_NEOSIGHT
+  - value: '4096'
+    label: 线下站点：OP_NCE_CAMPUS
+  - value: '8192'
+    label: 线下站点：OP_IMASTERCLOUDCLIENT
+relations:
+  EntCollaborationElement_T_CURRENT_ALARM: 协作设备和告警的关系
+  EntCollaborationElement_V_TENANT: 协作设备和租户的关系
+  EntNetworkElementView_EnterpriseFrame: 网络设备和网络机框的关系
+  EntNetworkElement_EnterpriseFrame: 网络设备和网络机框的关系
+  EntNetworkElementView_EnterpriseNetworkLTP: 网络设备和网络接口的关系
+  EntNetworkElement_EnterpriseNetworkLTP: 网络设备和网络接口的关系
+  EntNetworkElementView_EnterpriseOpticalModule: 网络设备和网络光模块的关系
+  EntNetworkElement_EnterpriseOpticalModule: 网络设备和网络光模块的关系
+  EntNetworkElementView_EnterprisePhysicalLink_a: 网络设备和物理链路a端的关系
+  EntNetworkElementView_EnterprisePhysicalLink_z: 网络设备和物理链路z端的关系
+  EntNetworkElement_EnterprisePhysicalLink_a: 网络设备和物理链路a端的关系
+  EntNetworkElement_EnterprisePhysicalLink_z: 网络设备和物理链路z端的关系
+  EntNetworkElementView_EnterpriseSlot: 网络设备和网络单板的关系
+  EntNetworkElement_EnterpriseSlot: 网络设备和网络单板的关系
+  EntNetworkElementView_NetworkAPKPI: 网络设备和网络AP设备KPI的关系
+  EntNetworkElement_NetworkAPKPI: 网络设备和网络AP设备KPI的关系
+  EntNetworkElementView_NetworkApRadioKPI: 网络设备和网络AP设备射频KPI的关系
+  EntNetworkElement_NetworkApRadioKPI: 网络设备和网络AP设备射频KPI的关系
+  EntNetworkElementView_NetworkApRadioSsidKPI: 网络设备和网络AP设备射频SSID KPI的关系
+  EntNetworkElement_NetworkApRadioSsidKPI: 网络设备和网络AP设备射频SSID KPI的关系
+  EntNetworkElementView_NetworkDeviceKPI: 网络设备和网络设备KPI的关系
+  EntNetworkElement_NetworkDeviceKPI: 网络设备和网络设备KPI的关系
+  EntNetworkElementView_T_CURRENT_ALARM: 网络设备和告警的关系
+  EntNetworkElement_T_CURRENT_ALARM: 网络设备和告警的关系
+  EntNetworkElementView_V_SITE: 网络设备和站点视图的关系
+  EntNetworkElementView_V_TENANT: 网络设备和租户的关系
+  EntPonElementAssociationEntPonElement: PON设备中ONU与OLT的关联关系，ONU与OLT都是PON设备，通过parentOltResId关联
+  EntPonElementAssociationEnterprisePhysicalLink_a: Pon设备与物理链路关联关系--a端
+  EntPonElementAssociationEnterprisePhysicalLink_z: Pon光设备与物理链路的关联关系--z端
+  EntPonElementAssociationPonDeviceEthernetPortKPI: Pon设备与光设备以太端口KPI统计表关联关系
+  EntPonElementAssociationPonDeviceKPI: Pon光设备与Pon光设备KPI的关联关系
+  EntPonElementAssociationPonDeviceOnuKPI: ONU设备(PON设备的一种)与ONU设备KPI表关联关系
+  EntPonElementAssociationPonDevicePonPortKPI: Pon光设备与光设备PON端口KPI统计表的关联关系
+  EntPonElementAssociationT_CURRENT_ALARM: Pon设备与告警关联关系
+  EntPonElementAssociationV_SITE: Pon设备与站点关联关系
+  EntPonElementAssociation_V_TENANT: Pon设备与租户关联关系
+  EntTerminalElement_EntNetworkElement: 终端设备和网络设备的关系
+  EntTerminalElement_EntNetworkElementView: 终端设备和网络设备的关系
+  EntTerminalElement_EntPonElement: 终端设备和pon设备关系
+  EntTerminalElement_V_SITE: 终端设备和站点的关系
+  EntTerminalElement_V_TENANT: 终端设备和租户的关系
+  EnterpriseFrame_EnterpriseSlot: 网络机框的网络单板的关系
+  EnterpriseFrame_V_TENANT: 网络机框和租户的关系
+  EnterpriseNetworkLTP_EnterpriseOpticalModule: 网络端口和光模块关系
+  EnterpriseNetworkLTP_EnterprisePhysicalLink_a: 网络端口和链路关系，a端
+  EnterpriseNetworkLTP_EnterprisePhysicalLink_z: 网络端口和链路的关系，z端
+  EnterpriseNetworkLTP_NetworkDeviceInterfaceKPI: 网络接口和网络接口KPI的关系
+  EnterpriseNetworkLTP_V_TENANT: 网络接口和租户的关系
+  EnterpriseOpticalModule_V_TENANT: 网络光模块和租户的关系
+  EnterpriseSlot_NetworkDeviceBoardKPI: 网络单板和网络设备单板KPI的关系
+  EnterpriseSlot_V_TENANT: 网络单板和租户的关系
+  FCSwitchDevice_EnterprisePhysicalLink_a: FC交换机和链路的关系，a端
+  FCSwitchDevice_EnterprisePhysicalLink_z: FC交换机和链路的关系,z端
+  FCSwitchDevice_SYS_StoragePort: FC交换机和端口子部件的关系
+  FCSwitchDevice_StorageDeviceKPI: FC交换机和存储设备KPI关系
+  FCSwitchDevice_T_CURRENT_ALARM: FC交换机和告警的关系
+  FCSwitchDevice_V_SITE: FC交换机和站点的关系
+  FCSwitchDevice_V_TENANT: FC交换机和租户的关系
+  HuaweiStorageDevice_EnterprisePhysicalLink_a: 存储设备和链路的关系,a端
+  HuaweiStorageDevice_EnterprisePhysicalLink_z: 存储设备和链路的关系z端
+  HuaweiStorageDeviceAssociationSYS_BackupPower: 华为存储设备和备点设备的关联关系
+  HuaweiStorageDeviceCompositionSYS_Chassis: 华为存储设备和机框的关联关系
+  HuaweiStorageDeviceAssociationSYS_Controller: 华为存储设备和控制器的关联关系
+  HuaweiStorageDeviceAssociationSYS_Fan: 华为存储设备和风扇的关联关系
+  HuaweiStorageDeviceAssociationSYS_PowerSupply: 存储设备和电源的关联关系
+  HuaweiStorageDeviceAssociationSYS_StorageDisk: 华为存储设备和磁盘之间的关联关系
+  HuaweiStorageDeviceAssociationSYS_StoragePort: 存储设备和端口之间的关联关系
+  HuaweiStorageDeviceAssociationStorageDeviceKPI: 存储设备和性能数据的关联关系
+  HuaweiStorageDeviceAggregationT_CURRENT_ALARM: 存储设备和告警的关联关系
+  HuaweiStorageDeviceAssociationV_SITE: 华为存储设备和站点的关联关系
+  HuaweiStorageDeviceAssociation_V_TENANT: 华为存储设备和租户的关联关系
+  PhysicalServerDisk_V_TENANT: 服务器磁盘和租户的关联关系
+  PhysicalServerFan_V_TENANT: 服务器风扇和租户的关联关系
+  PhysicalServerMemory_V_TENANT: 服务器内存和租户的关联关系
+  PhysicalServerNetworkAdapter_V_TENANT: 服务器网卡和租户的关联关系
+  PhysicalServerOpticalModule_V_TENANT: 服务器光模块和租户的关联关系
+  PhysicalServerPSU_V_TENANT: 服务器电源和租户的关联关系
+  PhysicalServerPort_V_TENANT: 服务器端口和租户的关联关系
+  PhysicalServerProcessor_V_TENANT: 服务器处理器和租户的关联关系
+  PhysicalServerView_EnterprisePhysicalLink_a: 服务器设备和物理链路a端之间的关联关系
+  PhysicalServerView_EnterprisePhysicalLink_z: 服务器设备和物理链路z端之间的关联关系
+  PhysicalServerView_PhysicalServerDisk: 服务器设备和其子部件磁盘之间的关联关系
+  PhysicalServerView_PhysicalServerFan: 服务器设备和其子部件风扇之间的关联关系
+  PhysicalServerView_PhysicalServerMemory: 服务器设备和其子部件内存之间的关联关系
+  PhysicalServerView_PhysicalServerNetworkAdapter: 服务器设备和其子部件网卡之间的关联关系
+  PhysicalServerView_PhysicalServerOpticalModule: 服务器设备和子部件光模块之间的关联关系
+  PhysicalServerView_PhysicalServerPSU: 服务器设备和子部件PSU之间的关联关系
+  PhysicalServerView_PhysicalServerPort: 服务器设备和子部件端口之间的关联关系
+  PhysicalServerView_PhysicalServerProcessor: 服务器设备和子部件处理器之间的关联关系
+  PhysicalServerView_ServerDeviceKPI: 服务器设备和服务器设备KPI关系
+  PhysicalServerView_T_CURRENT_ALARM: 服务器和告警信息的关联关系
+  PhysicalServerView_V_SITE: 服务器设备与站点的关联关系
+  PhysicalServerView_V_TENANT: 服务器设备和租户的关联关系
+  SYS_BackupPowerAssociation_V_TENANT: 备用电源和租户的关联关系
+  SYS_ChassisAssociation_V_TENANT: 机框和租户的关联关系
+  SYS_ControllerAssociation_V_TENANT: 控制器和租户之间的关联关系
+  SYS_FanAssociation_V_TENANT: 风扇和租户的关联关系
+  SYS_PowerSupplyAssociation_V_TENANT: 电源和租户的关联关系
+  SYS_StorageDisk_StorageHardDriveKPI: 存储设备硬盘和硬盘KPI的关系
+  SYS_StorageDiskAssociation_V_TENANT: 硬盘和租户的关联关系
+  SYS_StoragePortAssociation_V_TENANT: 端口和租户的关联关系
+  V_SITE_T_CURRENT_ALARM: 站点和告警的关系
+  V_TENANT_PhysicalLink: 租户和链路的关系
+  V_TENANT_T_CURRENT_ALARM: 租户和告警的关系
+  V_TENANT_V_SITE: 租户和站点关系
