@@ -15,7 +15,8 @@ const { openModel } = await import(adapterUrl);
 const module = new WebAssembly.Module(readFileSync(artifact));
 const sections = WebAssembly.Module.customSections(module, 'telora.build.information');
 assert.equal(sections.length, 1);
-const knowledge = JSON.parse(new TextDecoder().decode(sections[0])).entries['ontology.knowledge'];
+const { entries } = JSON.parse(new TextDecoder().decode(sections[0]));
+const knowledge = entries['ontology.knowledge'];
 assert.ok(knowledge, 'single artifact must publish knowledge');
 const { graph } = new Function('data', knowledge.program)(knowledge.data);
 const datasets = new Set(graph.facts.filter(f => f.key.startsWith('datasets/')).map(f => f.key.slice(9)));
@@ -26,7 +27,22 @@ let closed = false;
 try {
   assert.deepEqual(datasets, new Set(generation.datasets.map(d => d.id)));
   assert.deepEqual(new Set(host.contract.datasets.map(d => d.id)), datasets);
-  assert.deepEqual(new Set(host.contract.relations.map(r => r.id)), new Set(graph.relations.map(r => r.value.relation)));
+  // 知识图保留原始关系，查询契约还为两端的虚拟子集发布继承关系。
+  const subsets = entries['ontology.virtual_subdatasets'];
+  const endpoints = id => [id, ...subsets.filter(s => s.parent === id).map(s => s.dataset)];
+  const expectedRelations = new Map();
+  for (const { value: edge } of graph.relations) {
+    const left = decodeURIComponent(edge.from_dataset.slice('datasets/'.length));
+    const right = decodeURIComponent(edge.to_dataset.slice('datasets/'.length));
+    for (const from of endpoints(left)) {
+      for (const to of endpoints(right)) {
+        const id = from === left && to === right ? edge.relation : `${edge.relation}@${from}@${to}`;
+        expectedRelations.set(id, [from, to]);
+      }
+    }
+  }
+  assert.equal(host.contract.relations.length, expectedRelations.size);
+  assert.deepEqual(new Map(host.contract.relations.map(r => [r.id, [r.from, r.to]])), expectedRelations);
   assert.ok(host.contract.codec_module.includes('createCodecs'));
   assert.ok(host.model.types['ic::AlarmSeverity']);
   assert.ok(host.model.types['ic::DeviceClass']);
@@ -82,7 +98,7 @@ try {
     assert.equal(result.element.fields.n.name, 'Int');
     plans++;
   }
-  const id = device.members.device_id;
+  const id = device.members.id;
   assert.ok(id);
   const type = id.type.kind === 'option' ? id.type.inner : id.type;
   const plan = transform(device, id, left => ({ kind: 'binary', op: '==', left, right: { kind: 'parameter', index: 0, type } }));
@@ -175,7 +191,7 @@ try {
     { id: 's2', name: 'Host-02', ip: '10.0.1.2', kind: 'Server', class: null },
   ]);
   assert.equal(host.stats.requests, requests, 'execution must not call the model');
-  console.log(`Passed: one artifact, ${datasets.size} knowledge datasets, ${graph.relations.length} canonical relations, codecs, ${plans} typed plans, receipts and execution after closing model`);
+  console.log(`Passed: one artifact, ${datasets.size} knowledge datasets, ${graph.relations.length} canonical relations, ${expectedRelations.size - graph.relations.length} inherited relations, codecs, ${plans} typed plans, receipts and execution after closing model`);
 } finally {
   database.close();
   if (!closed) await host.close();

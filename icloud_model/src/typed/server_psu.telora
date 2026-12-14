@@ -20,6 +20,7 @@ type ServerPsuById = struct(ComponentId);
 @r::sources("psu_parent_server", ["source_PhysicalServer_PhysicalServerPSU"])
 @r::sources("psu_belongs_to_tenant", ["source_PhysicalServerPSU_X_TENANT_VIEW"])
 @domain::dataset("server_psu", "PhysicalServerPSU", ["id"])
+@edsl::dataset_description("服务器电源", "物理服务器电源模块（PSU）台账。故障是健康异常的一种。未知和正常不计入异常。")
 @domain::relations(relations)
 @v::computed(
     "redundancy_mode",
@@ -65,6 +66,8 @@ type PhysicalServerPSU = struct {
     @g::search("server_psu_manufacturer")
     manufacturer: Option(String),
     @m::column("unifiedHealthStatus")
+    @edsl::dimension_description("unified_health_status", "服务器电源健康状态", "服务器电源健康状态。异常包括故障、警告和离线等，未知和正常除外。离线和警告不属于故障。")
+    @edsl::dimension_description("server_psu_health", "服务器电源健康分档", "正常、故障或错误、其他三档。其他包含未知、离线和警告。")
     @g::filterable("unified_health_status")
     unified_status: Option(health::PowerAndSlotHealthStatus),
     @m::column("name")

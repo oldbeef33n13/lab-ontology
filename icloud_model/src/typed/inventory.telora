@@ -41,7 +41,7 @@ type DeviceStatus = enum {
 
 @edsl::reference("id", ["id"])
 @domain::subject("Device", "id")
-@g::dimensions(["unified_status", "device_class", "device_manufacturer"])
+@g::dimensions(["unified_status", "device_class", "manufacturer"])
 @r::sources("network_device_belongs_to_tenant", ["source_EntNetworkElement_X_TENANT_VIEW"])
 @domain::dataset("network_device", "EntNetworkElementView", ["id"])
 @v::computed_domain(device_class_domain, "device_class", "classification", DeviceClass::Unknown)
@@ -56,7 +56,7 @@ type IEntNetworkElement = struct {
     @g::filterable("unified_status")
     @edsl::dimension_alias("unified_status", "设备状态")
     unified_status: Option(DeviceStatus),
-    @g::filterable("device_id")
+    @g::filterable("id")
     id: NetworkDeviceById,
     @m::column("tenantId")
     @g::filterable("device_tenant_id")
@@ -82,7 +82,7 @@ type IEntNetworkElement = struct {
     @edsl::localized_dimension("device_ip_address_ipv4", "zh-CN", "网络设备台账 IP（IPv4）", "设备台账登记的网络设备 IP 地址。")
     ip_address: Option(String),
     @edsl::field_role(edsl::FieldRole::Classification)
-    @g::search("device_manufacturer")
+    @g::search("manufacturer")
     manufacturer: Option(String),
     @m::column("location")
     @g::search_field
@@ -91,6 +91,7 @@ type IEntNetworkElement = struct {
     @g::exact_field
     type_id: String,
     @m::column("version")
+    @edsl::dimension_description("version", "设备软件版本", "设备主软件版本号。与网元操作系统版本和补丁版本相互独立。")
     @g::search_field
     version: Option(String),
     @m::column("timeZone")
@@ -114,9 +115,11 @@ type IEntNetworkElement = struct {
     @g::filterable("network_device_parent_id")
     raw_ref_parent_ne: Option(domain::Reference(NetworkDeviceById)),
     @m::column("neOsVersion")
+    @edsl::dimension_description("ne_os_version", "网元 OS 软件版本", "网元操作系统版本，可与设备主软件版本不同。")
     @g::search_field
     ne_os_version: Option(String),
     @m::column("nePatchVersion")
+    @edsl::dimension_description("ne_patch_version", "补丁版本", "设备补丁版本号，用于补丁或 SPH 类版本查询，与主软件版本（version）和网元 OS 版本独立。")
     @g::search_field
     ne_patch_version: Option(String),
 };
@@ -134,6 +137,7 @@ type XTenantView = struct {
     id: TenantById,
     @m::column("TENANT_NAME")
     @g::search("tenant_name")
+    @edsl::dimension_description("tenant_name", "租户名称", "台账登记的客户全名。指定全名用等值匹配，关键字检索用包含匹配。租户身份以租户 ID 为准。")
     @edsl::field_role(edsl::FieldRole::Appellation)
     name: Option(String),
 };

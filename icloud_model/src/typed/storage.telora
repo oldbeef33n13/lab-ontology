@@ -34,9 +34,10 @@ type HuaweiStorageDevice = struct {
     @g::exact("mac")
     raw_mac: Option(String),
     @m::column("neOsVersion")
+    @edsl::dimension_description("ne_os_version", "网元 OS 软件版本", "网元操作系统版本，可与设备主软件版本不同。")
     @g::exact_field
     ne_os_version: Option(String),
-    @g::filterable("storage_device_id")
+    @g::filterable("id")
     id: StorageById,
     @edsl::field_role(edsl::FieldRole::Appellation)
     @g::search_field
@@ -73,6 +74,7 @@ type HuaweiStorageDevice = struct {
     @g::search_field
     belong_series: Option(String),
     @m::column("hotPatchVersion")
+    @edsl::dimension_description("hot_patch_version", "热补丁版本", "设备热补丁版本号，用于热补丁查询，与主软件版本（version）和网元 OS 版本独立。")
     @g::search_field
     hot_patch_version: Option(String),
     @m::column("deviceType")
@@ -91,7 +93,7 @@ type HuaweiStorageDevice = struct {
     @m::column("manufacturer")
     @g::search("manufacturer")
     @edsl::field_role(edsl::FieldRole::Classification)
-    raw_manufacturer: Option(String),
+    manufacturer: Option(String),
     @m::column("sn")
     @g::search_field
     sn: Option(String),
@@ -111,6 +113,7 @@ type HuaweiStorageDevice = struct {
     @edsl::localized_dimension("ip_address_ipv4", "zh-CN", "存储设备台账 IP（IPv4）", "设备台账登记的存储设备 IP 地址。")
     raw_ip_address: Option(String),
     @m::column("version")
+    @edsl::dimension_description("version", "设备软件版本", "设备主软件版本号。与网元操作系统版本和补丁版本相互独立。")
     @g::search_field
     version: Option(String),
 };

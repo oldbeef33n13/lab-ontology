@@ -20,6 +20,7 @@ type NetworkSlotByNativeId = struct(String);
 @domain::subject("NetworkSlot", "id")
 @g::dimensions(["unified_health_status", "admin_status", "function_type"])
 @domain::dataset("network_slot", "EnterpriseSlot", ["id"])
+@edsl::dataset_description("网络设备插槽", "网络设备插槽台账（含板卡、风扇、电源）。功能类型区分板卡、风扇和电源。仅凭插槽存在 CPU 采样无法判定为板卡。故障是健康异常的一种。未知和正常不计入异常。")
 @domain::relations(relations)
 type IEnterpriseSlot = struct {
     @m::column("productModel")
@@ -69,6 +70,7 @@ type IEnterpriseSlot = struct {
     @g::filterable("ref_parent_ne")
     raw_ref_parent_ne: Option(domain::Reference(i::NetworkDeviceById)),
     @m::column("unifiedHealthStatus")
+    @edsl::dimension_description("unified_health_status", "插槽健康状态", "网络设备插槽健康状态。异常包括故障、警告和离线等，未知和正常除外。离线和警告不属于故障。")
     @g::filterable("unified_health_status")
     unified_status: Option(health::PowerAndSlotHealthStatus),
     @m::column("adminstatus")
@@ -172,3 +174,28 @@ pub use self::{relations};
 pub use self::{IEnterpriseSlot, NetworkSlotById, NetworkSlotByNativeId};
 
 pub use self::{NetworkSlotOperstatus, NetworkSlotAdminstatus, NetworkSlotFunctionType, SlotCardKind};
+
+@domain::subject("NetworkSlot", "id")
+@domain::dataset("network_fan", "EnterpriseSlot", ["id"])
+@edsl::dataset_description("网络设备风扇", "功能类型为风扇的插槽。")
+type NetworkFan = struct {
+    @g::filterable("slot_id")
+    id: NetworkSlotById,
+    @m::column("functionType")
+    @g::filterable("function_type")
+    @domain::scope_equal(NetworkSlotFunctionType::Fan)
+    function_type: Option(NetworkSlotFunctionType)
+};
+
+@domain::subject("NetworkSlot", "id")
+@domain::dataset("network_power", "EnterpriseSlot", ["id"])
+@edsl::dataset_description("网络设备电源", "功能类型为电源的插槽。")
+type NetworkPower = struct {
+    @g::filterable("slot_id")
+    id: NetworkSlotById,
+    @m::column("functionType")
+    @g::filterable("function_type")
+    @domain::scope_equal(NetworkSlotFunctionType::Pwr)
+    function_type: Option(NetworkSlotFunctionType)
+};
+pub use self::{NetworkFan, NetworkPower};

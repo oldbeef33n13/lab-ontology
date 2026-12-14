@@ -13,8 +13,8 @@ type PonId = struct(String);
 type PonElementById = struct(PonId);
 
 @domain::subject("PonElement", "id")
-@g::dimensions(["unified_status", "pon_class", "admin_state"])
-@edsl::dataset_description("PON 资源台账", "光接入资源包含 OLT、ONU 及无源分光器。受管设备集合 ic::DeviceBase::ALL 仅收录其中的 OLT 与 ONU。")
+@g::dimensions(["manufacturer", "unified_status", "pon_class", "admin_state"])
+@edsl::dataset_description("PON 资源台账", "光接入资源包含 OLT、ONU 及无源分光器。ic::DeviceBase::ALL 包含全部光接入资源。受管设备集合 ic::DeviceBase::MANAGED 仅收录其中的 OLT 与 ONU。")
 @domain::dataset("pon_device", "EntPonElement", ["id"])
 @domain::relations(relations)
 @domain::alternatives(alternatives)
@@ -32,12 +32,13 @@ type IEntPonElement = struct {
     @m::column("createTime")
     @g::filterable_field_view("pon_create_ms_time", s::EpochMillis.type, "pon_create_ms")
     create_time: Option(s::EpochMillis),
-    @g::filterable("pon_id")
+    @g::filterable("id")
     id: PonElementById,
     @g::search("pon_name")
     @edsl::field_role(edsl::FieldRole::Appellation)
     name: String,
     @m::column("version")
+    @edsl::dimension_description("version", "设备软件版本", "设备主软件版本号。与网元操作系统版本和补丁版本相互独立。")
     @g::search_field
     version: Option(String),
     @m::column("ipAddress")
@@ -55,7 +56,7 @@ type IEntPonElement = struct {
     sn: Option(String),
     @m::column("manufacturer")
     @g::search("manufacturer")
-    raw_manufacturer: Option(String),
+    manufacturer: Option(String),
     @m::column("manufactureDate")
     @g::field_view(
         g::dimension_group("pon_device__manufactureDate_time", s::Date.type, True, g::time_filters),
@@ -80,9 +81,11 @@ type IEntPonElement = struct {
     @g::search("remark")
     raw_remark: Option(String),
     @m::column("nePatchVersion")
+    @edsl::dimension_description("ne_patch_version", "补丁版本", "设备补丁版本号，用于补丁或 SPH 类版本查询，与主软件版本（version）和网元 OS 版本独立。")
     @g::search_field
     ne_patch_version: Option(String),
     @m::column("neOsVersion")
+    @edsl::dimension_description("ne_os_version", "网元 OS 软件版本", "网元操作系统版本，可与设备主软件版本不同。")
     @g::search_field
     ne_os_version: Option(String),
     @m::column("parentOltResId")
@@ -105,7 +108,7 @@ type PonClass = enum {
     @ev::rename("ne.category.pon.onu")
     Onu,
 
-    @ev::description("GPON", "")
+    @ev::description("分光器", "无源分光器")
     @ev::rename("ne.category.pon.spl")
     Spl,
     @ev::rename("ne.category.olt")

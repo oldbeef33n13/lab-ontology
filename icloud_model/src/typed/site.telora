@@ -26,6 +26,7 @@ type SiteType = enum {
     @ev::alias("8192")
     Offline,
 };
+@edsl::dataset_description("站点", "站点的线上、线下分类由 site_type 表示，使用 SiteType 的 Online、Offline 取值。")
 @domain::subject("Site", "site_id")
 @g::dimensions(["site_type"])
 @r::sources("site_belongs_to_tenant", ["source_X_TENANT_VIEW_X_SITE_VIEW"])
@@ -40,9 +41,11 @@ type XSiteView = struct {
     @m::column("NAME")
     @g::search_field
     @edsl::field_role(edsl::FieldRole::Appellation)
+    @edsl::dimension_description("site_name", "站点名称", "台账登记的完整站点名。按指定全名查站点用等值匹配，按名称片段检索用包含匹配。名称可能重复，身份以站点 ID 为准。")
     site_name: Option(String),
     @m::column("SITE_TYPE")
     @g::filterable("site_type")
+    @edsl::dimension_description("site_type", "站点类型", "线上站点（Online）和线下站点（Offline）是站点的分类，与设备运行状态独立。")
     site_type: Option(SiteType),
     @m::column("TENANT_ID")
     tenant_id: Option(domain::Reference(i::TenantById)),

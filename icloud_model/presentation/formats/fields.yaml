@@ -1798,6 +1798,8 @@ PhysicalServerView.serviceStartTime:
   valueFormat:
     type: time
     format: YYYY-MM-DD HH:mm:ss
+  timeEncoding: EpochMillis
+  timeSemantics: Utc
 PhysicalServerView.serviceDuration:
   storage: integer
   role: dimension

@@ -18,6 +18,7 @@ type StoragePowerSupplyById = struct(ComponentId);
 @domain::subject("StoragePowerSupply", "raw_id")
 @g::dimensions(["unified_health_status", "power_mode", "power_type", "running_status", "board_type_raw"])
 @domain::dataset("source_SYS_PowerSupply", "SYS_PowerSupply", ["raw_id"])
+@edsl::dataset_description("存储电源", "存储设备电源模块台账。故障是健康异常的一种。未知和正常不计入异常。运行离线与健康状态独立。")
 @domain::relations(relations)
 @v::computed(
     "board_type",
@@ -87,9 +88,11 @@ type SysPowerSupply = struct {
     @g::filterable("power_type")
     power_type: Option(StoragePowerSupplyPowerType),
     @m::column("runningStatus")
+    @edsl::dimension_description("running_status", "存储电源运行状态", "存储电源是否在运行，运行离线与健康状态独立。")
     @g::filterable("running_status")
     running_status: Option(StoragePowerSupplyRunningStatus),
     @m::column("unifiedHealthStatus")
+    @edsl::dimension_description("unified_health_status", "存储电源健康状态", "存储电源健康状态。异常包括故障、警告和离线等，未知和正常除外。离线和警告不属于故障。")
     @g::filterable("unified_health_status")
     unified_status: Option(health::PowerAndSlotHealthStatus),
     @m::column("manufacturer")

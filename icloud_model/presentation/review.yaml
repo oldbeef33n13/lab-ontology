@@ -173,7 +173,6 @@ issues:
   - FusionCubeHostKPI.ts
   - FusionCubeVmKPI.ts
   - LinkOnlineKPI.ts
-  - PhysicalServerView.serviceStartTime
   - TBL_DEVICE_EOX_RESULT.EOX_TIME
   - TBL_DEVICE_EOX_RESULT.UPDATE_TIME
   timeFormatConflict:
@@ -403,15 +402,43 @@ issues:
     source: SYS_StorageDisk.id
   noLineage:
   - ic::CURRENT_ALARM::main_device_id
+  - ic::NETWORK_FAN::admin_status
+  - ic::NETWORK_FAN::frame_native_id
+  - ic::NETWORK_FAN::hard_version
+  - ic::NETWORK_FAN::manufacturer
+  - ic::NETWORK_FAN::native_id
+  - ic::NETWORK_FAN::product_model
+  - ic::NETWORK_FAN::product_name
+  - ic::NETWORK_FAN::project_id
+  - ic::NETWORK_FAN::ref_parent_ne
+  - ic::NETWORK_FAN::slot_is_daughter_card
+  - ic::NETWORK_FAN::slot_name
+  - ic::NETWORK_FAN::sn
+  - ic::NETWORK_FAN::soft_version
+  - ic::NETWORK_FAN::tenant_id
+  - ic::NETWORK_FAN::unified_health_status
+  - ic::NETWORK_POWER_SUPPLY::admin_status
+  - ic::NETWORK_POWER_SUPPLY::frame_native_id
+  - ic::NETWORK_POWER_SUPPLY::hard_version
+  - ic::NETWORK_POWER_SUPPLY::manufacturer
+  - ic::NETWORK_POWER_SUPPLY::native_id
+  - ic::NETWORK_POWER_SUPPLY::product_model
+  - ic::NETWORK_POWER_SUPPLY::product_name
+  - ic::NETWORK_POWER_SUPPLY::project_id
+  - ic::NETWORK_POWER_SUPPLY::ref_parent_ne
+  - ic::NETWORK_POWER_SUPPLY::slot_is_daughter_card
+  - ic::NETWORK_POWER_SUPPLY::slot_name
+  - ic::NETWORK_POWER_SUPPLY::sn
+  - ic::NETWORK_POWER_SUPPLY::soft_version
+  - ic::NETWORK_POWER_SUPPLY::tenant_id
+  - ic::NETWORK_POWER_SUPPLY::unified_health_status
   - ic::PON_OLT::pon_alias
   - ic::PON_OLT::pon_class
   - ic::PON_OLT::pon_create_ms
-  - ic::PON_OLT::pon_id
   - ic::PON_OLT::pon_name
   - ic::PON_ONU::pon_alias
   - ic::PON_ONU::pon_class
   - ic::PON_ONU::pon_create_ms
-  - ic::PON_ONU::pon_id
   - ic::PON_ONU::pon_name
   - ic::SERVER_FAN::server_fan_health
   - ic::SERVER_MEMORY::server_memory_health

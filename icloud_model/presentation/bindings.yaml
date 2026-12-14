@@ -12,6 +12,8 @@ datasets:
   ic::STORAGE_DEVICE: HuaweiStorageDevice
   ic::NETWORK_FRAME: EnterpriseFrame
   ic::NETWORK_SLOT: EnterpriseSlot
+  ic::NETWORK_FAN: EnterpriseSlot
+  ic::NETWORK_POWER_SUPPLY: EnterpriseSlot
   ic::PON_DEVICE: EntPonElement
   ic::PON_ONU: EntPonElement
   ic::PON_OLT: EntPonElement
@@ -55,7 +57,7 @@ members:
   ic::NETWORK_DEVICE::device_create_ms:
     source: EntNetworkElementView.createTime
     labelOrigin: metadata
-  ic::NETWORK_DEVICE::device_id:
+  ic::NETWORK_DEVICE::id:
     source: EntNetworkElementView.id
     labelOrigin: metadata
   ic::NETWORK_DEVICE::device_ip_address:
@@ -64,7 +66,7 @@ members:
   ic::NETWORK_DEVICE::device_mac:
     source: EntNetworkElementView.mac
     labelOrigin: metadata
-  ic::NETWORK_DEVICE::device_manufacturer:
+  ic::NETWORK_DEVICE::manufacturer:
     source: EntNetworkElementView.manufacturer
     labelOrigin: metadata
   ic::NETWORK_DEVICE::device_name:
@@ -268,7 +270,7 @@ members:
   ic::SERVER_DEVICE::ip_address:
     source: PhysicalServerView.ipAddress
     labelOrigin: metadata
-  ic::SERVER_DEVICE::server_manufacturer:
+  ic::SERVER_DEVICE::manufacturer:
     source: PhysicalServerView.manufacturer
     labelOrigin: metadata
   ic::SERVER_DEVICE::name:
@@ -466,7 +468,7 @@ members:
   ic::SERVER_MEMORY::health_status:
     source: PhysicalServerMemory.healthStatus
     labelOrigin: metadata
-  ic::STORAGE_DEVICE::storage_device_id:
+  ic::STORAGE_DEVICE::id:
     source: HuaweiStorageDevice.id
     labelOrigin: metadata
   ic::STORAGE_DEVICE::name:
@@ -619,13 +621,25 @@ members:
   ic::NETWORK_SLOT::unified_health_status:
     source: EnterpriseSlot.unifiedHealthStatus
     labelOrigin: metadata
+  ic::NETWORK_FAN::slot_id:
+    source: EnterpriseSlot.id
+    labelOrigin: metadata
+  ic::NETWORK_FAN::function_type:
+    source: EnterpriseSlot.functionType
+    labelOrigin: metadata
+  ic::NETWORK_POWER_SUPPLY::slot_id:
+    source: EnterpriseSlot.id
+    labelOrigin: metadata
+  ic::NETWORK_POWER_SUPPLY::function_type:
+    source: EnterpriseSlot.functionType
+    labelOrigin: metadata
   ic::PON_DEVICE::pon_alias:
     source: EntPonElement.alias
     labelOrigin: metadata
   ic::PON_DEVICE::pon_create_ms:
     source: EntPonElement.createTime
     labelOrigin: metadata
-  ic::PON_DEVICE::pon_id:
+  ic::PON_DEVICE::id:
     source: EntPonElement.id
     labelOrigin: metadata
   ic::PON_DEVICE::pon_name:
@@ -685,7 +699,7 @@ members:
   ic::PON_DEVICE::unified_status:
     source: EntPonElement.unifiedStatus
     labelOrigin: metadata
-  ic::PON_ONU::pon_onu_id:
+  ic::PON_ONU::id:
     source: EntPonElement.id
     labelOrigin: metadata
   ic::PON_ONU::pon_onu_name:
@@ -751,7 +765,7 @@ members:
   ic::PON_ONU::unified_status:
     source: EntPonElement.unifiedStatus
     labelOrigin: metadata
-  ic::PON_OLT::pon_olt_id:
+  ic::PON_OLT::id:
     source: EntPonElement.id
     labelOrigin: metadata
   ic::PON_OLT::pon_olt_name:

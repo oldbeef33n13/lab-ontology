@@ -3,6 +3,7 @@ use std::codec as codec;
 use std::value::{Value};
 
 pub type AbstractDatasetUnionMember = struct {
+    traits: Array((String, String)),
     dataset: String,
     fields: Array((String, String)),
     constants: Array((String, String))
@@ -18,8 +19,9 @@ pub type AbstractDatasetUnionRelation = struct {
 };
 pub type AbstractDatasetUnion = struct {
     id: String,
-    all: String,
+    all: Option(String),
     rowType: String,
+    identityKeys: Array(String),
     description: String,
     names: Array(String),
     datasets: Array(String),
