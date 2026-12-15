@@ -1,0 +1,207 @@
+{
+  "requestContract": {
+    "id": "loss_share",
+    "version": "1",
+    "terms": {
+      "subject": [
+        "虚机",
+        "虚拟机",
+        "VM"
+      ],
+      "metric": [
+        "CPU",
+        "cpu"
+      ],
+      "witness": [
+        "丢包率",
+        "丢包比例"
+      ],
+      "share": [
+        "占比",
+        "比例"
+      ],
+      "grain": [
+        "集群"
+      ],
+      "day": [
+        "逐日",
+        "每天",
+        "按天",
+        "每日",
+        "按日",
+        "日期"
+      ],
+      "week": [
+        "最近七个完整日",
+        "最近7个完整日",
+        "最近七天",
+        "最近7天",
+        "近七天",
+        "近7天"
+      ],
+      "primary": [
+        "CPU日均超过80%",
+        "CPU日均利用率超过80%",
+        "CPU日均>80%",
+        "CPU日均高于80%",
+        "CPU日均超80%",
+        "CPU日平均超过80%"
+      ],
+      "secondary": [
+        "丢包率超过1%",
+        "丢包率>1%",
+        "丢包率高于1%",
+        "丢包率超1%"
+      ],
+      "members": [
+        "参与者",
+        "参与主体"
+      ],
+      "average": [
+        "日均",
+        "日平均",
+        "每日平均"
+      ]
+    },
+    "allOf": [
+      "subject",
+      "metric",
+      "witness",
+      "share"
+    ],
+    "slots": {
+      "grain": {
+        "choices": [
+          "grain"
+        ],
+        "required": true,
+        "question": "请确认分组范围。"
+      },
+      "day": {
+        "choices": [
+          "day"
+        ],
+        "required": true,
+        "question": "请确认是否逐日统计。"
+      },
+      "week": {
+        "choices": [
+          "week"
+        ],
+        "required": true,
+        "question": "请确认是否使用最近七个完整 UTC 日。"
+      },
+      "primary": {
+        "choices": [
+          "primary"
+        ],
+        "required": true,
+        "question": "请确认 CPU 日均是否严格超过 80%。"
+      },
+      "secondary": {
+        "choices": [
+          "secondary"
+        ],
+        "required": true,
+        "question": "请确认是否存在网卡日丢包率超过 1%。"
+      },
+      "average": {
+        "choices": [
+          "average"
+        ],
+        "required": true,
+        "question": "请确认 CPU 使用日均值。"
+      }
+    },
+    "block": [
+      "或者",
+      "或有",
+      "低于",
+      "至少80%",
+      "当前归属",
+      "分母为全部",
+      "忽略未知",
+      "按当前",
+      "不含未知",
+      "或存在",
+      "取最大",
+      "全部虚机为分母",
+      "当前集群",
+      "北京时间",
+      "大于等于"
+    ],
+    "skip": [
+      "健康评分",
+      "迁移前后"
+    ],
+    "conflict": "当前组合要求两条件同时满足，按采样时归属，有效 CPU 为分母，缺证据单列。请重新确认。",
+    "retry": [
+      "继续",
+      "确认",
+      "重试"
+    ],
+    "prefixes": [
+      "按",
+      "改为",
+      "选择"
+    ],
+    "actions": [
+      "点击",
+      "下钻",
+      "明细"
+    ],
+    "roles": [
+      "members"
+    ],
+    "output": {
+      "goals": [
+        "joint"
+      ]
+    }
+  },
+  "evidenceBinding": {
+    "group": [
+      "cluster_id",
+      "day"
+    ],
+    "subject": "vm_id",
+    "members": "evidence",
+    "base": "cpu_day",
+    "witness": "loss_vm",
+    "seconds": 604800,
+    "measures": [
+      {
+        "port": "cpu_day",
+        "operator": "mean",
+        "above": 80,
+        "stream": "location",
+        "joins": [
+          "interval readings → history",
+          "one history → hosts"
+        ],
+        "fields": [
+          "cpu"
+        ]
+      },
+      {
+        "port": "nic_day",
+        "operator": "ratioOfSums",
+        "above": 0.01,
+        "stream": "net",
+        "joins": [
+          "one packets → nics",
+          "interval nics → history",
+          "one history → hosts"
+        ],
+        "fields": [
+          "drops",
+          "attempts"
+        ]
+      }
+    ],
+    "measureFields": [
+      "cpu",
+      "peak"
+    ]
+  }
+}

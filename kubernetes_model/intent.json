@@ -1,0 +1,210 @@
+{
+  "requestContract": {
+    "id": "restart_share",
+    "version": "1",
+    "terms": {
+      "subject": [
+        "Pod",
+        "pod"
+      ],
+      "metric": [
+        "CPU",
+        "cpu"
+      ],
+      "witness": [
+        "重启"
+      ],
+      "share": [
+        "占比",
+        "比例"
+      ],
+      "grain": [
+        "命名空间"
+      ],
+      "day": [
+        "逐日",
+        "每天",
+        "按天",
+        "每日",
+        "按日",
+        "日期"
+      ],
+      "week": [
+        "最近七个完整日",
+        "最近7个完整日",
+        "最近七天",
+        "最近7天",
+        "近七天",
+        "近7天"
+      ],
+      "primary": [
+        "超过80%",
+        ">80%",
+        "高于80%",
+        "超80%"
+      ],
+      "secondary": [
+        "存在重启",
+        "有重启",
+        "发生重启"
+      ],
+      "members": [
+        "参与者",
+        "参与主体"
+      ],
+      "cluster": [
+        "集群"
+      ],
+      "average": [
+        "日均",
+        "日平均",
+        "每日平均"
+      ]
+    },
+    "allOf": [
+      "subject",
+      "metric",
+      "witness",
+      "share"
+    ],
+    "slots": {
+      "grain": {
+        "choices": [
+          "grain"
+        ],
+        "required": true,
+        "question": "请确认分组范围。"
+      },
+      "day": {
+        "choices": [
+          "day"
+        ],
+        "required": true,
+        "question": "请确认是否逐日统计。"
+      },
+      "week": {
+        "choices": [
+          "week"
+        ],
+        "required": true,
+        "question": "请确认是否使用最近七个完整 UTC 日。"
+      },
+      "primary": {
+        "choices": [
+          "primary"
+        ],
+        "required": true,
+        "question": "请确认 CPU 日均是否严格超过 80%。"
+      },
+      "secondary": {
+        "choices": [
+          "secondary"
+        ],
+        "required": true,
+        "question": "请确认重启条件。"
+      },
+      "cluster": {
+        "choices": [
+          "cluster"
+        ],
+        "required": true,
+        "question": "请确认是否按集群分组。"
+      },
+      "average": {
+        "choices": [
+          "average"
+        ],
+        "required": true,
+        "question": "请确认 CPU 使用日均值。"
+      }
+    },
+    "block": [
+      "或者",
+      "或有",
+      "低于",
+      "至少80%",
+      "当前归属",
+      "分母为全部",
+      "忽略未知",
+      "按当前",
+      "不含未知",
+      "或存在",
+      "取最大",
+      "全部虚机为分母",
+      "当前集群",
+      "北京时间",
+      "大于等于"
+    ],
+    "skip": [
+      "健康评分",
+      "迁移前后"
+    ],
+    "conflict": "当前组合要求两条件同时满足，按采样时归属，有效 CPU 为分母，缺证据单列。请重新确认。",
+    "retry": [
+      "继续",
+      "确认",
+      "重试"
+    ],
+    "prefixes": [
+      "按",
+      "改为",
+      "选择"
+    ],
+    "actions": [
+      "点击",
+      "下钻",
+      "明细"
+    ],
+    "roles": [
+      "members"
+    ],
+    "output": {
+      "goals": [
+        "joint"
+      ]
+    }
+  },
+  "evidenceBinding": {
+    "group": [
+      "cluster_id",
+      "namespace",
+      "day"
+    ],
+    "subject": "uid",
+    "members": "joint_members",
+    "base": "cpu_day",
+    "witness": "pod_restarts",
+    "seconds": 604800,
+    "measures": [
+      {
+        "port": "cpu_day",
+        "operator": "meanRatio",
+        "above": 0.8,
+        "stream": "cpu_samples",
+        "joins": [
+          "one usage → pods"
+        ],
+        "fields": [
+          "used_mc",
+          "request_mc"
+        ]
+      },
+      {
+        "port": "container_day",
+        "operator": "max",
+        "above": 0,
+        "stream": "container_samples",
+        "joins": [
+          "one restarts → pods"
+        ],
+        "fields": [
+          "delta"
+        ]
+      }
+    ],
+    "measureFields": [
+      "cpu",
+      "max_delta"
+    ]
+  }
+}
