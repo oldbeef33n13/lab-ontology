@@ -1,0 +1,187 @@
+use ontology::model as m;
+use ontology::registry as registry;
+
+use ontology::groups as g;
+use ontology::relations as r;
+use ontology::ontology as edsl;
+use ontology::query as qb;
+
+type TenantId = struct(String);
+type RegionId = struct(String);
+@registry::entity("region_entity")
+type RegionIdentity = struct { tenant: TenantId, local: RegionId };
+@registry::dataset("region", "regions", ["id", "tenant_id"])
+@registry::roles([scoped_role(regions, region, RegionId.type, "subject", "id")])
+@registry::groups([id_dimension(regions, RegionId.type, "id", "region_id")])
+@registry::record_counts(["region_count"])
+@registry::relations(declarations)
+type RegionRow = struct { id: RegionId, tenant_id: TenantId };
+def region: m::Entity(RegionIdentity) = registry::entity_of(RegionIdentity.type);
+def regions: m::Dataset(RegionRow) = registry::dataset_of(RegionRow.type);
+
+type ClusterId = struct(String);
+@registry::entity("cluster_entity")
+type ClusterIdentity = struct { tenant: TenantId, local: ClusterId };
+@registry::dataset("cluster", "clusters", ["id", "tenant_id"])
+@registry::roles([scoped_role(clusters, cluster, ClusterId.type, "subject", "id"), scoped_role(clusters, region, RegionId.type, "region", "region_id")])
+@registry::groups([id_dimension(clusters, ClusterId.type, "id", "cluster_id")])
+@registry::record_counts(["cluster_count"])
+type ClusterRow = struct { id: ClusterId, tenant_id: TenantId, region_id: RegionId };
+def cluster: m::Entity(ClusterIdentity) = registry::entity_of(ClusterIdentity.type);
+def clusters: m::Dataset(ClusterRow) = registry::dataset_of(ClusterRow.type);
+
+type HostId = struct(String);
+@registry::entity("host_entity")
+type HostIdentity = struct { tenant: TenantId, local: HostId };
+@registry::dataset("host", "hosts", ["id", "tenant_id"])
+@registry::roles([scoped_role(hosts, host, HostId.type, "subject", "id"), scoped_role(hosts, cluster, ClusterId.type, "cluster", "cluster_id")])
+@registry::groups([id_dimension(hosts, HostId.type, "id", "host_id")])
+@registry::record_counts(["host_count"])
+type HostRow = struct { id: HostId, tenant_id: TenantId, cluster_id: ClusterId };
+def host: m::Entity(HostIdentity) = registry::entity_of(HostIdentity.type);
+def hosts: m::Dataset(HostRow) = registry::dataset_of(HostRow.type);
+
+type VmId = struct(String);
+@registry::entity("vm_entity")
+type VmIdentity = struct { tenant: TenantId, local: VmId };
+@registry::dataset("vm", "vms", ["id", "tenant_id"])
+@registry::roles([scoped_role(vms, vm, VmId.type, "subject", "id"), scoped_role(vms, host, HostId.type, "host", "host_id")])
+@registry::groups([id_dimension(vms, VmId.type, "id", "vm_id")])
+@registry::record_counts(["vm_count"])
+type VmRow = struct { id: VmId, tenant_id: TenantId, host_id: HostId };
+def vm: m::Entity(VmIdentity) = registry::entity_of(VmIdentity.type);
+def vms: m::Dataset(VmRow) = registry::dataset_of(VmRow.type);
+
+type NicId = struct(String);
+@registry::entity("nic_entity")
+type NicIdentity = struct { tenant: TenantId, local: NicId };
+@registry::dataset("nic", "nics", ["id", "tenant_id"])
+@registry::roles([scoped_role(nics, nic, NicId.type, "subject", "id"), scoped_role(nics, vm, VmId.type, "vm", "vm_id"), scoped_role(nics, subnet, SubnetId.type, "subnet", "subnet_id")])
+@registry::groups([id_dimension(nics, NicId.type, "id", "nic_id")])
+@registry::record_counts(["nic_count"])
+type NicRow = struct { id: NicId, tenant_id: TenantId, vm_id: VmId, subnet_id: SubnetId };
+def nic: m::Entity(NicIdentity) = registry::entity_of(NicIdentity.type);
+def nics: m::Dataset(NicRow) = registry::dataset_of(NicRow.type);
+
+type DiskId = struct(String);
+@registry::entity("disk_entity")
+type DiskIdentity = struct { tenant: TenantId, local: DiskId };
+@registry::dataset("disk", "disks", ["id", "tenant_id"])
+@registry::roles([scoped_role(disks, disk, DiskId.type, "subject", "id"), scoped_role(disks, vm, VmId.type, "vm", "vm_id")])
+@registry::groups([id_dimension(disks, DiskId.type, "id", "disk_id")])
+@registry::record_counts(["disk_count"])
+type DiskRow = struct { id: DiskId, tenant_id: TenantId, vm_id: VmId };
+def disk: m::Entity(DiskIdentity) = registry::entity_of(DiskIdentity.type);
+def disks: m::Dataset(DiskRow) = registry::dataset_of(DiskRow.type);
+
+type NetworkId = struct(String);
+@registry::entity("network_entity")
+type NetworkIdentity = struct { tenant: TenantId, local: NetworkId };
+@registry::dataset("network", "networks", ["id", "tenant_id"])
+@registry::roles([scoped_role(networks, network, NetworkId.type, "subject", "id"), scoped_role(networks, region, RegionId.type, "region", "region_id")])
+@registry::groups([id_dimension(networks, NetworkId.type, "id", "network_id")])
+@registry::record_counts(["network_count"])
+type NetworkRow = struct { id: NetworkId, tenant_id: TenantId, region_id: RegionId };
+def network: m::Entity(NetworkIdentity) = registry::entity_of(NetworkIdentity.type);
+def networks: m::Dataset(NetworkRow) = registry::dataset_of(NetworkRow.type);
+
+type SubnetId = struct(String);
+@registry::entity("subnet_entity")
+type SubnetIdentity = struct { tenant: TenantId, local: SubnetId };
+@registry::dataset("subnet", "subnets", ["id", "tenant_id"])
+@registry::roles([scoped_role(subnets, subnet, SubnetId.type, "subject", "id"), scoped_role(subnets, network, NetworkId.type, "network", "network_id")])
+@registry::groups([id_dimension(subnets, SubnetId.type, "id", "subnet_id")])
+@registry::record_counts(["subnet_count"])
+type SubnetRow = struct { id: SubnetId, tenant_id: TenantId, network_id: NetworkId };
+def subnet: m::Entity(SubnetIdentity) = registry::entity_of(SubnetIdentity.type);
+def subnets: m::Dataset(SubnetRow) = registry::dataset_of(SubnetRow.type);
+def scoped_role: for(Row, Identity, Local) Fn(
+    m::Dataset(Row),
+    m::Entity(Identity),
+    TypeOf(Local),
+    String,
+    String
+) -> m::Role(Row) = fn(dataset, entity, local, id, field) {
+    m::role(
+        dataset,
+        entity,
+        id,
+        False,
+        [
+            m::identity_part(
+                m::field(Row.type, TenantId.type, "tenant_id"),
+                m::field(Identity.type, TenantId.type, "tenant")
+            ),
+            m::identity_part(
+                m::field(Row.type, local, field),
+                m::field(Identity.type, local, "local")
+            ),
+        ]
+    )
+};
+def many_optional: edsl::RelationCardinality = {
+    from: edsl::Cardinality::Many0,
+    to: edsl::Cardinality::Optional
+};
+def declarations: Array(r::Relation) = [
+
+    r::relation("cluster_region", r::endpoint(ClusterRow.type, "region"), r::endpoint(RegionRow.type, "subject"), many_optional),
+    r::relation("host_cluster", r::endpoint(HostRow.type, "cluster"), r::endpoint(ClusterRow.type, "subject"), many_optional),
+    r::relation("vm_host", r::endpoint(VmRow.type, "host"), r::endpoint(HostRow.type, "subject"), many_optional),
+    r::relation("nic_vm", r::endpoint(NicRow.type, "vm"), r::endpoint(VmRow.type, "subject"), many_optional),
+    r::relation("nic_subnet", r::endpoint(NicRow.type, "subnet"), r::endpoint(SubnetRow.type, "subject"), many_optional),
+    r::relation("disk_vm", r::endpoint(DiskRow.type, "vm"), r::endpoint(VmRow.type, "subject"), many_optional),
+    r::relation("network_region", r::endpoint(NetworkRow.type, "region"), r::endpoint(RegionRow.type, "subject"), many_optional),
+    r::relation("subnet_network", r::endpoint(SubnetRow.type, "network"), r::endpoint(NetworkRow.type, "subject"), many_optional),
+];
+def id_dimension: for(Row, Value) Fn(
+    m::Dataset(Row),
+    TypeOf(Value),
+    String,
+    String
+) -> g::Binding(Row) = fn(dataset, value, field, publish) {
+    g::dimension(
+        dataset,
+        g::dimension_group("identity_value", value, True, [g::Filter::Eq]),
+        g::input(m::field(Row.type, value, field)),
+        publish,
+        True,
+        [g::Filter::Eq]
+    )
+};
+def root_types: Array(Type) = [
+    RegionRow.type, RegionIdentity.type,
+    ClusterRow.type, ClusterIdentity.type,
+    HostRow.type, HostIdentity.type,
+    VmRow.type, VmIdentity.type,
+    NicRow.type, NicIdentity.type,
+    DiskRow.type, DiskIdentity.type,
+    NetworkRow.type, NetworkIdentity.type,
+    SubnetRow.type, SubnetIdentity.type,
+];
+def profile: qb::PlanProfile = {
+    allowed_operators: [
+        qb::Operator::Source,
+        qb::Operator::Project,
+        qb::Operator::Column,
+        qb::Operator::Bind,
+        qb::Operator::Scalar,
+        qb::Operator::Aggregate,
+        qb::Operator::Filter,
+        qb::Operator::Exists,
+        qb::Operator::Join,
+        qb::Operator::Order,
+        qb::Operator::Limit,
+        qb::Operator::Group
+    ],
+    allowed_join_kinds: [qb::JoinKind::Inner, qb::JoinKind::Left],
+    allowed_aggregates: [qb::AggregateFunction::Count],
+    allowed_scalars: [
+        qb::ScalarFunction::Eq,
+        qb::ScalarFunction::And,
+        qb::ScalarFunction::IsNotNull
+    ],
+    allow_distinct: True,
+};
+def payload: edsl::PreparedPayload = registry::payload("cloudops-v1", root_types, profile);
+pub use self::{root_types, profile, payload};

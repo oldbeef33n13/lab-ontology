@@ -11,14 +11,19 @@ _check_telora:
     command -v "{{telora}}" >/dev/null || { echo "找不到 telora：设置 TELORA_BIN 或把它放进 PATH" >&2; exit 1; }
 
 # 默认制品：IC 领域的统一模型服务，产物为 dist/ic-model.wasm。
-build: _check_telora
+[positional-arguments]
+build output="dist/ic-model.wasm": _check_telora
     #!/usr/bin/env bash
     set -euo pipefail
-    mkdir -p dist
+    mkdir -p -- "$(dirname -- "$1")"
     "{{telora}}" -C icloud_model build @src/lib --staged \
       --initialization-fuel 400000 --request-fuel 100000 --with-memory-limit 2048 \
-      -o dist/ic-model.wasm
-    ls -l dist/ic-model.wasm
+      -o "$1"
+    ls -l -- "$1"
+
+build-cloudops: _check_telora
+    mkdir -p dist
+    "{{telora}}" -C cloudops_model build @src/lib --staged --initialization-fuel 400000 --request-fuel 100000 --with-memory-limit 2048 -o dist/cloudops-model.wasm
 
 clean:
     rm -rf dist
@@ -74,3 +79,17 @@ uql-audit-matrix:
 
 # UQL 编译与方言验证全链路（AST 契约 + 能力探针与反例 + 本地参考执行）。
 test-uql-all: test-uql-ast test-uql-capabilities test-uql-reference
+
+# 通过相邻 DARI 工作区与本地模型验证能力推导及贡献者。
+test-capabilities:
+    node --test scripts/tests/capabilities.test.mjs scripts/tests/grouped.test.mjs
+
+# 检查模型发布、计划性质与类型计算。
+test-capability-contract: _check_telora
+    "{{telora}}" --with-memory-limit 1024 --request-fuel 100000 -C ontology test plan_summary
+    "{{telora}}" --with-memory-limit 1024 --request-fuel 100000 -C ontology test sum_type_fields
+    "{{telora}}" --with-memory-limit 1024 --request-fuel 100000 -C ontology test typed_quantity
+
+# 标准输入接收 JSON，输出能力声明或经过 DARI 检查的计划。
+capabilities:
+    node scripts/capabilities/cli.mjs

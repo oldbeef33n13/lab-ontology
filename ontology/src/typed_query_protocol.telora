@@ -9,6 +9,7 @@ use crate::intent as intent;
 use crate::query as qb;
 use crate::quantity as quantity;
 use crate::type_capabilities as capabilities;
+use crate::capability as rules;
 use crate::typed_expression::{
     Binary, Call, Unary, wire_kind, comparison_filter_op, filter_sql_operator, CheckedExpression,
     ExpressionOperator, Phase, check_expression, check_filter, boolean_expression, operator_expression, scalar_sql
@@ -3022,7 +3023,7 @@ def project_group: Fn(
                         ps::ColumnOrigin::Member(m) => m.count_preserves_grain,
                         _ => False
                     };
-                if !safe_count {
+                if !rules::safe_aggregate(input.summary.root_multiplied, safe_count) {
                     fail!("关联可能展开记录，无法证明聚合输入的粒度。按身份去重计数时可对被计数节点的完整单列键使用 count_distinct。", value)
                 } else { () }
             } else { () };
@@ -3071,7 +3072,7 @@ def project_group: Fn(
             } else if agg.kind == "call" && agg.name == "avg" && array::length(agg.args) == 1 &&
                 array::any(profile.allowed_aggregates, fn(op) { op == qb::AggregateFunction::Avg }) {
                 let column = source(agg.args[0]);
-                let logical = match capabilities::infer(column.logical, column.storage, published_types).mean {
+                let logical = match rules::mean_result(column.logical, column.storage, published_types) {
                     Some(result) => result,
                     None => fail!(`avg requires Mean and a declared result type, got \{column.logical}`, agg.args[0])
                 };

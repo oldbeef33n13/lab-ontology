@@ -1,6 +1,14 @@
 {
   "version": 1,
   "packages": {
+    "cloudops_model": {
+      "source": {
+        "workspace": "cloudops_model"
+      },
+      "dependencies": [
+        "ontology"
+      ]
+    },
     "icloud_model": {
       "source": {
         "workspace": "icloud_model"

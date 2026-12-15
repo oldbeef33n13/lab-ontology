@@ -1,0 +1,130 @@
+{
+  "id": "inventory",
+  "version": "1",
+  "catalog": {},
+  "tables": {
+    "devices": {
+      "identity": [
+        "site",
+        "device"
+      ],
+      "columns": {
+        "tenant_id": "text",
+        "site": "text",
+        "device": "text",
+        "status": "text"
+      }
+    }
+  },
+  "semantics": {
+    "current": {
+      "table": "devices",
+      "population": "assigned"
+    },
+    "subject": "device",
+    "subjectKey": [
+      "site",
+      "device"
+    ],
+    "group": [
+      "site"
+    ],
+    "relations": [],
+    "streams": {},
+    "measures": {},
+    "exists": {},
+    "shares": {},
+    "rollups": {},
+    "expressions": {
+      "metrics": {},
+      "attributes": {
+        "state": {
+          "table": "devices",
+          "column": "status",
+          "label": "设备当前状态",
+          "values": [
+            "Normal",
+            "Alarm",
+            "Offline",
+            "Unregistered"
+          ]
+        }
+      }
+    }
+  },
+  "rules": {
+    "scope": "受信台账快照已按租户验证站点归属，按站点、网络设备身份去重。分母包括未上线和空状态，空状态不命中。"
+  },
+  "indicators": {
+    "online_rate": {
+      "label": "正常和告警算在线",
+      "expression": {
+        "population": [
+          "assigned"
+        ],
+        "match": {
+          "all": [
+            {
+              "known": "state"
+            },
+            {
+              "any": [
+                {
+                  "field": "state",
+                  "op": "eq",
+                  "unit": "text",
+                  "value": "Normal"
+                },
+                {
+                  "field": "state",
+                  "op": "eq",
+                  "unit": "text",
+                  "value": "Alarm"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "strict_rate": {
+      "label": "仅正常算在线",
+      "expression": {
+        "population": [
+          "assigned"
+        ],
+        "match": {
+          "all": [
+            {
+              "known": "state"
+            },
+            {
+              "field": "state",
+              "op": "eq",
+              "unit": "text",
+              "value": "Normal"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "intents": {
+    "availability": {
+      "question": "告警状态的设备是否算在线？",
+      "compare": true,
+      "options": [
+        {
+          "goal": "online_rate",
+          "label": "算在线",
+          "effect": "正常与告警均计入，分母为站点全部网络设备"
+        },
+        {
+          "goal": "strict_rate",
+          "label": "不算在线",
+          "effect": "只有正常计入，分母仍为站点全部网络设备"
+        }
+      ]
+    }
+  }
+}

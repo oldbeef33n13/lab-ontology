@@ -1,3 +1,4 @@
+use ontology::capability;
 use ontology::semantic as domain;
 use ontology::enum_values as ev;
 use ontology::knowledge_policy as knowledge_policy;
@@ -24,6 +25,7 @@ type ServerByOriginId = struct(ServerOriginId);
 @g::dimensions(["unified_status", "server_class", "manufacturer"])
 @r::sources("server_belongs_to_tenant", ["source_PhysicalServer_X_TENANT_VIEW"])
 @r::sources("server_located_at_site", ["source_PhysicalServer_X_SITE_VIEW"])
+@capability::inventory("owner", "服务器")
 @domain::dataset("server_device", "PhysicalServerView", ["id"])
 @edsl::dataset_description("服务器清单", "每个服务器身份一行；server_device_count 代表服务器台数，可按健康状态或连接状态分组")
 @domain::relations(relations)

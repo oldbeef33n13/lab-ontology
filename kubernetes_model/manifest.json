@@ -1,0 +1,66 @@
+{
+  "id": "kubernetes",
+  "version": "1",
+  "catalog": {
+    "high": "按集群、命名空间、日期统计 CPU 日均使用量相对 requests 超限的 Pod 占比",
+    "restarted": "有重启容器的 Pod 占比，分母为有重启观测的 Pod",
+    "joint": "CPU 日均相对 requests 超限且有重启容器的 Pod 占比，有效 CPU 分母，未知单列"
+  },
+  "tables": {
+    "pods": {
+      "columns":{"tenant_id":"text","cluster_id":"text","uid":"text","namespace":"text","name":"text","environment":"text"},
+      "optional":["environment"],
+      "identity":["cluster_id","uid"]
+    },
+    "usage": {
+      "columns":{"tenant_id":"text","cluster_id":"text","uid":"text","ts":"integer","used_mc":"real","request_mc":"real",
+        "used_bytes":"real","request_bytes":"real"},
+      "optional":["used_bytes","request_bytes"],
+      "identity":["cluster_id","uid","ts"]
+    },
+    "restarts": {
+      "columns":{"tenant_id":"text","cluster_id":"text","uid":"text","container":"text","ts":"integer","delta":"integer"},
+      "identity":["cluster_id","uid","container","ts"]
+    }
+  },
+  "permissions":["pod_identity","interval_delta"],
+  "semantics":{
+    "subject":"uid",
+    "subjectKey":["cluster_id","uid"],
+    "group":["cluster_id","namespace","day"],
+    "relations":[
+      {"from":"usage","to":"pods","on":{"cluster_id":"cluster_id","uid":"uid"},"kind":"one","permit":"pod_identity"},
+      {"from":"restarts","to":"pods","on":{"cluster_id":"cluster_id","uid":"uid"},"kind":"one","permit":"pod_identity"},
+      {"from":"pods","to":"restarts","on":{"cluster_id":"cluster_id","uid":"uid"},"kind":"many"}
+    ],
+    "streams":{
+      "cpu_samples":{"source":"usage","clock":"ts"},
+      "container_samples":{"source":"restarts","clock":"ts"}
+    },
+    "measures":{
+      "memory_day":{"stream":"cpu_samples","value":"used_bytes","divisor":"request_bytes","aggregate":"meanRatio",
+        "as":"memory"},
+      "restart_sum":{"stream":"container_samples","value":"delta","aggregate":"sum",
+        "range":[0,9007199254740991],"as":"restarts","permit":"interval_delta"},
+      "cpu_day":{"stream":"cpu_samples","value":"used_mc","divisor":"request_mc","aggregate":"meanRatio",
+        "as":"cpu","count":"samples","above":"cpu","flag":"hot"},
+      "container_day":{"stream":"container_samples","child":"container","value":"delta","aggregate":"max",
+        "range":[0,9007199254740991],"as":"peak_delta","above":0,"flag":"rebooted","permit":"interval_delta"}
+    },
+    "exists":{"pod_restarts":{"base":"container_day","peak":"max_delta","count":"observed"}},
+    "expressions":{
+      "metrics":{
+        "cpu":{"port":"cpu_day","label":"CPU 使用量相对 requests 日均","unit":"percent","factor":100},
+        "memory":{"port":"memory_day","label":"内存用量相对 requests 日均","unit":"percent","factor":100},
+        "restarts":{"port":"restart_sum","label":"Pod 全部容器当日新增重启总次数","unit":"count"}
+      },
+      "attributes":{"environment":{"table":"pods","column":"environment","label":"环境标签"}}
+    },
+    "shares":{
+      "high":{"base":"cpu_day"},
+      "restarted":{"base":"pod_restarts"},
+      "joint":{"base":"cpu_day","missing":"separate","witness":"pod_restarts"}
+    },
+    "rollups":{}
+  }
+}

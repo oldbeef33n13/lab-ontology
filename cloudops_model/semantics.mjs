@@ -1,0 +1,40 @@
+// Fields are semantic roles. Snapshot ownership is scoped by the host.
+export const model={
+  group:['cluster_id','day'],subject:'vm_id',subjectKey:['vm_id'],
+  datasets:{
+    readings:{identity:['vm_id','ts'],fields:['vm_id','ts','cpu','mem']},
+    packets:{identity:['nic_id','ts'],fields:['nic_id','ts','attempts','drops','bytes','seconds']},
+    history:{source:'stays',identity:['vm_id','start'],fields:['vm_id','host_id','start','stop']},
+    hosts:{identity:['id'],fields:['id','cluster_id']},
+    nics:{identity:['id'],fields:['id','vm_id']},
+    vms:{identity:['id'],fields:['id','vcpu']},
+  },
+  relations:[
+    {from:'packets',to:'nics',kind:'one',on:{nic_id:'id'},permit:'stable_owner'},
+    ...['nics','readings'].map(from=>({from,to:'history',kind:'interval',on:{vm_id:'vm_id'},
+      start:'start',stop:'stop',permit:'unique_interval'})),
+    {from:'history',to:'hosts',kind:'one',on:{host_id:'id'}},
+    {from:'cpu_day',to:'vms',kind:'one',on:{vm_id:'id'}},
+    {from:'vms',to:'nics',kind:'many',on:{id:'vm_id'}},
+  ],
+  streams:{
+    location:{source:'readings',clock:'ts',dimensions:['host_id']},
+    net:{source:'packets',clock:'ts',dimensions:['host_id']},
+  },
+  measures:{
+    mem_day:{stream:'location',aggregate:'mean',value:'mem',range:[0,100],as:'memory',
+      permit:'mean_proof'},
+    cpu_day:{stream:'location',aggregate:'mean',value:'cpu',range:[0,100],as:'cpu',count:'samples',
+      above:'cpu',flag:'hot',permit:'mean_proof'},
+    nic_day:{stream:'net',aggregate:'ratioOfSums',value:'drops',divisor:'attempts',bounded:true,
+      child:'nic_id',as:'loss',totals:true,above:'loss',flag:'bad'},
+  },
+  exists:{loss_vm:{base:'nic_day',peak:'peak',count:'observed'}},
+  expressions:{metrics:{
+    cpu:{port:'cpu_day',label:'CPU 日均',unit:'percent'},
+    memory:{port:'mem_day',label:'内存利用率日均',unit:'percent'},
+    loss:{port:'loss_vm',label:'最高网卡日丢包率',unit:'percent',factor:100},
+  }},
+  shares:{high:{base:'cpu_day'},lossy:{base:'loss_vm'},joint:{base:'cpu_day',missing:'separate',witness:'loss_vm',members:'evidence'}},
+  rollups:{daily:{base:'cpu_day',weight:'vcpu',as:'weighted_cpu'}},
+};

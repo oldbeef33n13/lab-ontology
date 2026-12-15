@@ -1,0 +1,156 @@
+# 有界目标搜索。业务名来自已发布的数据集与抽象联合，调用方不指定连接路径。
+use crate::capability as cap;
+use crate::typed_query as typed;
+use crate::abstract_union::{AbstractDatasetUnion};
+use std::array as array;
+use std::codec as codec;
+use std::value::{Value};
+use std::hash as hash;
+use std::json as json;
+
+type Goal = struct {
+    dataset: String, group: String, scope: String, kind: String, field: String,
+    matches: Array(String), eligible: Array(String), proof: String
+};
+type Edge = struct { symbol: String, origin: String, target: String, absent: Array(String) };
+type Path = struct { nodes: Array(String), edges: Array(Edge) };
+type Plan = struct {
+    dataset: String, row_type: String, identity: Array(String), group: String, group_key: String,
+    scope: String, scope_key: String, route: Array(Edge), source_scope: Edge, group_scope: Edge,
+    operations: Array(String), field: String, matches: Array(String), eligible: Array(String)
+};
+type Answer = struct { status: String, reason: String, plan: Option(Plan), proof: String };
+
+def contains: Fn(Array(String), String) -> Bool = fn(xs, k) { array::any(xs, fn(x) { x == k }) };
+def edges: Fn(cap::Catalog, Array(AbstractDatasetUnion)) -> Array(Edge) = fn(c, unions) {
+    let ordinary = array::flat_map(c.relations, fn(r) {
+        if cap::preserves(r.toCardinality) {
+            [{symbol: r.symbol, origin: r.from, target: r.to, absent: []}.ty!(Edge)]
+        } else { [] }
+    });
+    let polymorphic = array::flat_map(unions, fn(u) {
+        array::flat_map(u.relations, fn(r) {
+            let valid = array::all(u.datasets, fn(dataset) {
+                array::any(r.members, fn(m) {
+                    m.dataset == dataset && (m.absent == Some(True) || !m.reversed && array::any(ordinary, fn(e) {
+                        e.origin == dataset && e.target == r.peer && m.relation == Some(e.symbol)
+                    }))
+                })
+            });
+            let absent = array::flat_map(r.members, fn(m) { if m.absent == Some(True) { [m.dataset] } else { [] } });
+            if valid && array::length(absent) < array::length(u.datasets) {
+                [{symbol: r.symbol, origin: u.id, target: r.peer, absent}.ty!(Edge)]
+            } else { [] }
+        })
+    });
+    array::concat([ordinary, polymorphic])
+};
+
+# 分层搜索在第一批解处停止，同一深度的解全部保留。作用域不能充当业务路径的中转节点。
+type Search = struct { frontier: Array(Path), solutions: Array(Path), overflow: Bool };
+def paths: Fn(Array(Edge), Goal) -> Search = fn(graph, q) {
+    let start = {nodes: [q.dataset], edges: []}.ty!(Path);
+    array::fold([0, 1, 2], {frontier: [start], solutions: [], overflow: False}.ty!(Search), fn(acc, depth) {
+        if acc.solutions != [] || acc.overflow { acc } else {
+            let next = array::flat_map(acc.frontier, fn(p) {
+                array::flat_map(graph, fn(e) {
+                    if e.origin == p.nodes[depth] && e.target != q.scope && !contains(p.nodes, e.target) {
+                        [{nodes: array::push(p.nodes, e.target), edges: array::push(p.edges, e)}.ty!(Path)]
+                    } else { [] }
+                })
+            });
+            acc <~ {frontier: next, solutions: array::filter(next, fn(p) { p.nodes[depth + 1] == q.group }),
+                overflow: array::length(next) > 128}
+        }
+    })
+};
+
+# 从目标倒推所需的中间结果，再按依赖顺序生成操作。相同的主体集合只生产一次。
+type Rule = struct { output: String, inputs: Array(String), op: String };
+def dependencies: Fn(String, Bool) -> Array(String) = fn(kind, restricted) {
+    let rules: Array(Rule) = [
+        {output: "share", inputs: ["matching", "count"], op: "Ratio"},
+        {output: "count", inputs: ["members"], op: if restricted { "CountEligible" } else { "Count" }},
+        {output: "matching", inputs: ["members"], op: "CountIf"},
+        {output: "members", inputs: [], op: "DistinctIdentity"}
+    ];
+    let wanted = array::fold(rules, [kind], fn(acc, rule) {
+        if contains(acc, rule.output) { array::concat([acc, rule.inputs]) } else { acc }
+    });
+    if !contains(["share", "matching", "count"], kind) { [] } else {
+        array::fold(rules, [].ty!(Array(String)), fn(acc, rule) {
+            if contains(wanted, rule.output) { array::concat([[rule.op], acc]) } else { acc }
+        })
+    }
+};
+
+pub def solve: Fn(cap::Catalog, Array(AbstractDatasetUnion), Value) -> Value = fn(c, unions, input) {
+    let q = codec::decode@[Goal](input).unwrap!();
+    def reject: Fn(String, String) -> Value = fn(status, reason) {
+        codec::encode({status, reason, plan: None, proof: ""}.ty!(Answer))
+    };
+    let get = fn(id: String) { array::find(c.datasets, fn(d) { d.id == id }) };
+    let keys = fn(d: typed::Dataset) {
+        match d.identity_keys { Some(k) => if d.grain_keys == Some(k) { k } else { [] }, None => [] }
+    };
+    let attribute = fn(d: typed::Dataset, name: String) {
+        array::any(d.members, fn(m) {
+            m.symbol == name && m.kind == "dimension" && m.projectable && m.filters != [] &&
+            array::any(c.domains, fn(domain) {
+                domain.dataset == d.id && domain.member == m.id &&
+                array::all(array::concat([q.matches, q.eligible]), fn(v) { contains(domain.values, v) })
+            })
+        })
+    };
+    let needed = dependencies(q.kind, q.eligible != []);
+    let test = q.kind != "count" || q.eligible != [];
+    let (source, row_type, identity, allowed) = match array::find(unions, fn(u) { u.id == q.dataset }) {
+        Some(u) => (u.id, u.rowType, u.identityKeys, array::all(u.members, fn(m) {
+            match get(m.dataset) {
+                None => False,
+                Some(d) => array::all(u.identityKeys, fn(k) { array::any(m.fields, fn(pair) { pair.0 == k }) }) &&
+                    (!test || array::any(m.fields, fn(pair) { pair.0 == q.field && attribute(d, pair.1) }))
+            }
+        })),
+        None => match get(q.dataset) {
+            Some(d) => (d.symbol, "", keys(d), !test || attribute(d, q.field)),
+            None => ("", "", [], False)
+        }
+    };
+    let graph = edges(c, unions);
+    let guards = fn(dataset: String) { array::filter(graph, fn(e) {
+        e.origin == dataset && e.target == q.scope && e.absent == []
+    }) };
+    let left = guards(q.dataset);
+    let right = guards(q.group);
+    if !c.count || needed == [] { reject("Blocked", "缺少计数能力或目标未知") }
+    else if identity == [] || !allowed { reject("Blocked", "缺少完整主体身份或可判定属性") }
+    else if q.kind != "count" && q.matches == [] { reject("Ambiguous", "未指定满足条件的状态") }
+    else if q.kind == "count" && q.matches != [] || q.kind == "matching" && q.eligible != [] ||
+        q.eligible != [] && !array::all(q.matches, fn(v) { contains(q.eligible, v) }) {
+        reject("Blocked", "条件与总体不一致")
+    } else if left == [] || right == [] { reject("Blocked", "主体和分组必须同时具备作用域约束") }
+    else if array::length(left) != 1 || array::length(right) != 1 { reject("Ambiguous", "存在多条作用域路径") }
+    else { match (get(q.group), get(q.scope)) {
+        (Some(group), Some(scope)) => {
+            let search = paths(graph, q);
+            if array::length(keys(group)) != 1 || array::length(keys(scope)) != 1 {
+                reject("Blocked", "缺少单列分组或作用域身份")
+            } else if search.overflow { reject("Blocked", "关系搜索超过预算") }
+            else if search.solutions == [] { reject("Blocked", "没有找到安全的分组路径") }
+            else if array::length(search.solutions) > 1 { reject("Ambiguous", "存在多条等长分组路径") }
+            else {
+                let route = search.solutions[0].edges;
+                let operations = array::concat([["Identify", "Scope"], array::map(route, fn(e) { "Navigate" }),
+                    ["ScopeGroup"], needed, ["IncludeEmptyGroups"]]);
+                let plan = {dataset: source, row_type, identity, group: group.symbol, group_key: keys(group)[0],
+                    scope: scope.symbol, scope_key: keys(scope)[0], route, source_scope: left[0], group_scope: right[0],
+                    operations, field: q.field, matches: q.matches, eligible: q.eligible}.ty!(Plan);
+                let proof = hash::sha256(json::stringify(codec::encode(plan)));
+                if q.proof != "" && q.proof != proof { reject("Blocked", "重新求解与预期计划不一致") }
+                else { codec::encode({status: "Proven", reason: "", plan: Some(plan), proof}.ty!(Answer)) }
+            }
+        },
+        _ => reject("Blocked", "未发布的分组或作用域")
+    } }
+};

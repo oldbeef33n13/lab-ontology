@@ -104,6 +104,8 @@ function sample(s, dataset, b) {
   const definition = { ...b.definition, type: typeref(s, b.definition.type), mean_type: typeref(s, b.definition.mean_type) };
   const group = address('measure_groups', sha256(json(definition))), key = member(dataset, 'bindings', json(['sample', b.names]));
   const field = member(dataset, 'fields', b.field);
+  // 没有命名度量时，发现端仍需从原始观测读取业务统计口径。
+  merge(s, field, { observation: definition }, typerefs(s, b.definition.mean_type));
   merge(s, group, definition, typerefs(s, b.definition.type));
   merge(s, key, { group, field, nullable: b.nullable, names: b.names }, [group, field]);
   for (const n of b.names) merge(s, member(dataset, 'measures', n.publish),

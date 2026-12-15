@@ -854,11 +854,6 @@
       "expected_cn": "连接终端数",
       "reason": "Pending @edsl::measure_alias Chinese label alignment with source catalog."
     },
-    "NetworkDeviceBoardKPI.hwEntityTemperature": {
-      "kind": "measure",
-      "expected_cn": "温度",
-      "reason": "Pending @edsl::measure_alias Chinese label alignment with source catalog."
-    },
     "PonDeviceEthernetPortKPI.ifHCOutOctets": {
       "kind": "measure",
       "expected_cn": "周期内端口发送流量",

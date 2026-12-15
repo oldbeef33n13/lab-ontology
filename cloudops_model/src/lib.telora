@@ -1,0 +1,38 @@
+pub mod inventory;
+
+pub use crate::inventory::{payload};
+use ontology::intent as intent;
+use ontology::registry as registry;
+use crate::inventory as model;
+use ontology::sqlite as sqlite;
+use std::transform_service as service;
+use std::http as http;
+use std::value::{Value};
+
+def lower: Fn(Value) -> Value = registry::stage(
+    "cloudops-v1",
+    model::root_types,
+    model::profile,
+    fn(payload) {
+        intent::query_request_method_factory(payload, sqlite::build_query)
+    }
+);
+
+type QueryService = struct {
+    lower: Fn(Value) -> Value
+};
+impl service::TransformService for QueryService {
+    init: fn(ctx) {
+        {lower: lower}.ty!(Self)
+    },
+    transform: fn(self, input) {
+        self.lower(input)
+    },
+};
+
+@service::collection
+pub type MainService = struct {
+    @service::slot("cloudops/transform")
+    @http::post("/cloudops/transform")
+    query: QueryService,
+};

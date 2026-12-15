@@ -3,6 +3,7 @@
   "members": [
     "ontology",
     "relation_model",
+    "cloudops_model",
     "icloud_model"
   ],
   "runtime": {

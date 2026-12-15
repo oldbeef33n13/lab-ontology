@@ -1,0 +1,129 @@
+{
+  "id": "wireless",
+  "version": "1",
+  "catalog": {},
+  "tables": {
+    "samples": {
+      "identity": [
+        "receiver",
+        "ts"
+      ],
+      "columns": {
+        "tenant_id": "text",
+        "zone": "text",
+        "receiver": "text",
+        "ts": "integer",
+        "power": "real",
+        "latency": "real"
+      }
+    }
+  },
+  "semantics": {
+    "subject": "receiver",
+    "subjectKey": [
+      "receiver"
+    ],
+    "group": [
+      "zone",
+      "day"
+    ],
+    "relations": [],
+    "streams": {
+      "readings": {
+        "source": "samples",
+        "clock": "ts"
+      }
+    },
+    "measures": {
+      "daily_power": {
+        "stream": "readings",
+        "value": "power",
+        "aggregate": "mean",
+        "range": [
+          -160,
+          0
+        ],
+        "as": "strength"
+      },
+      "daily_delay": {
+        "stream": "readings",
+        "value": "latency",
+        "aggregate": "mean",
+        "range": [
+          0,
+          60000
+        ],
+        "as": "duration"
+      }
+    },
+    "exists": {},
+    "shares": {},
+    "rollups": {},
+    "expressions": {
+      "metrics": {
+        "signal": {
+          "port": "daily_power",
+          "label": "接收功率日均",
+          "unit": "unit:dBm"
+        },
+        "delay": {
+          "port": "daily_delay",
+          "label": "时延日均",
+          "unit": "unit:ms"
+        }
+      }
+    }
+  },
+  "rules": {
+    "scope": "按区域和 UTC 自然日，每个接收器只计一次",
+    "validity": "功率 -160 至 0 dBm，时延 0 至 60000 ms，分别过滤无效采样"
+  },
+  "indicators": {
+    "weak": {
+      "label": "弱信号占比",
+      "expression": {
+        "population": [
+          "signal"
+        ],
+        "match": {
+          "field": "signal",
+          "unit": "unit:dBm",
+          "op": "lt",
+          "value": -70
+        }
+      }
+    },
+    "severe": {
+      "label": "极弱信号占比",
+      "expression": {
+        "population": [
+          "signal"
+        ],
+        "match": {
+          "field": "signal",
+          "unit": "unit:dBm",
+          "op": "lt",
+          "value": -90
+        }
+      }
+    }
+  },
+  "intents": {
+    "quality": {
+      "question": "弱信号接收器按哪个门限统计？",
+      "compare": true,
+      "options": [
+        {
+          "goal": "weak",
+          "label": "服务目标",
+          "effect": "日均功率低于 -70 dBm，分母为当天有有效功率的接收器"
+        },
+        {
+          "goal": "severe",
+          "label": "保底目标",
+          "effect": "日均功率低于 -90 dBm，分母为当天有有效功率的接收器"
+        }
+      ]
+    }
+  }
+}

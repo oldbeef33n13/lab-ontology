@@ -1,0 +1,350 @@
+# 结构证明只使用本模型构建时取得的事实。
+use crate::ontology as edsl;
+use crate::typed_query as typed;
+use crate::type_capabilities as types;
+use crate::semantic_model as semantic;
+use crate::samples as samples;
+use crate::query as qb;
+use crate::intent as intent;
+use crate::plan_summary as summary;
+use std::type_property as property;
+use std::array as array;
+use std::codec as codec;
+use std::value::{Value};
+use std::prelude as prelude;
+use crate::quantity;
+
+@prelude::property(PropertyTarget::Type)
+type Inventory = struct { role: String, label: String };
+pub def inventory: Fn(String, String) -> Fn(Type, Option(Inventory)) -> Inventory = fn(role, label) {
+    fn(ctx, previous) {
+        if previous != None || label == "" || !array::any(["scope", "site", "owner", "part"], fn(r) { role == r }) {
+            fail!("invalid inventory declaration")
+        } else { {role, label} }
+    }
+};
+type InventoryNode = struct { dataset: String, role: String, label: String };
+
+@prelude::property(PropertyTarget::Type)
+type Series = struct { scope: String, site: String, subject_label: String, classifier: String };
+pub def site_series: Fn(String, String, String, String) -> Fn(Type, Option(Series)) -> Series =
+fn(scope, site, subject_label, classifier) {
+    fn(ctx, previous) {
+        if previous != None || scope == "" || site == "" || subject_label == "" || classifier == "" {
+            fail!("invalid site series")
+        } else { {scope, site, subject_label, classifier} }
+    }
+};
+@prelude::property(PropertyTarget::Field)
+type Alias = struct { goal: String };
+pub def goal_alias: Fn(String) -> Fn(property::FieldPropertyCtx, Option(Alias)) -> Alias = fn(goal) {
+    fn(ctx, previous) {
+        if goal == "" || previous != None { fail!("invalid goal alias", ctx.name) } else { {goal} }
+    }
+};
+type Candidate = struct {
+    goal: String, dataset: String, metric: String, label: String, unit: quantity::Unit,
+    series: Series, subject: String, clock: String
+};
+
+pub type Recipe = struct {
+    name: String, dataset: String, scope: String, subject: String,
+    reference: String, entity: String
+};
+pub type Step = struct {
+    op: String, field: String, keys: Array(String), reverse: Bool
+};
+pub type Request = struct {
+    dataset: String, metric: String, recipe: String, weight: String, policy: String,
+    steps: Array(Step), expected: Array(String), trace: Bool
+};
+type Member = struct {
+    field: String, symbol: String, filterable: Bool, reference: String,
+    observation: Bool, statistic: Bool, maximum: Bool, result: Option(String), repeat_mean: Bool
+};
+type Facts = struct {
+    dataset: String, grain: Array(String), clock: String, subject: String,
+    members: Array(Member), avg: Bool
+};
+type Discovery = struct { facts: Facts, recipes: Array(Recipe), relations: Array(typed::Relation) };
+pub type Domain = struct { dataset: String, member: String, values: Array(String) };
+pub type Catalog = struct {
+    inventory: Array(InventoryNode),
+    candidates: Array(Candidate), recipes: Array(Recipe),
+    domains: Array(Domain),
+    facts: Array(Facts), relations: Array(typed::Relation), datasets: Array(typed::Dataset), count: Bool
+};
+
+pub def preserves: Fn(edsl::Cardinality) -> Bool = fn(bound) {
+    bound == edsl::Cardinality::One || bound == edsl::Cardinality::Optional
+};
+pub def safe_aggregate: Fn(Bool, Bool) -> Bool = fn(expanded, identity_count) {
+    !expanded || identity_count
+};
+pub def mean_result: Fn(String, intent::ResultType, Array(typed::TypeRef)) -> Option(String) =
+fn(logical, storage, published) { types::infer(logical, storage, published).mean };
+
+pub def prepare: Fn(edsl::PreparedPayload, Array(typed::Dataset), Array(typed::Relation), Array(typed::TypeRef)) -> Catalog =
+fn(model, datasets, relations, published) {
+    let avg = array::any(model.profile.allowed_aggregates, fn(op) { op == qb::AggregateFunction::Avg });
+    let allow_max = array::any(model.profile.allowed_aggregates, fn(op) { op == qb::AggregateFunction::Max });
+    let facts = array::flat_map(model.entities, fn(e) {
+        match array::find(datasets, fn(d) { d.id == e.id }) {
+            None => [],
+            Some(dataset) => {
+                let clock = match property::get_type_prop(e.entity_type, semantic::Temporal.type) {
+                    Some(t) => t.clock, None => ""
+                };
+                let subject = match property::get_type_prop(e.entity_type, semantic::Binding.type) {
+                    Some(b) => b.field, None => ""
+                };
+                let members = array::flat_map(model.dimensions, fn(d) {
+                    if d.entity != e.index || !d.authorized || !d.projectable || d.computed || d.utc_bucket != None { [] }
+                    else { match array::find(dataset.members, fn(m) { m.kind == "dimension" && m.id == d.id }) {
+                        None => [],
+                        Some(m) => {
+                            let f = e.fields[d.field];
+                            let reference = match property::get_type_prop(f.declared_type, semantic::ReferenceInfo.type) {
+                                None => "",
+                                Some(r) => if property::get_type_prop(r.identity, semantic::IdentityInfo.type) == None {
+                                    ""
+                                } else {
+                                    let identity = semantic::identity(r.identity);
+                                    if f.nullable || array::length(identity.parts) != 1 { "" } else { identity.entity }
+                                }
+                            };
+                            let statistic = if !m.observation { False } else {
+                                match property::get_field_prop(e.entity_type, d.field, samples::FieldSamples.type) {
+                                    None => False,
+                                    Some(groups) => array::any(groups.bindings, fn(g) {
+                                        g.primary == samples::Statistic::Mean ||
+                                        array::any(g.summaries, fn(stat) { stat == samples::Statistic::Mean })
+                                    })
+                                }
+                            };
+                            let maximum = allow_max && m.observation && match property::get_field_prop(e.entity_type, d.field, samples::FieldSamples.type) {
+                                None => False,
+                                Some(groups) => array::any(groups.bindings, fn(g) {
+                                    g.primary == samples::Statistic::Max ||
+                                    array::any(g.summaries, fn(stat) { stat == samples::Statistic::Max })
+                                })
+                            };
+                            let result = if statistic { mean_result(m.logical, m.storage, published) } else { None };
+                            let repeat_mean = match result {
+                                None => False,
+                                Some(t) => mean_result(t, intent::ResultType::Float, published) == Some(t)
+                            };
+                            [{field: f.name, symbol: m.symbol, filterable: d.filterable, reference,
+                              observation: m.observation, statistic, maximum, result, repeat_mean}.ty!(Member)]
+                        }
+                    } }
+                });
+                [{dataset: e.id, grain: array::map(e.grain_fields, fn(i) { e.fields[i].name }),
+                  clock, subject, members, avg}.ty!(Facts)]
+            }
+        }
+    });
+    let domains = array::flat_map(model.dimensions, fn(d) {
+        if d.authorized && d.projectable && d.filterable && d.canonical_values != [] {
+            [{dataset: model.entities[d.entity].id, member: d.id,
+              values: array::map(d.canonical_values, fn(v) { v.id })}.ty!(Domain)]
+        } else { [] }
+    });
+    let series_tables = array::flat_map(model.entities, fn(e) {
+        match property::get_type_prop(e.entity_type, Series.type) {
+            None => [],
+            Some(series) => match array::find(facts, fn(d) { d.dataset == e.id }) {
+                None => [],
+                Some(d) => [(e, series, d)]
+            }
+        }
+    });
+    let recipes = array::flat_map(series_tables, fn(entry) {
+        let s = entry.1;
+        let d = entry.2;
+        [
+            {name: "site_daily", dataset: d.dataset, scope: s.scope, subject: d.subject,
+                reference: s.site, entity: "Site"}.ty!(Recipe),
+            {name: "daily", dataset: d.dataset, scope: s.scope, subject: d.subject,
+                reference: "", entity: ""}.ty!(Recipe)
+        ]
+    });
+    let candidates = array::flat_map(series_tables, fn(entry) {
+        let (e, series, d) = entry;
+        array::flat_map(d.members, fn(m) {
+            if !d.avg || !m.observation || !m.statistic || m.result == None { [] } else {
+                match array::find(e.fields, fn(f) { f.name == m.field }) {
+                    None => [],
+                    Some(f) => {
+                        let index = f.index;
+                        let unit = match property::get_field_prop(e.entity_type, index, quantity::FieldUnit.type) {
+                            Some(u) => Some(u.unit), None => quantity::unit_of(f.declared_type)
+                        };
+                        let goal = match property::get_field_prop(e.entity_type, index, Alias.type) {
+                            Some(a) => a.goal, None => `\{d.dataset}__\{m.field}_mean`
+                        };
+                        let label = match property::get_field_prop(e.entity_type, index, edsl::MemberAliasesDef.type) {
+                            Some(a) => a.aliases[0].label, None => m.symbol
+                        };
+                        match unit {
+                            None => [],
+                            Some(u) => [{goal, dataset: d.dataset, metric: m.field, label, unit: u,
+                                series, subject: d.subject, clock: d.clock}.ty!(Candidate)]
+                        }
+                    }
+                }
+            }
+        })
+    });
+    let inventory = array::flat_map(model.entities, fn(e) {
+        match property::get_type_prop(e.entity_type, Inventory.type) {
+            None => [],
+            Some(n) => if array::any(datasets, fn(d) { d.id == e.id }) {
+                [{dataset: e.id, role: n.role, label: n.label}.ty!(InventoryNode)]
+            } else { [] }
+        }
+    });
+    {facts, relations, datasets, domains, recipes, candidates, inventory,
+     count: array::any(model.profile.allowed_aggregates, fn(op) { op == qb::AggregateFunction::Count })}
+};
+
+type State = struct {
+    grain: Array(String), columns: Array(String), cursor: String, expanded: Bool,
+    identity: String, lineage: String, weight: String, reason: String
+};
+type Proof = struct { step: Step, after: State };
+type Explanation = struct {
+    facts: Facts, metric: Member, candidate: Option(Candidate), weight_source: String, result: Result
+};
+type Result = struct { status: String, state: State, evidence: Array(Proof), traceable: Bool };
+
+def has: Fn(Array(String), String) -> Bool = fn(xs, key) { array::any(xs, fn(x) { x == key }) };
+def same: Fn(Array(String), Array(String)) -> Bool = fn(a, b) {
+    summary::dedup_strings(a) == a && array::length(a) == array::length(b) && array::all(a, fn(k) { has(b, k) })
+};
+def apply: Fn(Catalog, Facts, Member, State, Step) -> State = fn(c, d, metric, s, step) {
+    let field = step.field;
+    let keys = step.keys;
+    let valid = array::all(keys, fn(k) { has(s.columns, k) }) && summary::dedup_strings(keys) == keys;
+    let raw = s.weight == "" && has(s.columns, field);
+    if step.op == "Filter" && raw && array::any(d.members, fn(m) { m.field == field && m.filterable }) { s }
+    else if step.op == "Day" && raw && field == d.clock && !has(s.columns, "day") {
+        s <~ {columns: array::push(s.columns, "day")}
+    } else if step.op == "Identify" && raw && field == d.subject &&
+        array::any(d.members, fn(m) { m.field == field && m.reference != "" }) {
+        s <~ {identity: field}
+    } else if step.op == "Reference" && raw && array::any(d.members, fn(m) {
+        m.field == field && m.reference != "" && keys == [m.reference]
+    }) { s }
+    else if step.op == "Navigate" && s.weight == "" {
+        match array::find(c.relations, fn(r) { r.id == field }) {
+            None => s <~ {reason: "未知关系"},
+            Some(r) => {
+                let (origin, target, bound) = if step.reverse { (r.to, r.from, r.fromCardinality) }
+                    else { (r.from, r.to, r.toCardinality) };
+                let expanded = s.expanded || !preserves(bound);
+                if origin != s.cursor { s <~ {reason: "关系方向错误"} }
+                else { s <~ {cursor: target, expanded, grain: if expanded { [] } else { s.grain }} }
+            }
+        }
+    } else if step.op == "Project" && valid {
+        s <~ {columns: keys, identity: if has(keys, s.identity) { s.identity } else { "" },
+            grain: if array::all(s.grain, fn(k) { has(keys, k) }) { s.grain } else { [] }}
+    } else if step.op == "DropLineage" { s <~ {lineage: "", identity: ""} }
+    else if step.op == "Max" && valid && !has(keys, metric.field) && has(s.columns, metric.field) &&
+        metric.maximum && s.weight == "" && field == "sample" && safe_aggregate(s.expanded, False) {
+        s <~ {grain: keys, columns: array::push(keys, metric.field), weight: field, identity: "", lineage: s.identity}
+    }
+    else if step.op == "Mean" && valid && !has(keys, metric.field) && has(s.columns, metric.field) {
+        if !safe_aggregate(s.expanded, False) { s <~ {reason: "关联可能重复计入采样"} }
+        else if !d.avg || !metric.statistic || metric.result == None { s <~ {reason: "缺少业务、类型或查询配置的均值许可"} }
+        else if field == "sample" && s.weight == "" {
+            s <~ {grain: keys, columns: array::push(keys, metric.field), weight: field, identity: "", lineage: s.identity}
+        } else if field == "subject" && s.weight == "sample" && metric.repeat_mean && s.lineage != "" &&
+            !has(keys, s.lineage) && same(s.grain, array::push(keys, s.lineage)) {
+            s <~ {grain: keys, columns: array::push(keys, metric.field), weight: field}
+        } else { s <~ {reason: "统计总体或再聚合粒度不成立"} }
+    } else { s <~ {reason: "操作所需的列、时钟或身份不可用"} }
+};
+
+def atom: Fn(String, String, Array(String)) -> Step = fn(op, field, keys) { {op, field, keys, reverse: False} };
+def expand: Fn(Recipe, Facts, String) -> Array(Step) = fn(recipe, d, weight) {
+    let keys = if recipe.reference == "" { ["day"] } else { ["day", recipe.reference] };
+    array::concat([
+        if recipe.reference == "" { [] } else { [atom("Reference", recipe.reference, [recipe.entity])] },
+        [atom("Filter", recipe.scope, []), atom("Filter", d.clock, []), atom("Day", d.clock, [])],
+        if weight == "subject" || array::any(d.members, fn(m) {
+            m.field == recipe.subject && m.field == d.subject && m.reference != ""
+        }) { [atom("Identify", recipe.subject, [])] } else { [] },
+        if weight == "subject" { [atom("Mean", "sample", array::push(keys, recipe.subject))] } else { [] },
+        [atom("Mean", weight, keys)]
+    ])
+};
+
+pub def dispatch: Fn(Catalog, Array(Recipe), String, Value) -> Value = fn(c, recipes, method, input) {
+    let q = codec::decode@[Request](input).unwrap!();
+    let found = array::find(c.facts, fn(f) { f.dataset == q.dataset });
+    let available = array::filter(array::concat([c.recipes, recipes]), fn(r) { r.dataset == q.dataset });
+    let initial = {grain: [], columns: [], cursor: q.dataset, expanded: False,
+        identity: "", lineage: "", weight: "", reason: ""}.ty!(State);
+    def reject: Fn(String, String) -> Value = fn(status, reason) {
+        codec::encode({status, state: initial <~ {reason}, evidence: [], traceable: False}.ty!(Result))
+    };
+    match found {
+        None => reject("Blocked", "未知数据集"),
+        Some(d) => if method == "capability.discover" {
+            codec::encode({facts: d, recipes: available, relations: array::filter(c.relations, fn(r) {
+                r.from == d.dataset || r.to == d.dataset
+            })}.ty!(Discovery))
+        } else { match array::find(d.members, fn(m) { m.observation && m.field == q.metric }) {
+            None => reject("Blocked", "缺少观测指标"),
+            Some(metric) => {
+                let recipe = array::find(available, fn(r) { r.name == q.recipe });
+                let weight = if q.weight == "" { q.policy } else { q.weight };
+                let steps = match recipe {
+                    Some(r) => expand(r, d, weight),
+                    None => q.steps
+                };
+                if d.grain == [] { reject("Blocked", "缺少采样粒度") }
+                else if (method == "capability.compose" || q.recipe != "") && recipe == None {
+                    reject("Blocked", "未注册的组合")
+                } else if recipe != None && q.steps != [] && q.steps != steps {
+                    reject("Blocked", "声明的操作序列与模型组合不一致")
+                } else if recipe != None && weight == "" { reject("Ambiguous", "请选择采样或主体等权") }
+                else if recipe != None && weight != "sample" && weight != "subject" { reject("Blocked", "未知统计权重") }
+                else if match recipe {
+                    Some(r) => !same(d.grain, [r.scope, r.subject, d.clock]),
+                    None => False
+                } { reject("Blocked", "组合与观测粒度不一致") }
+                else if array::length(steps) > 64 { reject("Blocked", "操作过多") }
+                else {
+                    let start = initial <~ {grain: d.grain, columns: array::map(d.members, fn(m) { m.field })};
+                    let result = array::fold(steps, {status: "Proven", state: start, evidence: [], traceable: False}.ty!(Result),
+                        fn(acc, step) {
+                            if acc.status == "Blocked" { acc } else {
+                                let after = apply(c, d, metric, acc.state, step);
+                                acc <~ {state: after, status: if after.reason == "" { "Proven" } else { "Blocked" },
+                                    evidence: array::push(acc.evidence, {step, after}.ty!(Proof))}
+                            }
+                        });
+                    let s = result.state;
+                    let traceable = s.reason == "" && s.lineage != "" && s.grain != [] && has(s.columns, metric.field);
+                    let mismatch = method == "capability.verify" && s.reason == "" &&
+                        (s.weight == "" || s.weight != weight || !same(s.grain, q.expected) ||
+                         !has(s.columns, metric.field) || q.trace && !traceable);
+                    let checked = if mismatch {
+                        result <~ {status: "Blocked", state: s <~ {reason: "结果粒度、权重或下钻条件不匹配"}}
+                    } else { result <~ {traceable} };
+                    if method == "capability.explain" {
+                        let candidate = array::find(c.candidates, fn(item) {
+                            item.dataset == d.dataset && item.metric == metric.field
+                        });
+                        codec::encode({facts: d, metric, candidate, result: checked,
+                            weight_source: if recipe == None { "steps" } else if q.weight == "" { "policy" } else { "request" }
+                        }.ty!(Explanation))
+                    } else { codec::encode(checked) }
+                }
+            }
+        } }
+    }
+};

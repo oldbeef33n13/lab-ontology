@@ -1,6 +1,7 @@
 use ontology::virtual_subdatasets as virtual;
 pub mod typed;
 use ontology::publication;
+use ontology::goal;
 use ontology::typed_query;
 use ontology::intent;
 use ontology::typed_query_protocol as protocol;
@@ -648,7 +649,9 @@ impl service::TransformService for ModelService {
     },
     transform: fn(self, input) {
         let request = codec::decode@[ModelRequest](input).unwrap!();
-        if request.method == "expand_union" {
+        if request.method == "capability.solve" {
+            goal::solve(self.program.capabilities, [device_all, device_managed], request.input)
+        } else if request.method == "expand_union" {
             expand([device_all, device_managed, cpu_all, memory_all, component_scope(True,False), component_scope(False,False), component_scope(False,True)], request.input)
         } else { publication::dispatch(self.program, input) }
     },

@@ -1,4 +1,6 @@
 use crate::virtual_subdatasets as virtual;
+use crate::capability;
+use crate::goal;
 use crate::quantity as quantity;
 # 模型发布：知识载荷、公开类型、codec 与两阶段查询协议。
 use crate::typed_query as typed_query;
@@ -41,6 +43,7 @@ type ContractBody = struct {
     casts_digest: String
 };
 type Program = struct {
+    capabilities: capability::Catalog,
     contract: Value,
     transform: Fn(Value) -> Value
 };
@@ -196,7 +199,7 @@ def prepare_with_alignments: Fn(edsl::PreparedPayload, String, Array((String, ty
         let (from, to, cardinality) = if reverse { (edge.to,edge.from,edge.fromCardinality) }
             else { (edge.from,edge.to,edge.toCardinality) };
         if from != dataset_id(source) || to != dataset_id(target) ||
-            (cardinality != edsl::Cardinality::Optional && cardinality != edsl::Cardinality::One) {
+            !capability::preserves(cardinality) {
             fail!("observation path must select at most one target per sample", symbol)
         } else { () }
     };
@@ -285,6 +288,7 @@ def prepare_with_alignments: Fn(edsl::PreparedPayload, String, Array((String, ty
     );
 
     {
+        capabilities: capability::prepare(model, catalog, relations, type_refs),
         contract: codec::encode(
             {
                 contract_id,
@@ -366,11 +370,23 @@ type Request = struct {
     input: Value
 };
 def dispatch: Fn(Program, Value) -> Value = fn(program, input) {
+    dispatch_with(program, [], input)
+};
+pub def dispatch_with: Fn(Program, Array(capability::Recipe), Value) -> Value = fn(program, recipes, input) {
     let request = codec::decode@[Request](input).unwrap!();
     if request.method == "contract" {
         program.contract
     } else if request.method == "transform" {
         program.transform(request.input)
+    } else if request.method == "capability.inventory" {
+        codec::encode(if program.capabilities.count { program.capabilities.inventory } else { [] })
+    } else if request.method == "capability.catalog" {
+        codec::encode(program.capabilities.candidates)
+    } else if request.method == "capability.solve" {
+        goal::solve(program.capabilities, [], request.input)
+    } else if array::any(["capability.discover", "capability.derive", "capability.compose",
+        "capability.verify", "capability.explain"], fn(name) { name == request.method }) {
+        capability::dispatch(program.capabilities, recipes, request.method, request.input)
     } else {
         fail!("unknown model publication method", request.method)
     }

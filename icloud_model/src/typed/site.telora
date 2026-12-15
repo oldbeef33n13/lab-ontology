@@ -1,3 +1,4 @@
+use ontology::capability;
 use ontology::semantic as domain;
 use ontology::enum_values as ev;
 use ontology::knowledge_policy as knowledge_policy;
@@ -31,6 +32,7 @@ type SiteType = enum {
 @g::dimensions(["site_type"])
 @r::sources("site_belongs_to_tenant", ["source_X_TENANT_VIEW_X_SITE_VIEW"])
 @r::sources("network_device_located_at_site", ["source_EntNetworkElement_X_SITE_VIEW"])
+@capability::inventory("site", "站点")
 @domain::dataset("site", "V_SITE", ["site_id"])
 @domain::relations(relations)
 @domain::alternatives(alternatives)

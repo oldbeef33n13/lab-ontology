@@ -1,4 +1,5 @@
 use super::site as site;
+use ontology::capability;
 use ontology::quantity as statistic_quantity;
 use super::metric_values as metric;
 use ontology::quantity as presentation;
@@ -27,6 +28,7 @@ def ping_statistics: samples::Group(PingResponseTime) = samples::group(
     "device_ping_response", PingResponseTime.type, samples::Statistic::Mean,
     [samples::Statistic::Min, samples::Statistic::Max], None
 );
+@capability::site_series("tenant_id", "raw_project_id", "网络设备", "台")
 @domain::bind(i::NetworkDeviceById.type, "res_id")
 @r::sources("network_device_kpi_belongs_to_network_device", ["source_EntNetworkElementView_NetworkDeviceKPI"])
 @edsl::dataset_description("网络设备整机 KPI 采样", "每行对应网络设备一个采样时刻的整机 CPU 和内存利用率。板卡的独立观测见 ic::NETWORK_BOARD_KPI。")
@@ -47,11 +49,13 @@ type NetworkDeviceKPI = struct {
     @edsl::field_role(edsl::FieldRole::Classification)
     ts: s::DateTimeUtc,
     @m::column("cpuUsage")
+    @capability::goal_alias("cpu_mean")
     @edsl::dimension_alias("device_cpu_sample", "网络设备整机 CPU 利用率")
     @g::filterable("device_cpu_sample")
     @samples::observation(metric::cpu_statistics, [])
     cpu_usage: Option(metric::CpuUtilization),
     @m::column("memUsage")
+    @capability::goal_alias("memory_mean")
     @edsl::dimension_alias("device_memory_sample", "网络设备整机内存利用率")
     @g::filterable("device_memory_sample")
     @samples::observation(metric::memory_statistics, [])

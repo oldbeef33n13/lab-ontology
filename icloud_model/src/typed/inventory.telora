@@ -1,3 +1,4 @@
+use ontology::capability;
 use super::site as site;
 pub use super::classifications::{DeviceClass, device_class_domain};
 use ontology::semantic as domain;
@@ -43,6 +44,7 @@ type DeviceStatus = enum {
 @domain::subject("Device", "id")
 @g::dimensions(["unified_status", "device_class", "manufacturer"])
 @r::sources("network_device_belongs_to_tenant", ["source_EntNetworkElement_X_TENANT_VIEW"])
+@capability::inventory("owner", "网络设备")
 @domain::dataset("network_device", "EntNetworkElementView", ["id"])
 @v::computed_domain(device_class_domain, "device_class", "classification", DeviceClass::Unknown)
 type IEntNetworkElement = struct {
@@ -126,6 +128,7 @@ type IEntNetworkElement = struct {
 
 @domain::subject("Tenant", "id")
 
+@capability::inventory("scope", "租户")
 @domain::dataset("tenant", "V_TENANT", ["id"])
 @domain::relations(relations)
 type XTenantView = struct {

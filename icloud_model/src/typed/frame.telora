@@ -1,3 +1,4 @@
+use ontology::capability;
 use super::site as site;
 use super::component_health as health;
 use ontology::semantic as domain;
@@ -15,6 +16,7 @@ type FrameByDn = struct(FrameDn);
 @domain::subject("Frame", "frame_dn")
 @g::dimensions(["unified_running_status", "admin_state"])
 @r::sources("frame_belongs_to_network_device", ["source_EntNetworkElementView_EnterpriseFrame"])
+@capability::inventory("part", "网络机框")
 @domain::dataset("frame", "EnterpriseFrame", ["frame_dn"])
 @domain::relations(relations)
 type IEnterpriseFrame = struct {

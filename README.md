@@ -2,6 +2,8 @@
 
 基于 Telora Property 的领域建模、查询语义校验与参数化 SQL 生成。
 
+[组合式指标能力](scripts/capabilities/README.md)提供模型发现、按目标搜索关系、统计推导、DARI 预检与趋势贡献设备查询。设计和验收范围见 [RFC 0014](rfcs/0014-capability-composition.md)、[RFC 0015](rfcs/0015-capability-service.md) 和 [RFC 0016](rfcs/0016-goal-composition.md)。
+
 | 目录 | 职责 |
 |---|---|
 | `ontology` | 业务类型、能力与关系声明，模型准备，查询证明，SQL 方言及服务发布 |

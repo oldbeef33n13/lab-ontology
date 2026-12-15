@@ -1,3 +1,4 @@
+use ontology::capability;
 use ontology::values as v;
 use super::site as site;
 use super::component_health as health;
@@ -18,6 +19,7 @@ type ServerFanById = struct(ComponentId);
 @r::sources("fan_parent_server", ["source_PhysicalServer_PhysicalServerFan"])
 @r::sources("fan_belongs_to_tenant", ["source_PhysicalServerFan_X_TENANT_VIEW"])
 @g::dimensions(["unified_health_status"])
+@capability::inventory("part", "服务器风扇")
 @domain::dataset("server_fan", "PhysicalServerFan", ["id"])
 @domain::relations(relations)
 @v::computed(

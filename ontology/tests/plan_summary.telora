@@ -173,7 +173,7 @@ pub def reduction_operators_monotonicity: test::Test = verify("reduction operato
     let filtered = ps::infer_summary(ps::SummaryOp::Filter, [ordered]);
     let taken = ps::infer_summary(ps::SummaryOp::Take(10), [filtered]);
     let semi = ps::infer_summary(
-        ps::SummaryOp::IdentityJoin({left_join: False, matched_keys: [], right_keys: [], right_columns: []}.ty!(ps::IdentityJoinSummary)),
+        ps::SummaryOp::IdentityJoin({inner_join: False, expand: False, left_join: False, matched_keys: [], right_keys: [], right_columns: []}.ty!(ps::IdentityJoinSummary)),
         [taken, base]
     );
     ordered.ordered &&
@@ -191,7 +191,7 @@ pub def partition_uses_matched_tuple_count: test::Test = verify("matched tuple c
     let base = make_summary([col("x"), col("y")], ps::RowBound::Unbounded, ps::KeyProof::Unknown, None);
     let ranked = make_summary([col("a"), col("b")], ps::RowBound::AtMost(5), ps::KeyProof::Unknown, None);
     let spec: ps::IdentityJoinSummary = {
-        left_join: False, matched_keys: ["x","y"], right_keys: ["a","b"], right_columns: ranked.columns
+        inner_join: False, expand: False, left_join: False, matched_keys: ["x","y"], right_keys: ["a","b"], right_columns: ranked.columns
     };
     let matched = ps::infer_summary(ps::SummaryOp::IdentityJoin(spec), [base, ranked]);
     let outer = ps::infer_summary(ps::SummaryOp::IdentityJoin(spec <~ {left_join: True}), [base, ranked]);
@@ -207,7 +207,7 @@ pub def explicit_presence_and_rename: test::Test = verify("explicit presence and
     let base = make_summary([col("x")], ps::RowBound::Unbounded, ps::KeyProof::Unknown, None);
     let ranked = make_summary([col("r")], ps::RowBound::AtMost(4), ps::KeyProof::Unknown, None);
     let spec: ps::IdentityJoinSummary = {
-        left_join: True, matched_keys: ["x"], right_keys: ["r"], right_columns: ranked.columns
+        inner_join: False, expand: False, left_join: True, matched_keys: ["x"], right_keys: ["r"], right_columns: ranked.columns
     };
     let outer = ps::infer_summary(ps::SummaryOp::IdentityJoin(spec), [base, ranked]);
     let renamed = ps::project_rows(outer, [(col("k"), Some("x")), (outer.columns[1] <~ {name:"guard"}, Some("r"))]);

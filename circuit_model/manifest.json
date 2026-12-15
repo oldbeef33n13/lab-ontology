@@ -1,0 +1,97 @@
+{
+  "id": "circuits",
+  "version": "1",
+  "catalog": {},
+  "tables": {
+    "probes": {
+      "identity": [
+        "circuit",
+        "ts"
+      ],
+      "columns": {
+        "tenant_id": "text",
+        "region": "text",
+        "circuit": "text",
+        "ts": "integer",
+        "sent": "integer",
+        "lost": "integer",
+        "rtt": "real"
+      }
+    }
+  },
+  "semantics": {
+    "subject": "circuit",
+    "subjectKey": [
+      "circuit"
+    ],
+    "group": [
+      "region",
+      "day"
+    ],
+    "streams": {
+      "samples": {
+        "source": "probes",
+        "clock": "ts"
+      }
+    },
+    "measures": {
+      "packet_day": {
+        "stream": "samples",
+        "value": "lost",
+        "divisor": "sent",
+        "aggregate": "ratioOfSums",
+        "bounded": true,
+        "as": "fraction"
+      },
+      "delay_day": {
+        "stream": "samples",
+        "value": "rtt",
+        "range": [
+          0,
+          60000
+        ],
+        "aggregate": "mean",
+        "as": "latency"
+      }
+    },
+    "exists": {},
+    "relations": [],
+    "rollups": {},
+    "shares": {},
+    "expressions": {
+      "metrics": {
+        "loss": {
+          "port": "packet_day",
+          "label": "按发包量加权的日丢包率",
+          "unit": "percent",
+          "factor": 100
+        },
+        "delay": {
+          "port": "delay_day",
+          "label": "日均往返时延",
+          "unit": "unit:ms"
+        }
+      }
+    }
+  },
+  "rules": {
+    "identity": "专线按区域和 UTC 日统计，每条专线只计一次。",
+    "validity": "丢包率为有效丢包数之和除以有效发包数之和。零发包、丢包数为负或超过发包数的记录不参与丢包统计。时延独立判断。"
+  },
+  "indicators": {
+    "lossy": {
+      "label": "日丢包率超过 1% 的专线占比（示例）",
+      "expression": {
+        "population": [
+          "loss"
+        ],
+        "match": {
+          "field": "loss",
+          "op": "gt",
+          "value": 1,
+          "unit": "percent"
+        }
+      }
+    }
+  }
+}

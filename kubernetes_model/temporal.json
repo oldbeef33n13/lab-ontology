@@ -1,0 +1,24 @@
+{
+  "tables": {
+    "capacity": {
+      "columns":{"tenant_id":"text","cluster_id":"text","ts":"integer","used_mc":"real","allocatable_mc":"real",
+        "used_bytes":"real","allocatable_bytes":"real"},
+      "identity":["cluster_id","ts"]
+    }
+  },
+  "temporal":{
+    "series":{
+      "pod":{
+        "keys":["cluster_id","namespace","uid"],"port":"container_samples","clock":"ts","step":86400,
+        "metrics":{"restarts":{"kind":"sum","value":"delta","unit":"count","min":0,"permit":"interval_delta"}}
+      },
+      "cluster":{
+        "keys":["cluster_id"],"port":"capacity","clock":"ts","step":300,"aligned":true,
+        "metrics":{
+          "cpu":{"kind":"ratio","value":"used_mc","divisor":"allocatable_mc","unit":"percent","min":0},
+          "memory":{"kind":"ratio","value":"used_bytes","divisor":"allocatable_bytes","unit":"percent","min":0}
+        }
+      }
+    }
+  }
+}

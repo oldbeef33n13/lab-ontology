@@ -1,3 +1,4 @@
+use ontology::capability;
 use ontology::quantity as presentation;
 use ontology::semantic as domain;
 use ontology::enum_values as ev;
@@ -26,6 +27,7 @@ use ontology::quantity::{Ratio, Megabytes};
     ["source_HuaweiStorageDeviceAssociationX_TENANT_VIEW"]
 )
 @r::sources("storage_device_site", ["source_HuaweiStorageDeviceAssociationX_SITE_VIEW"])
+@capability::inventory("owner", "存储设备")
 @domain::dataset("storage_device", "HuaweiStorageDevice", ["id"])
 @domain::relations(relations)
 @domain::alternatives(alternatives)

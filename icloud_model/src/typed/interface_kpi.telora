@@ -1,4 +1,5 @@
 use super::site as site;
+use ontology::capability;
 use super::metric_values as metric;
 use ontology::quantity as statistic_quantity;
 use ontology::quantity as presentation;
@@ -25,6 +26,7 @@ use ontology::quantity::{Percent};
 )
 @presentation::unit("byte/s", "data_rate", 1.0)
 type ReportedOctetsRate = struct(Float);
+@capability::site_series("tenant_id", "raw_project_id", "网络端口", "个端口")
 @domain::bind(p::PortById.type, "res_id")
 @r::sources("interface_kpi_of_port", ["source_EnterpriseNetworkLTP_NetworkDeviceInterfaceKPI"])
 @domain::dataset("interface_kpi", "NetworkDeviceInterfaceKPI", ["res_id", "tenant_id", "ts"])
@@ -35,6 +37,7 @@ type NetworkDeviceInterfaceKPI = struct {
     @g::filterable("interface_kpi_res_id")
     res_id: domain::Reference(p::PortById),
     @m::column("tenantId")
+    @g::filterable("tenant_id")
     tenant_id: i::TenantId,
     @g::filterable("interface_kpi_ts_raw")
     @g::utc_bucket_view("interface_kpi_utc_hour", qb::UtcBucketUnit::Hour)
@@ -63,11 +66,13 @@ type NetworkDeviceInterfaceKPI = struct {
     @domain::attribute("interface_name")
     interface_name: String,
     @m::column("ifInBandRate")
+    @capability::goal_alias("port_in_mean")
     @edsl::dimension_alias("if_in_band_rate", "接口流入带宽利用率")
     @g::filterable("if_in_band_rate")
     @samples::observation(metric::InboundBandwidthUtilization_statistics, [])
     raw_if_in_band_rate: Option(metric::InboundBandwidthUtilization),
     @m::column("ifOutBandRate")
+    @capability::goal_alias("port_out_mean")
     @edsl::dimension_alias("if_out_band_rate", "接口流出带宽利用率")
     @g::filterable("if_out_band_rate")
     @samples::observation(metric::OutboundBandwidthUtilization_statistics, [])
