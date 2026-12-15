@@ -1,7 +1,7 @@
 # 有界目标搜索。业务名来自已发布的数据集与抽象联合，调用方不指定连接路径。
 use crate::capability as cap;
 use crate::typed_query as typed;
-use crate::abstract_union::{AbstractDatasetUnion};
+use crate::abstract_union::{UnionSet};
 use std::array as array;
 use std::codec as codec;
 use std::value::{Value};
@@ -22,7 +22,7 @@ type Plan = struct {
 type Answer = struct { status: String, reason: String, plan: Option(Plan), proof: String };
 
 def contains: Fn(Array(String), String) -> Bool = fn(xs, k) { array::any(xs, fn(x) { x == k }) };
-def edges: Fn(cap::Catalog, Array(AbstractDatasetUnion)) -> Array(Edge) = fn(c, unions) {
+def edges: Fn(cap::Catalog, Array(UnionSet)) -> Array(Edge) = fn(c, unions) {
     let ordinary = array::flat_map(c.relations, fn(r) {
         if cap::preserves(r.toCardinality) {
             [{symbol: r.symbol, origin: r.from, target: r.to, absent: []}.ty!(Edge)]
@@ -84,7 +84,7 @@ def dependencies: Fn(String, Bool) -> Array(String) = fn(kind, restricted) {
     }
 };
 
-pub def solve: Fn(cap::Catalog, Array(AbstractDatasetUnion), Value) -> Value = fn(c, unions, input) {
+pub def solve: Fn(cap::Catalog, Array(UnionSet), Value) -> Value = fn(c, unions, input) {
     let q = codec::decode@[Goal](input).unwrap!();
     def reject: Fn(String, String) -> Value = fn(status, reason) {
         codec::encode({status, reason, plan: None, proof: ""}.ty!(Answer))

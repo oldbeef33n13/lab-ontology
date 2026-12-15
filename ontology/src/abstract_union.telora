@@ -2,31 +2,36 @@ use std::array as array;
 use std::codec as codec;
 use std::value::{Value};
 
-pub type AbstractDatasetUnionMember = struct {
+pub type UnionSetMember = struct {
     traits: Array((String, String)),
     dataset: String,
     fields: Array((String, String)),
+    variants: Array((String, Array((String, String)))),
+    domains: Array((String, Array(String))),
     constants: Array((String, String))
 };
-pub type AbstractDatasetUnionRelationMember = struct { dataset: String, relation: Option(String), reversed: Bool, absent: Option(Bool) };
+pub type UnionSetRelationMember = struct { dataset: String, relation: Option(String), reversed: Bool, absent: Option(Bool) };
 pub type UnionCardinality = struct { from: String, to: String };
-pub type AbstractDatasetUnionRelation = struct {
+pub type UnionSetRelation = struct {
     symbol: String,
     peer: String,
     description: String,
     cardinality: Option(UnionCardinality),
-    members: Array(AbstractDatasetUnionRelationMember)
+    members: Array(UnionSetRelationMember)
 };
-pub type AbstractDatasetUnion = struct {
+pub type UnionSet = struct {
     id: String,
     all: Option(String),
     rowType: String,
     identityKeys: Array(String),
+    subjectKeys: Array(String),
+    subjectAttributes: Array(String),
+    referenceKeys: Array(String),
     description: String,
     names: Array(String),
     datasets: Array(String),
-    members: Array(AbstractDatasetUnionMember),
-    relations: Array(AbstractDatasetUnionRelation)
+    members: Array(UnionSetMember),
+    relations: Array(UnionSetRelation)
 };
 # The host binds source names and numbers predicates in postorder. Decisions
 # refer to those indices so a residual expression keeps its original location.
@@ -36,10 +41,10 @@ type Request = struct { id: String, datasets: Array(String), tests: Array(Test),
 type Decision = struct { index: Int, literal: Option(Bool) };
 type Branch = struct {
     dataset: String, decisions: Array(Decision), empty: Bool,
-    edges: Array(Option(AbstractDatasetUnionRelationMember)), retain: Bool
+    edges: Array(Option(UnionSetRelationMember)), retain: Bool
 };
 
-def specialize: Fn(AbstractDatasetUnionMember, Array(Test)) -> Array(Decision) = fn(member, tests) {
+def specialize: Fn(UnionSetMember, Array(Test)) -> Array(Decision) = fn(member, tests) {
     array::fold(array::enumerate(tests), [].ty!(Array(Decision)), fn(done, entry) {
         let test = entry.1;
         let residual = {index: entry.0, literal: None}.ty!(Decision);
@@ -49,7 +54,8 @@ def specialize: Fn(AbstractDatasetUnionMember, Array(Test)) -> Array(Decision) =
             let neutral = Some(test.op == "&&");
             if left.literal == neutral { right }
             else if right.literal == neutral { left }
-            else if left.literal != None && right.literal != None { left }
+            else if left.literal != None { left }
+            else if right.literal != None { right }
             else { residual }
         } else if test.op == "==" || test.op == "!=" || test.op == "in" {
             match array::find(member.constants, fn(pair) { pair.0 == test.field }) {
@@ -64,7 +70,7 @@ def specialize: Fn(AbstractDatasetUnionMember, Array(Test)) -> Array(Decision) =
     })
 };
 
-pub def expand: Fn(Array(AbstractDatasetUnion), Value) -> Value = fn(unions, input) {
+pub def expand: Fn(Array(UnionSet), Value) -> Value = fn(unions, input) {
     let request = codec::decode@[Request](input).unwrap!();
     let union = match array::find(unions, fn(u) { u.id == request.id }) { Some(x) => x, None => fail!("unpublished abstract union member or relation", input) };
     let relations = array::map(request.edges, fn(edge) {
@@ -73,7 +79,17 @@ pub def expand: Fn(Array(AbstractDatasetUnion), Value) -> Value = fn(unions, inp
     codec::encode(array::map(request.datasets, fn(dataset) {
         let member = match array::find(union.members, fn(m) { m.dataset == dataset }) { Some(x) => x, None => fail!("unpublished abstract union member or relation", input) };
         let decisions = specialize(member, request.tests);
-        let empty = array::any(request.roots, fn(root) { decisions[root].literal == Some(False) });
+        # An empty intersection excludes a branch only when null also fails
+        # the filter. Never replace a nullable comparison inside a predicate.
+        let empty = array::any(request.roots, fn(root) {
+            let test = request.tests[root];
+            decisions[root].literal == Some(False) || (test.op == "reject_missing" &&
+                array::any(member.domains, fn(domain) {
+                    domain.0 == test.field && !array::any(domain.1, fn(value) {
+                        array::any(test.choices, fn(choice) { choice == value })
+                    })
+                }))
+        });
         let edges = array::map(relations, fn(r) {
             array::find(r.members, fn(mapping) { mapping.dataset == dataset })
         });

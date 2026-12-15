@@ -218,237 +218,237 @@ issues:
   invalidUi:
   - T_CURRENT_ALARM.CHANGEFLAG
   ambiguous:
-  - symbol: ic::NETWORK_DEVICE::serial_identity
+  - symbol: ic::NetworkDevice::SOURCE::serial_identity
     source: EntNetworkElementView.sn
-  - symbol: ic::NETWORK_DEVICE::sn
+  - symbol: ic::NetworkDevice::SOURCE::sn
     source: EntNetworkElementView.sn
-  - symbol: ic::SERVER_DEVICE::serial_identity
+  - symbol: ic::ServerDevice::SOURCE::serial_identity
     source: PhysicalServerView.sn
-  - symbol: ic::SERVER_DEVICE::sn
+  - symbol: ic::ServerDevice::SOURCE::sn
     source: PhysicalServerView.sn
-  - symbol: ic::STORAGE_DEVICE::serial_identity
+  - symbol: ic::StorageDevice::SOURCE::serial_identity
     source: HuaweiStorageDevice.sn
-  - symbol: ic::STORAGE_DEVICE::sn
+  - symbol: ic::StorageDevice::SOURCE::sn
     source: HuaweiStorageDevice.sn
-  - symbol: ic::CURRENT_ALARM::strext8
+  - symbol: ic::CurrentAlarm::SOURCE::strext8
     source: T_CURRENT_ALARM.STREXT8
-  - symbol: ic::CURRENT_ALARM::strext8_site
+  - symbol: ic::CurrentAlarm::SOURCE::strext8_site
     source: T_CURRENT_ALARM.STREXT8
-  - symbol: ic::COLLABORATION_DEVICE::serial_identity
+  - symbol: ic::CollaborationDevice::SOURCE::serial_identity
     source: EntCollaborationElement.sn
-  - symbol: ic::COLLABORATION_DEVICE::sn
+  - symbol: ic::CollaborationDevice::SOURCE::sn
     source: EntCollaborationElement.sn
   computed:
-  - symbol: ic::NETWORK_DEVICE::device_ip_address_ipv4
+  - symbol: ic::NetworkDevice::SOURCE::device_ip_address_ipv4
     source: EntNetworkElementView.ipAddress
-  - symbol: ic::NETWORK_DEVICE::device_class
+  - symbol: ic::NetworkDevice::SOURCE::device_class
     source: EntNetworkElementView.classification
-  - symbol: ic::NETWORK_PORT::ip_address_ipv4
+  - symbol: ic::NetworkPort::SOURCE::ip_address_ipv4
     source: EnterpriseNetworkLTP.ipAddress
-  - symbol: ic::NETWORK_PORT::duplex_mode
+  - symbol: ic::NetworkPort::SOURCE::duplex_mode
     source: EnterpriseNetworkLTP.duplexMode
-  - symbol: ic::NETWORK_INTERFACE_KPI::interface_kpi_utc_hour
+  - symbol: ic::NetworkInterfaceKpi::SOURCE::interface_kpi_utc_hour
     source: NetworkDeviceInterfaceKPI.ts
-  - symbol: ic::NETWORK_INTERFACE_KPI::interface_kpi_utc_day
+  - symbol: ic::NetworkInterfaceKpi::SOURCE::interface_kpi_utc_day
     source: NetworkDeviceInterfaceKPI.ts
-  - symbol: ic::NETWORK_INTERFACE_KPI::interface_kpi_utc_month
+  - symbol: ic::NetworkInterfaceKpi::SOURCE::interface_kpi_utc_month
     source: NetworkDeviceInterfaceKPI.ts
-  - symbol: ic::SERVER_DEVICE::ip_address_ipv4
+  - symbol: ic::ServerDevice::SOURCE::ip_address_ipv4
     source: PhysicalServerView.ipAddress
-  - symbol: ic::SERVER_KPI::server_kpi_utc_hour
+  - symbol: ic::ServerKpi::SOURCE::server_kpi_utc_hour
     source: ServerDeviceKPI.ts
-  - symbol: ic::SERVER_KPI::server_kpi_utc_day
+  - symbol: ic::ServerKpi::SOURCE::server_kpi_utc_day
     source: ServerDeviceKPI.ts
-  - symbol: ic::SERVER_KPI::server_kpi_utc_month
+  - symbol: ic::ServerKpi::SOURCE::server_kpi_utc_month
     source: ServerDeviceKPI.ts
-  - symbol: ic::SERVER_POWER_SUPPLY::redundancy_mode
+  - symbol: ic::ServerPowerSupply::SOURCE::redundancy_mode
     source: PhysicalServerPSU.redundancyMode
-  - symbol: ic::SERVER_POWER_SUPPLY::work_mode
+  - symbol: ic::ServerPowerSupply::SOURCE::work_mode
     source: PhysicalServerPSU.workMode
-  - symbol: ic::SERVER_MEMORY::type
+  - symbol: ic::ServerMemory::SOURCE::type
     source: PhysicalServerMemory.type
-  - symbol: ic::STORAGE_DEVICE::ip_address_ipv4
+  - symbol: ic::StorageDevice::SOURCE::ip_address_ipv4
     source: HuaweiStorageDevice.ipAddress
-  - symbol: ic::NETWORK_SLOT::slot_is_daughter_card
+  - symbol: ic::NetworkSlot::SOURCE::slot_is_daughter_card
     source: EnterpriseSlot.isDaughterCard
-  - symbol: ic::PON_DEVICE::ip_address_ipv4
+  - symbol: ic::PonDevice::SOURCE::ip_address_ipv4
     source: EntPonElement.ipAddress
-  - symbol: ic::PON_ONU::ip_address_ipv4
+  - symbol: ic::PonDevice::ONU::ip_address_ipv4
     source: EntPonElement.ipAddress
-  - symbol: ic::PON_OLT::ip_address_ipv4
+  - symbol: ic::PonDevice::OLT::ip_address_ipv4
     source: EntPonElement.ipAddress
-  - symbol: ic::PON_ONU_KPI::onu_utc_hour
+  - symbol: ic::PonOnuKpi::SOURCE::onu_utc_hour
     source: PonDeviceOnuKPI.ts
-  - symbol: ic::PON_ONU_KPI::onu_utc_day
+  - symbol: ic::PonOnuKpi::SOURCE::onu_utc_day
     source: PonDeviceOnuKPI.ts
-  - symbol: ic::PON_ONU_KPI::onu_utc_month
+  - symbol: ic::PonOnuKpi::SOURCE::onu_utc_month
     source: PonDeviceOnuKPI.ts
-  - symbol: ic::PON_PORT_KPI::pon_port_kpi_utc_hour
+  - symbol: ic::PonPortKpi::SOURCE::pon_port_kpi_utc_hour
     source: PonDevicePonPortKPI.ts
-  - symbol: ic::PON_PORT_KPI::pon_port_kpi_utc_day
+  - symbol: ic::PonPortKpi::SOURCE::pon_port_kpi_utc_day
     source: PonDevicePonPortKPI.ts
-  - symbol: ic::PON_PORT_KPI::pon_port_kpi_utc_month
+  - symbol: ic::PonPortKpi::SOURCE::pon_port_kpi_utc_month
     source: PonDevicePonPortKPI.ts
-  - symbol: ic::AP_RADIO_SSID_KPI::ap_radio_ssid_kpi_utc_hour
+  - symbol: ic::ApRadioSsidKpi::SOURCE::ap_radio_ssid_kpi_utc_hour
     source: NetworkApRadioSsidKPI.ts
-  - symbol: ic::AP_RADIO_SSID_KPI::ap_radio_ssid_kpi_utc_day
+  - symbol: ic::ApRadioSsidKpi::SOURCE::ap_radio_ssid_kpi_utc_day
     source: NetworkApRadioSsidKPI.ts
-  - symbol: ic::AP_RADIO_SSID_KPI::ap_radio_ssid_kpi_utc_month
+  - symbol: ic::ApRadioSsidKpi::SOURCE::ap_radio_ssid_kpi_utc_month
     source: NetworkApRadioSsidKPI.ts
-  - symbol: ic::NETWORK_DEVICE_KPI::device_kpi_utc_hour
+  - symbol: ic::NetworkDeviceKpi::SOURCE::device_kpi_utc_hour
     source: NetworkDeviceKPI.ts
-  - symbol: ic::NETWORK_DEVICE_KPI::device_kpi_utc_day
+  - symbol: ic::NetworkDeviceKpi::SOURCE::device_kpi_utc_day
     source: NetworkDeviceKPI.ts
-  - symbol: ic::NETWORK_DEVICE_KPI::device_kpi_utc_month
+  - symbol: ic::NetworkDeviceKpi::SOURCE::device_kpi_utc_month
     source: NetworkDeviceKPI.ts
-  - symbol: ic::CURRENT_ALARM::resource_type
+  - symbol: ic::CurrentAlarm::SOURCE::resource_type
     source: T_CURRENT_ALARM.METYPE
-  - symbol: ic::CURRENT_ALARM::origin_system_type
+  - symbol: ic::CurrentAlarm::SOURCE::origin_system_type
     source: T_CURRENT_ALARM.ORIGINSYSTEMTYPE
-  - symbol: ic::PHYSICAL_LINK::physical_link_a_ne_ip_ipv4
+  - symbol: ic::PhysicalLink::SOURCE::physical_link_a_ne_ip_ipv4
     source: EnterprisePhysicalLink.aNeIp
-  - symbol: ic::PHYSICAL_LINK::physical_link_a_port_ip_ipv4
+  - symbol: ic::PhysicalLink::SOURCE::physical_link_a_port_ip_ipv4
     source: EnterprisePhysicalLink.aPortIp
-  - symbol: ic::PHYSICAL_LINK::z_ne_ip_ipv4
+  - symbol: ic::PhysicalLink::SOURCE::z_ne_ip_ipv4
     source: EnterprisePhysicalLink.zNeIp
-  - symbol: ic::PHYSICAL_LINK::z_port_ip_ipv4
+  - symbol: ic::PhysicalLink::SOURCE::z_port_ip_ipv4
     source: EnterprisePhysicalLink.zPortIp
-  - symbol: ic::COLLABORATION_DEVICE::ip_address_ipv4
+  - symbol: ic::CollaborationDevice::SOURCE::ip_address_ipv4
     source: EntCollaborationElement.ipAddress
-  - symbol: ic::TERMINAL_DEVICE::ip_ipv4
+  - symbol: ic::TerminalDevice::SOURCE::ip_ipv4
     source: EntTerminalElement.ip
-  - symbol: ic::FC_SWITCH::ip_address_ipv4
+  - symbol: ic::FcSwitch::SOURCE::ip_address_ipv4
     source: FCSwitchDevice.ipAddress
-  - symbol: ic::NETWORK_AP_KPI::utc_hour
+  - symbol: ic::NetworkApKpi::SOURCE::utc_hour
     source: NetworkAPKPI.ts
-  - symbol: ic::NETWORK_AP_KPI::utc_day
+  - symbol: ic::NetworkApKpi::SOURCE::utc_day
     source: NetworkAPKPI.ts
-  - symbol: ic::NETWORK_AP_KPI::utc_month
+  - symbol: ic::NetworkApKpi::SOURCE::utc_month
     source: NetworkAPKPI.ts
-  - symbol: ic::NETWORK_AP_RADIO_KPI::utc_hour
+  - symbol: ic::NetworkApRadioKpi::SOURCE::utc_hour
     source: NetworkApRadioKPI.ts
-  - symbol: ic::NETWORK_AP_RADIO_KPI::utc_day
+  - symbol: ic::NetworkApRadioKpi::SOURCE::utc_day
     source: NetworkApRadioKPI.ts
-  - symbol: ic::NETWORK_AP_RADIO_KPI::utc_month
+  - symbol: ic::NetworkApRadioKpi::SOURCE::utc_month
     source: NetworkApRadioKPI.ts
-  - symbol: ic::NETWORK_BOARD_KPI::utc_hour
+  - symbol: ic::NetworkBoardKpi::SOURCE::utc_hour
     source: NetworkDeviceBoardKPI.ts
-  - symbol: ic::NETWORK_BOARD_KPI::utc_day
+  - symbol: ic::NetworkBoardKpi::SOURCE::utc_day
     source: NetworkDeviceBoardKPI.ts
-  - symbol: ic::NETWORK_BOARD_KPI::utc_month
+  - symbol: ic::NetworkBoardKpi::SOURCE::utc_month
     source: NetworkDeviceBoardKPI.ts
-  - symbol: ic::NETWORK_ONLINE_KPI::utc_hour
+  - symbol: ic::NetworkOnlineKpi::SOURCE::utc_hour
     source: DeviceOnlineKPI.ts
-  - symbol: ic::NETWORK_ONLINE_KPI::utc_day
+  - symbol: ic::NetworkOnlineKpi::SOURCE::utc_day
     source: DeviceOnlineKPI.ts
-  - symbol: ic::NETWORK_ONLINE_KPI::utc_month
+  - symbol: ic::NetworkOnlineKpi::SOURCE::utc_month
     source: DeviceOnlineKPI.ts
-  - symbol: ic::SERVER_OPTICAL_MODULE::trans_type
+  - symbol: ic::ServerOpticalModule::SOURCE::trans_type
     source: PhysicalServerOpticalModule.transType
-  - symbol: ic::SERVER_PROCESSOR::server_processor_frequency
+  - symbol: ic::ServerProcessor::SOURCE::server_processor_frequency
     source: PhysicalServerProcessor.frequency
-  - symbol: ic::SERVER_PROCESSOR::processor_type
+  - symbol: ic::ServerProcessor::SOURCE::processor_type
     source: PhysicalServerProcessor.processorType
-  - symbol: ic::PON_ETHERNET_PORT_KPI::utc_hour
+  - symbol: ic::PonEthernetPortKpi::SOURCE::utc_hour
     source: PonDeviceEthernetPortKPI.ts
-  - symbol: ic::PON_ETHERNET_PORT_KPI::utc_day
+  - symbol: ic::PonEthernetPortKpi::SOURCE::utc_day
     source: PonDeviceEthernetPortKPI.ts
-  - symbol: ic::PON_ETHERNET_PORT_KPI::utc_month
+  - symbol: ic::PonEthernetPortKpi::SOURCE::utc_month
     source: PonDeviceEthernetPortKPI.ts
-  - symbol: ic::PON_DEVICE_KPI::utc_hour
+  - symbol: ic::PonDeviceKpi::SOURCE::utc_hour
     source: PonDeviceKPI.ts
-  - symbol: ic::PON_DEVICE_KPI::utc_day
+  - symbol: ic::PonDeviceKpi::SOURCE::utc_day
     source: PonDeviceKPI.ts
-  - symbol: ic::PON_DEVICE_KPI::utc_month
+  - symbol: ic::PonDeviceKpi::SOURCE::utc_month
     source: PonDeviceKPI.ts
-  - symbol: ic::STORAGE_BACKUP_POWER::remain_life_days
+  - symbol: ic::StorageBackupPower::SOURCE::remain_life_days
     source: SYS_BackupPower.remainLifeDays
-  - symbol: ic::STORAGE_CHASSIS::cur_supply_mode
+  - symbol: ic::StorageChassis::SOURCE::cur_supply_mode
     source: SYS_Chassis.curSupplyMode
-  - symbol: ic::STORAGE_CHASSIS::system_supply_mode
+  - symbol: ic::StorageChassis::SOURCE::system_supply_mode
     source: SYS_Chassis.systemSupplyMode
-  - symbol: ic::STORAGE_CHASSIS::board_type
+  - symbol: ic::StorageChassis::SOURCE::board_type
     source: SYS_Chassis.boardType
-  - symbol: ic::STORAGE_FAN::type
+  - symbol: ic::StorageFan::SOURCE::type
     source: SYS_Fan.type
-  - symbol: ic::STORAGE_FAN::board_type
+  - symbol: ic::StorageFan::SOURCE::board_type
     source: SYS_Fan.boardType
-  - symbol: ic::STORAGE_POWER_SUPPLY::board_type
+  - symbol: ic::StoragePowerSupply::SOURCE::board_type
     source: SYS_PowerSupply.boardType
-  - symbol: ic::STORAGE_PORT::ipv4_gateway_ipv4
+  - symbol: ic::StoragePort::SOURCE::ipv4_gateway_ipv4
     source: SYS_StoragePort.ipv4Gateway
-  - symbol: ic::STORAGE_PORT::mgmt_ip_ipv4
+  - symbol: ic::StoragePort::SOURCE::mgmt_ip_ipv4
     source: SYS_StoragePort.mgmtIp
-  - symbol: ic::STORAGE_DEVICE_KPI::utc_hour
+  - symbol: ic::StorageDeviceKpi::SOURCE::utc_hour
     source: StorageDeviceKPI.ts
-  - symbol: ic::STORAGE_DEVICE_KPI::utc_day
+  - symbol: ic::StorageDeviceKpi::SOURCE::utc_day
     source: StorageDeviceKPI.ts
-  - symbol: ic::STORAGE_DEVICE_KPI::utc_month
+  - symbol: ic::StorageDeviceKpi::SOURCE::utc_month
     source: StorageDeviceKPI.ts
-  - symbol: ic::STORAGE_DISK_KPI::utc_hour
+  - symbol: ic::StorageDiskKpi::SOURCE::utc_hour
     source: StorageHardDriveKPI.ts
-  - symbol: ic::STORAGE_DISK_KPI::utc_day
+  - symbol: ic::StorageDiskKpi::SOURCE::utc_day
     source: StorageHardDriveKPI.ts
-  - symbol: ic::STORAGE_DISK_KPI::utc_month
+  - symbol: ic::StorageDiskKpi::SOURCE::utc_month
     source: StorageHardDriveKPI.ts
   unresolvedVariant:
-  - ic::SITE::site_type::Offline
-  - ic::SITE::site_type::Online
-  - ic::STORAGE_PORT::running_status::Disconnected
+  - ic::Site::SOURCE::site_type::Offline
+  - ic::Site::SOURCE::site_type::Online
+  - ic::StoragePort::SOURCE::running_status::Disconnected
   missingColumn:
-  - symbol: ic::NETWORK_OPTICAL_MODULE::network_optical_module_id
+  - symbol: ic::NetworkOpticalModule::SOURCE::network_optical_module_id
     source: EnterpriseOpticalModule.id
-  - symbol: ic::STORAGE_DISK::storage_disk_id
+  - symbol: ic::StorageDisk::SOURCE::storage_disk_id
     source: SYS_StorageDisk.id
   noLineage:
-  - ic::CURRENT_ALARM::main_device_id
-  - ic::NETWORK_FAN::admin_status
-  - ic::NETWORK_FAN::frame_native_id
-  - ic::NETWORK_FAN::hard_version
-  - ic::NETWORK_FAN::manufacturer
-  - ic::NETWORK_FAN::native_id
-  - ic::NETWORK_FAN::product_model
-  - ic::NETWORK_FAN::product_name
-  - ic::NETWORK_FAN::project_id
-  - ic::NETWORK_FAN::ref_parent_ne
-  - ic::NETWORK_FAN::slot_is_daughter_card
-  - ic::NETWORK_FAN::slot_name
-  - ic::NETWORK_FAN::sn
-  - ic::NETWORK_FAN::soft_version
-  - ic::NETWORK_FAN::tenant_id
-  - ic::NETWORK_FAN::unified_health_status
-  - ic::NETWORK_POWER_SUPPLY::admin_status
-  - ic::NETWORK_POWER_SUPPLY::frame_native_id
-  - ic::NETWORK_POWER_SUPPLY::hard_version
-  - ic::NETWORK_POWER_SUPPLY::manufacturer
-  - ic::NETWORK_POWER_SUPPLY::native_id
-  - ic::NETWORK_POWER_SUPPLY::product_model
-  - ic::NETWORK_POWER_SUPPLY::product_name
-  - ic::NETWORK_POWER_SUPPLY::project_id
-  - ic::NETWORK_POWER_SUPPLY::ref_parent_ne
-  - ic::NETWORK_POWER_SUPPLY::slot_is_daughter_card
-  - ic::NETWORK_POWER_SUPPLY::slot_name
-  - ic::NETWORK_POWER_SUPPLY::sn
-  - ic::NETWORK_POWER_SUPPLY::soft_version
-  - ic::NETWORK_POWER_SUPPLY::tenant_id
-  - ic::NETWORK_POWER_SUPPLY::unified_health_status
-  - ic::PON_OLT::pon_alias
-  - ic::PON_OLT::pon_class
-  - ic::PON_OLT::pon_create_ms
-  - ic::PON_OLT::pon_name
-  - ic::PON_ONU::pon_alias
-  - ic::PON_ONU::pon_class
-  - ic::PON_ONU::pon_create_ms
-  - ic::PON_ONU::pon_name
-  - ic::SERVER_FAN::server_fan_health
-  - ic::SERVER_MEMORY::server_memory_health
-  - ic::SERVER_POWER_SUPPLY::server_psu_health
-  - ic::TERMINAL_DEVICE::access_resolution
-  - ic::TERMINAL_DEVICE::access_resource_kind
-  - ic::TERMINAL_DEVICE::access_target_id
-  - ic::SERVER_DISK::server_disk_health
-  - ic::SERVER_NETWORK_ADAPTER::server_network_adapter_health
-  - ic::STORAGE_DISK::total_capacity_mb
+  - ic::CurrentAlarm::SOURCE::main_device_id
+  - ic::NetworkSlot::FAN::admin_status
+  - ic::NetworkSlot::FAN::frame_native_id
+  - ic::NetworkSlot::FAN::hard_version
+  - ic::NetworkSlot::FAN::manufacturer
+  - ic::NetworkSlot::FAN::native_id
+  - ic::NetworkSlot::FAN::product_model
+  - ic::NetworkSlot::FAN::product_name
+  - ic::NetworkSlot::FAN::project_id
+  - ic::NetworkSlot::FAN::ref_parent_ne
+  - ic::NetworkSlot::FAN::slot_is_daughter_card
+  - ic::NetworkSlot::FAN::slot_name
+  - ic::NetworkSlot::FAN::sn
+  - ic::NetworkSlot::FAN::soft_version
+  - ic::NetworkSlot::FAN::tenant_id
+  - ic::NetworkSlot::FAN::unified_health_status
+  - ic::NetworkSlot::POWER_SUPPLY::admin_status
+  - ic::NetworkSlot::POWER_SUPPLY::frame_native_id
+  - ic::NetworkSlot::POWER_SUPPLY::hard_version
+  - ic::NetworkSlot::POWER_SUPPLY::manufacturer
+  - ic::NetworkSlot::POWER_SUPPLY::native_id
+  - ic::NetworkSlot::POWER_SUPPLY::product_model
+  - ic::NetworkSlot::POWER_SUPPLY::product_name
+  - ic::NetworkSlot::POWER_SUPPLY::project_id
+  - ic::NetworkSlot::POWER_SUPPLY::ref_parent_ne
+  - ic::NetworkSlot::POWER_SUPPLY::slot_is_daughter_card
+  - ic::NetworkSlot::POWER_SUPPLY::slot_name
+  - ic::NetworkSlot::POWER_SUPPLY::sn
+  - ic::NetworkSlot::POWER_SUPPLY::soft_version
+  - ic::NetworkSlot::POWER_SUPPLY::tenant_id
+  - ic::NetworkSlot::POWER_SUPPLY::unified_health_status
+  - ic::PonDevice::OLT::pon_alias
+  - ic::PonDevice::OLT::pon_class
+  - ic::PonDevice::OLT::pon_create_ms
+  - ic::PonDevice::OLT::pon_name
+  - ic::PonDevice::ONU::pon_alias
+  - ic::PonDevice::ONU::pon_class
+  - ic::PonDevice::ONU::pon_create_ms
+  - ic::PonDevice::ONU::pon_name
+  - ic::ServerFan::SOURCE::server_fan_health
+  - ic::ServerMemory::SOURCE::server_memory_health
+  - ic::ServerPowerSupply::SOURCE::server_psu_health
+  - ic::TerminalDevice::SOURCE::access_resolution
+  - ic::TerminalDevice::SOURCE::access_resource_kind
+  - ic::TerminalDevice::SOURCE::access_target_id
+  - ic::ServerDisk::SOURCE::server_disk_health
+  - ic::ServerNetworkAdapter::SOURCE::server_network_adapter_health
+  - ic::StorageDisk::SOURCE::total_capacity_mb
   outsideModel:
   - AlarmRecord
   - FusionComputeClusterKPI

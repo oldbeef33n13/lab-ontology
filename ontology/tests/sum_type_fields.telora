@@ -236,14 +236,12 @@ def graph: Fn(String) -> Value = fn(body) {
 def query: Fn(String) -> q::Query = fn(body) {
     sqlite::build_query(intent::query_intent_ast_factory(payload)(graph(body)))
 };
-pub def unordered_enum_sort_is_rejected: test::Test = test::should_fail_with(
-    fn() {
-        query(
-            r#""select":[{"node":"r","dimension":"status"}],"order_by":[{"column":"r_status","direction":"Asc"}]"#
-        )
-    },
-    "has no declared business ordering"
-);
+pub def unordered_enum_display_only: test::Test = verify(fn() {
+    let _ = query(
+        r#""select":[{"node":"r","dimension":"status"}],"order_by":[{"column":"r_status","direction":"Asc"}]"#
+    );
+    !intent::dimension_orderable(dimension("status")) && dimension("status").canonical_order == []
+});
 pub def runtime_contract: Value = program.contract;
 pub def runtime_cases: Value = codec::encode(
     [

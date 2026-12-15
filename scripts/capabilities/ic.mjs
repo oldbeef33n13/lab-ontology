@@ -59,14 +59,14 @@ data days = time_windows({epoch_millis: ctx.now, time_zone: zone},
 data start = days[0].start.date_time_utc;
 data end = days[${completeDays - 1}].end.date_time_utc;
 data daily = query_remote! {
-    let samples = from(ic::NETWORK_DEVICE_KPI).as!(k);
+    let samples = from(ic::NetworkDeviceKpi::SOURCE).as!(k);
     let scoped = samples
         |> filter(${column(state.clock)} >= start && ${column(state.clock)} < end)
         |> filter(${column('tenant_id')} == ic::TenantId("${equals}"));
 ${groups.join('\n')}
     ${input} |> order_by(asc(${input}.day)${bySite ? `, asc(${input}.site)` : ''}) |> top(500)
 };
-${allowDrill ? '' : 'interaction! { on daily.reading in trend { drill_down(by: ic::NETWORK_DEVICE, mode: off); } }'}
+${allowDrill ? '' : 'interaction! { on daily.reading in trend { drill_down(by: ic::NetworkDevice::SOURCE, mode: off); } }'}
 answer tree! { Answer [
     p ["最近 ${completeDays} 个完整自然日，${bySite ? '按采样记录的项目站点 ID 分组，' : ''}${weighting}。"],
     LineChart(view="trend", data=daily, spec={

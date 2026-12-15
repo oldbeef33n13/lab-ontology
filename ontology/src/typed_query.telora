@@ -1,3 +1,5 @@
+use crate::dimensions as dims;
+use crate::functional_dependencies as fd;
 # Structural Graph lowering and Plan validation are
 # shared with the value-based transform. Runtime thresholds remain symbols.
 use crate::ontology as edsl;
@@ -47,6 +49,7 @@ type Dataset = struct {
     id: String,
     symbol: String,
     members: Array(Member),
+    identity_parent: Option(String),
     row_type: Option(String),
     identity_keys: Option(Array(String)),
     grain_keys: Option(Array(String)),
@@ -134,6 +137,11 @@ type BooleanPredicate = struct {
     left: RowPredicate,
     right: RowPredicate
 };
+pub def comparable_logical: Fn(edsl::FilterOp, String, String) -> Bool = fn(op, left, right) {
+    left == right || ((op == edsl::FilterOp::Eq || op == edsl::FilterOp::Ne) &&
+        (left == `Reference(\{right})` || right == `Reference(\{left})`))
+};
+
 type RowPredicate = enum {
     Exists(Int),
     Nested(Existence),
@@ -149,7 +157,7 @@ type RowPredicate = enum {
 };
 type Existence = struct { nested: Bool, anchor: String, peer: edsl::GraphNode, edge: edsl::GraphEdge, predicate: RowPredicate, min_count: Option(Int), negated: Bool, any_group: Option(String), embedded: Option(Bool) };
 type PartitionTerm = struct { direction: qb::Ordering, column: String };
-type Partition = struct { keys: Array(String), terms: Array(PartitionTerm), count: Int, count_rows: Option(Bool) };
+type Partition = struct { keys: Array(String), by_identity: Option(Bool), terms: Array(PartitionTerm), count: Int, count_rows: Option(Bool) };
 type Request = struct {
     required_edges: Array(edsl::GraphEdge),
     optional_edges: Array(edsl::GraphEdge),
@@ -182,7 +190,6 @@ type ResultOrder = struct {
 };
 type GraphExistence = struct { anchor: String, nodes: Array(edsl::GraphNode), edges: Array(edsl::GraphEdge) };
 type BaseGraph = struct {
-    row_grain: String,
     required_edges: Array(edsl::GraphEdge),
     optional_edges: Array(edsl::GraphEdge),
     include_empty: Bool,
@@ -437,8 +444,8 @@ def collect: Fn(edsl::PreparedPayload, String) -> Collected = fn(payload, namesp
                         fail!("dataset dimension requires projectable keys", entity.id, name, keys)
                     } else { () };
                     let identity = array::find(keys, fn(key) {
-                        match edsl::resolved_identity_of(entity.entity_type, key) {
-                            Some(spec) => array::any(keys, fn(other) { other == spec.discriminator }),
+                        match edsl::lookup_identity_of(entity.entity_type, key) {
+                            Some(spec) => array::any(keys, fn(other) { other == spec.0.discriminator }),
                             None => False
                         }
                     });
@@ -449,8 +456,8 @@ def collect: Fn(edsl::PreparedPayload, String) -> Collected = fn(payload, namesp
                         }),
                         lookup_identity: identity,
                         lookup_domain: match identity {
-                            Some(key) => match edsl::resolved_identity_of(entity.entity_type, key) {
-                                Some(spec) => Some(spec.discriminator),
+                            Some(key) => match edsl::lookup_identity_of(entity.entity_type, key) {
+                                Some(spec) => Some(spec.0.discriminator),
                                 None => None
                             },
                             None => None
@@ -464,15 +471,13 @@ def collect: Fn(edsl::PreparedPayload, String) -> Collected = fn(payload, namesp
                     identity_attributes: Some(array::map(array::filter(attributes, fn(d) {
                         identity.2 || array::any(array::concat([identity.0, identity.1]), fn(index) { d.field == index })
                     }), fn(d) { d.id })),
+                    identity_parent: None,
                     row_type: None,
                     symbol: string::join([namespace, string::replace(entity.id, "-", "_")], "::"),
                     members,
-                    dimensions: array::concat([
-                        array::map(groups::groupable_dimensions(entity.entity_type), fn(key) { dimension(key, [key], "") }),
-                        array::map(groups::composite_dimensions(entity.entity_type), fn(spec) {
-                            dimension(spec.name, spec.keys, spec.description)
-                        })
-                    ])
+                    dimensions: array::map(dims::declared(entity.entity_type), fn(spec) {
+                        dimension(spec.name, spec.keys, spec.description)
+                    })
                 }.ty!(Dataset)
             }
         ),
@@ -672,8 +677,13 @@ def comparison_function: Fn(edsl::FilterOp) -> qb::ScalarFunction = fn(op) {
 };
 
 def bind_peer: Fn(edsl::PreparedPayload, Array(Dataset), qb::BuildCtx, qb::Plan, qb::Exists, Existence) -> (qb::BuildCtx, qb::Exists) = fn(payload, catalog, ctx, plan, item, spec) {
-    let scoped = plan <~ {sources: [item.source], joins: []};
-    let predicate = row_predicate(payload, [spec.peer], catalog, ctx, scoped, fn(id) { item.source.alias }, spec.predicate);
+    # A preferred relation first correlates a local copy of the anchor.
+    let peer = match array::find(item.path, fn(join) { join.source.alias == spec.peer.id }) {
+        Some(join) => join.source,
+        None => item.source
+    };
+    let scoped = plan <~ {sources: [peer], joins: []};
+    let predicate = row_predicate(payload, [spec.peer], catalog, ctx, scoped, fn(id) { peer.alias }, spec.predicate);
     let filter = match item.filter {
         Some(previous) => qb::scalar(qb::ScalarFunction::And, [previous, predicate.1]),
         None => predicate.1
@@ -868,7 +878,7 @@ def row_predicate: Fn(
             let (right_node, right_id) = predicate.right;
             let (left_owner, left, left_dimension) = filter_dimension(payload, nodes, catalog, left_node, left_id, predicate.op);
             let (right_owner, right, right_dimension) = filter_dimension(payload, nodes, catalog, right_node, right_id, predicate.op);
-            if left.logical != right.logical || left.storage != right.storage {
+            if !comparable_logical(predicate.op, left.logical, right.logical) || left.storage != right.storage {
                 fail!("dimension comparison requires operands of the same business type", left_id, right_id)
             } else { () };
             let a = edsl::dimension_output_with_context(ctx, predicate_scope(payload, left_owner, source_alias(left_node)), left_dimension);
@@ -957,14 +967,13 @@ pub def build_query_projected: Fn(Dialect, qb::QueryAst, Array(String), Array((S
     }
 };
 
-pub def check_type_with_result_encoding: Fn(edsl::PreparedPayload, Array(Dataset), Request, Dialect, Bool, Option(String), Bool) -> (Value, Bool) = fn(
+pub def check_type_with_result_encoding: Fn(edsl::PreparedPayload, Array(Dataset), Request, Dialect, Bool, Option(String)) -> (Value, Array(fd::Dependency)) = fn(
     payload,
     catalog,
     request,
     dialect,
     encode_result,
-    distinct_column,
-    association_rows
+    distinct_column
 ) {
     let existence = match request.existence { Some(value) => value, None => [] };
     let outer_nodes = array::filter(request.nodes, fn(node) {
@@ -1086,12 +1095,13 @@ pub def check_type_with_result_encoding: Fn(edsl::PreparedPayload, Array(Dataset
         }
     );
     # All these values are structural literals carried by the intent type.
-    let root_multiplied = association_rows && edsl::unsafe_edges(payload, outer_nodes, request.edges, request.node).1 != [];
+    let context: edsl::GraphDependencyContext = {
+        root:request.node, required_edges:request.required_edges, optional_edges:request.optional_edges,
+        include_empty:request.include_empty
+    };
+    let dependencies = edsl::graph_record_dependencies(payload, outer_nodes, request.edges, context);
     let graph = codec::encode(
         {
-            row_grain: if root_multiplied {
-                "Association"
-            } else { "Root" },
             op: "Graph",
             include_empty: request.include_empty,
             required_edges: request.required_edges,
@@ -1433,10 +1443,10 @@ pub def check_type_with_result_encoding: Fn(edsl::PreparedPayload, Array(Dataset
                 }
             }
         }.ty!(Template)
-    ), root_multiplied)
+    ), dependencies)
 };
 def check_type: Fn(edsl::PreparedPayload, Array(Dataset), Request, Dialect) -> Value = fn(payload, catalog, request, dialect) {
-    check_type_with_result_encoding(payload, catalog, request, dialect, True, None, False).0
+    check_type_with_result_encoding(payload, catalog, request, dialect, True, None).0
 };
 
 pub use self::{

@@ -21425,7 +21425,7 @@
         "filterable": true,
         "groupable": false,
         "half_open": false,
-        "id": "physical_link_z_port_name",
+        "id": "z_port_name",
         "input_kinds": [
           "Text"
         ],
