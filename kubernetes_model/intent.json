@@ -162,6 +162,75 @@
       "goals": [
         "joint"
       ]
+    },
+    "coverage": {
+      "follow": [
+        "改为",
+        "改成",
+        "换成",
+        "只统计",
+        "仅统计",
+        "排除",
+        "只包含",
+        "忽略",
+        "另外",
+        "还要",
+        "只看",
+        "按",
+        "不要",
+        "仅看"
+      ],
+      "syntax": [
+        "请",
+        "按",
+        "统计",
+        "且",
+        "的",
+        "每个",
+        "有多少",
+        "列",
+        "和",
+        "各",
+        "看",
+        "汇总",
+        "比较",
+        "列出",
+        "给出",
+        "分",
+        "求"
+      ],
+      "links": {
+        "subject": "subject:uid",
+        "metric": "measure:cpu_day",
+        "witness": "measure:container_day",
+        "share": "goal:joint",
+        "grain": "group:namespace",
+        "day": "group:day",
+        "week": "window:604800",
+        "primary": "measure:cpu_day",
+        "secondary": "measure:container_day",
+        "members": "members:joint_members",
+        "average": "measure:cpu_day",
+        "cluster": "group:cluster_id"
+      },
+      "after": {
+        "primary": ["CPU日均", "cpu日均", "CPU日平均", "cpu日平均", "CPU每日平均", "cpu每日平均",
+          "CPU日均相对requests", "cpu日均相对requests"]
+      },
+      "phrases": {
+        "primary": [
+          "相对requests",
+          "requests"
+        ],
+        "secondary": [
+          "容器"
+        ]
+      },
+      "replace": {
+        "primary": [
+          "超过{n}%"
+        ]
+      }
     }
   },
   "evidenceBinding": {

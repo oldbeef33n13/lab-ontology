@@ -157,6 +157,95 @@
       "goals": [
         "joint"
       ]
+    },
+    "coverage": {
+      "follow": [
+        "改为",
+        "改成",
+        "换成",
+        "只统计",
+        "仅统计",
+        "排除",
+        "只包含",
+        "忽略",
+        "另外",
+        "还要",
+        "只看",
+        "按",
+        "不要",
+        "仅看"
+      ],
+      "syntax": [
+        "请",
+        "按",
+        "统计",
+        "且",
+        "的",
+        "每个",
+        "有多少",
+        "列",
+        "和",
+        "各",
+        "看",
+        "汇总",
+        "比较",
+        "列出",
+        "给出",
+        "分",
+        "求",
+        "有",
+        "下",
+        "同时",
+        "条件是",
+        "中",
+        "并",
+        "用已核验的数字"
+      ],
+      "links": {
+        "subject": "subject:vm_id",
+        "metric": "measure:cpu_day",
+        "witness": "measure:nic_day",
+        "share": "goal:joint",
+        "grain": "group:cluster_id",
+        "day": "group:day",
+        "week": "window:604800",
+        "primary": "measure:cpu_day",
+        "secondary": "measure:nic_day",
+        "members": "members:evidence",
+        "average": "measure:cpu_day"
+      },
+      "phrases": {
+        "primary": [
+          "按采样时归属",
+          "有有效CPU的虚机作分母"
+        ],
+        "secondary": [
+          "缺网卡证据单列未知",
+          "网卡日",
+          "网卡"
+        ],
+        "members": [
+          "参与虚机",
+          "命中情况"
+        ]
+      },
+      "replace": {
+        "primary": [
+          "CPU日均超过{n}%",
+          "CPU日均超限"
+        ],
+        "secondary": [
+          "丢包率超限",
+          "丢包率超过{n}%"
+        ]
+      },
+      "targets": {
+        "grain": [
+          "下钻末日{id}集群",
+          "下钻最后一天{id}集群",
+          "总结末日{id}、{id}两个集群"
+        ]
+      }
     }
   },
   "evidenceBinding": {
