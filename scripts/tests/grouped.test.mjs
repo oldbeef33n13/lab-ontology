@@ -10,7 +10,7 @@ import { loadModel } from '../../ontology/tools/capability.mjs';
 
 const model = process.env.IC_MODEL || 'dist/ic-model.wasm';
 const goal = { goal: 'online_rate', tenant: 'T1' };
-const raw = { dataset: 'ic::DeviceBase::ALL', group: 'site', scope: 'tenant',
+const raw = { dataset: 'ic::AbstractDevice::ALL', group: 'site', scope: 'tenant',
   kind: 'share', field: 'unified_status', matches: ['Normal'] };
 
 test('目标求解按完整身份和关系取证，拒绝错误总体和伪造计划', () => {
@@ -32,7 +32,7 @@ test('目标求解按完整身份和关系取证，拒绝错误总体和伪造�
   assert.ok(!ports.plan.operations.includes('Ratio'));
 });
 
-test('SQLite 覆盖六域联合、站点去重、状态策略、空分母和跨页', async t => {
+test('SQLite 覆盖含 FC 交换机的五域联合、站点去重、状态策略、空分母和跨页', async t => {
   const dir = mkdtempSync(join(tmpdir(), 'ic-goals-'));
   const database = join(dir, 'test.db');
   const db = new DatabaseSync(database);
@@ -88,7 +88,7 @@ test('SQLite 覆盖六域联合、站点去重、状态策略、空分母和跨�
         if (tenant !== 'T1' || kind === 5 || ![project,subnet].includes(row.site)) continue;
         if (options.population === 'managed' && kind === 4) continue;
         if (options.population === 'network' && kind !== 0 || options.population === 'server' && kind !== 1) continue;
-        if (options.population === 'storage' && kind !== 2) continue;
+        if (options.population === 'storage' && ![2,3].includes(kind)) continue;
         if (options.denominator === 'registered' && !['0','1','2','3'].includes(status)) continue;
         members.set(kind + '/' + id, status);
       }

@@ -27,7 +27,7 @@ just test-capabilities
 ```bash
 echo '{"goal":"online_rate","tenant":"T1"}' | just capabilities
 echo '{"goal":"count","population":"port","tenant":"T1"}' | just capabilities
-echo '{"method":"solve","dataset":"ic::DeviceBase::ALL","group":"site","scope":"tenant","field":"unified_status","kind":"share","matches":["Normal","Alarm"]}' | just capabilities
+echo '{"method":"solve","dataset":"ic::AbstractDevice::ALL","group":"site","scope":"tenant","field":"unified_status","kind":"share","matches":["Normal","Alarm"]}' | just capabilities
 ```
 
 当前台账在线率为正常或告警的设备数除以本站点全部设备数。离线、未上线和空状态仅计入分母。站点没有设备时显示两个零计数和空比率。站点按 ID 区分。跨域用资源类别与设备 ID 共同识别，项目和父子网匹配同一站点只计一次，匹配两个不同站点时各计一次。没有站点归属的设备不参与。IC 未发布协作设备的站点映射，计划在 `route[].absent` 中标记。
@@ -35,7 +35,7 @@ echo '{"method":"solve","dataset":"ic::DeviceBase::ALL","group":"site","scope":"
 | 请求字段 | 可选值 |
 |---|---|
 | goal | `online_rate`、`online_count`、`count` |
-| population | 默认 `all` 六域设备，另有 `managed`、`network`、`server`、`storage`，端口 `port` 仅适用计数 |
+| population | 默认 `all` 全量设备（兼容旧称六域设备，FC 交换机现归入存储域），另有 `managed`、`network`、`server`、`storage`，端口 `port` 仅适用计数 |
 | online | 默认 `normal_alarm`，显式 `normal` 仅计正常 |
 | denominator | 默认 `all`，在线率可选 `registered`，仅包含正常、告警和离线 |
 | tenant | 由宿主按授权绑定的租户 ID |
