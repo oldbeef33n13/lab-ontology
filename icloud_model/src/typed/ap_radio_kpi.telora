@@ -16,7 +16,6 @@ use ontology::groups as g;
 use ontology::scalars as s;
 use ontology::quantity as q;
 use ontology::samples as samples;
-use ontology::query as qb;
 @domain::entity_by("ApRadio")
 type ApRadioById = struct(String);
 @domain::bind(ApRadioById.type, "raw_res_id")
@@ -26,14 +25,12 @@ type ApRadioById = struct(String);
     "NetworkApRadioKPI",
     ["raw_res_id", "raw_tenant_id", "raw_ts"]
 )
+@domain::time_dimension("sample_time", "ts", "采样时间")
 @domain::metric("raw_ts")
 @domain::relations(source_relations)
 type NetworkApRadioKPI = struct {
     @m::column("ts")
     @g::filterable("ts")
-    @g::utc_bucket_view("utc_hour", qb::UtcBucketUnit::Hour)
-    @g::utc_bucket_view("utc_day", qb::UtcBucketUnit::Day)
-    @g::utc_bucket_view("utc_month", qb::UtcBucketUnit::Month)
     raw_ts: s::DateTimeUtc,
     @m::column("resId")
     @g::filterable("res_id")

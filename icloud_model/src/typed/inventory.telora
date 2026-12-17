@@ -26,25 +26,30 @@ type NetworkDeviceById = struct(DeviceId);
 @knowledge_policy::reverse_references(True)
 type DeviceStatus = enum {
     @ev::description("Normal", "正常")
-    @ev::rename("0")
     Normal,
     @ev::description("Offline", "离线")
-    @ev::rename("1")
-    @ev::alias("3")
     Offline,
     @ev::description("Alarm", "告警")
-    @ev::rename("2")
     Alarm,
     @ev::description("Unregistered", "未上线")
-    @ev::rename("4")
     Unregistered,
 };
+def device_status_domain: v::Domain(DeviceStatus, String) = v::mapping(
+    "unified_status", DeviceStatus.type, String.type, [
+        v::member(DeviceStatus::Normal, ["0"]),
+        v::member(DeviceStatus::Offline, ["1", "3"]),
+        v::member(DeviceStatus::Alarm, ["2"]),
+        v::member(DeviceStatus::Unregistered, ["4"])
+    ]
+);
 
 @edsl::reference("id", ["id"])
 @domain::subject("Device", "id")
+@domain::dimension("unified_status_raw", ["unified_status_raw"], "原始编码")
+@v::computed_mapping(device_status_domain, "unified_status", "unified_status")
 @domain::dimension("unified_status", ["unified_status"], "")
 @domain::dimension("device_class", ["device_class"], "")
-@domain::dimension("manufacturer", ["manufacturer"], "")
+@domain::dimension("manufacturer", ["manufacturer"], "厂商登记全名，按登记原文匹配，保留语言和大小写。空白登记与未登记分开。")
 @r::sources("network_device_belongs_to_tenant", ["source_EntNetworkElement_X_TENANT_VIEW"])
 @capability::inventory("owner", "网络设备")
 @domain::dataset("network_device", "EntNetworkElementView", ["id"])
@@ -57,9 +62,9 @@ type IEntNetworkElement = struct {
     @g::exact("device_class_raw")
     classification: Option(String),
     @m::column("unifiedStatus")
-    @g::filterable("unified_status")
+    @g::exact("unified_status_raw")
     @edsl::dimension_alias("unified_status", "设备状态")
-    unified_status: Option(DeviceStatus),
+    unified_status: Option(String),
     @g::filterable("id")
     id: NetworkDeviceById,
     @m::column("tenantId")
@@ -175,4 +180,4 @@ pub use self::{
     SiteId,
 };
 
-pub use self::{DeviceStatus};
+pub use self::{DeviceStatus, device_status_domain};

@@ -364,7 +364,7 @@ def entity_entry: Fn(Declaration, Int) -> edsl::EntityEntry = fn(declared, index
         ()
     };
     let sample_measures = samples::lower(declared.samples);
-    let source: qb::Source = {table: dataset.source, alias: `typed_\{index}`, scope: None};
+    let source: qb::Source = {table: dataset.source, alias: `typed_\{index}`, extension: None, scope: None};
     {
         sample_order: match declared.clock {
             None => None,
@@ -598,7 +598,7 @@ def domain_entry: Fn(edsl::EntityEntry, v::BindingFacts) -> edsl::DimensionEntry
     let base = dimension_entry(entity, member);
     base <~ {
         value_type: Some(binding.definition.value),
-        computed: !v::is_enum(m::field_type(entity.entity_type, binding.column.name)),
+        computed: v::base_type(m::field_type(entity.entity_type, binding.column.name)) != binding.definition.value,
         ty: binding.definition.id,
         half_open: binding.definition.half_open,
         fallback: binding.definition.fallback,
@@ -1129,7 +1129,7 @@ def build_from_definitions: Fn(
                 let source: qb::Source = {
                     table: entity.table,
                     alias: `typed_\{pair.0}`,
-                    scope: None
+                    extension: None, scope: None
                 };
                 entity <~ {index: pair.0, source, alias: source.alias}
             }

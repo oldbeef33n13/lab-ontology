@@ -12,12 +12,13 @@ use ontology::scalars as s;
 use ontology::samples as samples;
 use ontology::relations as r;
 use ontology::ontology as edsl;
-use ontology::query as qb;
 use ontology::quantity::{PacketsPerSecond};
 use ontology::quantity::{Percent};
 @presentation::calculations(
     [
         presentation::Calculation::Compare,
+        presentation::Calculation::Add,
+        presentation::Calculation::Sum,
         presentation::Calculation::Mean,
         presentation::Calculation::Min,
         presentation::Calculation::Max,
@@ -30,6 +31,7 @@ type ReportedOctetsRate = struct(Float);
 @domain::bind(p::PortById.type, "res_id")
 @r::sources("interface_kpi_of_port", ["source_EnterpriseNetworkLTP_NetworkDeviceInterfaceKPI"])
 @domain::dataset("interface_kpi", "NetworkDeviceInterfaceKPI", ["res_id", "tenant_id", "ts"])
+@domain::time_dimension("sample_time", "interface_kpi_ts_raw", "采样时间")
 @domain::metric("ts")
 @domain::relations(relations)
 type NetworkDeviceInterfaceKPI = struct {
@@ -40,9 +42,6 @@ type NetworkDeviceInterfaceKPI = struct {
     @g::filterable("tenant_id")
     tenant_id: i::TenantId,
     @g::filterable("interface_kpi_ts_raw")
-    @g::utc_bucket_view("interface_kpi_utc_hour", qb::UtcBucketUnit::Hour)
-    @g::utc_bucket_view("interface_kpi_utc_day", qb::UtcBucketUnit::Day)
-    @g::utc_bucket_view("interface_kpi_utc_month", qb::UtcBucketUnit::Month)
     @edsl::field_role(edsl::FieldRole::Classification)
     ts: s::DateTimeUtc,
     @m::column("ifOutPktSpeed")

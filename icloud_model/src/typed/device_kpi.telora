@@ -13,7 +13,6 @@ use ontology::scalars as s;
 use ontology::samples as samples;
 use ontology::relations as r;
 use ontology::ontology as edsl;
-use ontology::query as qb;
 use ontology::quantity::{Percent};
 @presentation::unit("ms", "time", 0.001)
 @presentation::calculations([presentation::Calculation::Compare, presentation::Calculation::Mean,
@@ -33,6 +32,7 @@ def ping_statistics: samples::Group(PingResponseTime) = samples::group(
 @r::sources("network_device_kpi_belongs_to_network_device", ["source_EntNetworkElementView_NetworkDeviceKPI"])
 @edsl::dataset_description("网络设备整机 KPI 采样", "每行对应网络设备一个采样时刻的整机 CPU 和内存利用率。板卡的独立观测见 ic::NetworkBoardKpi::SOURCE。")
 @domain::dataset("device_kpi", "NetworkDeviceKPI", ["res_id", "tenant_id", "ts"])
+@domain::time_dimension("sample_time", "device_kpi_ts_raw", "采样时间")
 @domain::metric("ts")
 @domain::relations(relations)
 type NetworkDeviceKPI = struct {
@@ -43,9 +43,6 @@ type NetworkDeviceKPI = struct {
     @g::filterable("device_kpi_tenant_id")
     tenant_id: i::TenantId,
     @g::filterable("device_kpi_ts_raw")
-    @g::utc_bucket_view("device_kpi_utc_hour", qb::UtcBucketUnit::Hour)
-    @g::utc_bucket_view("device_kpi_utc_day", qb::UtcBucketUnit::Day)
-    @g::utc_bucket_view("device_kpi_utc_month", qb::UtcBucketUnit::Month)
     @edsl::field_role(edsl::FieldRole::Classification)
     ts: s::DateTimeUtc,
     @m::column("cpuUsage")

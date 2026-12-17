@@ -1,4 +1,5 @@
 use ontology::capability;
+use ontology::values as v;
 use super::component_health as health;
 use ontology::quantity as quantity;
 use ontology::semantic as domain;
@@ -18,6 +19,8 @@ type StorageDiskById = struct(String);
 @domain::subject("StorageDisk", "raw_id")
 @domain::dimension("unified_health_status", ["unified_health_status"], "")
 @domain::dimension("dev_role", ["dev_role"], "")
+@domain::dimension("disk_type_raw", ["disk_type_raw"], "原始编码")
+@v::computed_mapping(disk_type_domain, "disk_type", "disk_type")
 @domain::dimension("disk_type", ["disk_type"], "")
 @domain::dimension("logical_type", ["logical_type"], "")
 @domain::dimension("role", ["role"], "")
@@ -100,8 +103,8 @@ type SysStorageDisk = struct {
     logical_type: Option(StorageStorageDiskLogicalType),
     @m::column("diskType")
     @edsl::dimension_description("disk_type", "存储盘类型", "来源分类同时包含接口和介质类别。SAS、SATA 和 M.2 等值不足以确定机械或固态介质。")
-    @g::filterable("disk_type")
-    disk_type: Option(StorageStorageDiskType),
+    @g::exact("disk_type_raw")
+    disk_type: Option(String),
 };
 def tenant: r::Endpoint = domain::endpoint(SysStorageDisk.type, "raw_tenant_id");
 def parent: r::Endpoint = domain::endpoint(SysStorageDisk.type, "raw_parent_res_id");
@@ -201,29 +204,31 @@ type StorageStorageDiskLogicalType = enum {
 @knowledge_policy::reverse_references(True)
 type StorageStorageDiskType = enum {
     @ev::description("SAS", "SAS盘")
-    @ev::rename("sas_disk")
-    @ev::alias("SAS")
     Sas,
 
     @ev::description("SATA disk", "SATA盘")
-    @ev::rename("sata_disk")
     SataDisk,
 
     @ev::description("SSD card or NVMe SS", "SSD卡&NVMe SSD")
-    @ev::rename("ssd_card")
     SsdCardOrNvMeSs,
     @ev::description("SSD", "SSD盘")
-    @ev::rename("ssd_disk")
-    @ev::alias("SSD")
     Ssd,
     @ev::description("NL SAS", "近线 SAS 磁盘")
-    @ev::rename("NL_SAS")
     NlSas,
 
     @ev::description("M2 disk", "M2盘")
-    @ev::rename("m2_disk")
     M2Disk,
 };
+def disk_type_domain: v::Domain(StorageStorageDiskType, String) = v::mapping(
+    "disk_type", StorageStorageDiskType.type, String.type, [
+        v::member(StorageStorageDiskType::Sas, ["sas_disk", "SAS"]),
+        v::member(StorageStorageDiskType::SataDisk, ["sata_disk"]),
+        v::member(StorageStorageDiskType::SsdCardOrNvMeSs, ["ssd_card"]),
+        v::member(StorageStorageDiskType::Ssd, ["ssd_disk", "SSD"]),
+        v::member(StorageStorageDiskType::NlSas, ["NL_SAS"]),
+        v::member(StorageStorageDiskType::M2Disk, ["m2_disk"])
+    ]
+);
 
 def relations: Array(r::Relation) = [
     r::relation(

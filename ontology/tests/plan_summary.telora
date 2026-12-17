@@ -1,3 +1,4 @@
+use crate::ontology as edsl;
 use ontology::plan_summary as ps;
 use ontology::intent as intent;
 use std::test as test;
@@ -19,7 +20,7 @@ def make_col: Fn(String, Bool, ps::ValueDomain) -> ps::ColumnSummary = fn(name, 
         nullable,
         domain,
         order_strategy: ps::OrderStrategy::Direct,
-        origin: ps::ColumnOrigin::None
+        entity:None, origin: ps::ColumnOrigin::None
     }.ty!(ps::ColumnSummary)
 };
 
@@ -102,8 +103,8 @@ pub def projected_aliases_and_joint_grain: test::Test = verify("functional depen
     let cols = array::map(["a","b","c"], fn(name) {make_col(name,False,ps::ValueDomain::Infinite)});
     let input = make_summary(cols,unbounded,["a"],[fd::rule([c],[b]),fd::rule([b],[a]),fd::rule([source,c],[fd::Attribute::Row])],Some("root"));
     let result = ps::project_rows(input,[(cols[2] <~ {name:"renamed"},Some("c"))]);
-    ps::is_unique(result,["renamed"]) && ps::aggregate_safe(result,["renamed"],None,True) &&
-        !ps::aggregate_safe(input,[],None,True)
+    ps::is_unique(result,["renamed"]) && ps::aggregate_safe(result,["renamed"],"renamed") &&
+        !ps::aggregate_safe(input,[],"c")
 });
 
 pub def disjunctive_proofs: test::Test = verify("union keeps distinct populations and their bounds", fn() {
@@ -117,6 +118,21 @@ pub def disjunctive_proofs: test::Test = verify("union keeps distinct population
     let impossible = ps::refine(tagged,[ps::Constraint::EqConst(("kind","b"))]);
     ps::is_unique(all,["id","kind"]) && !ps::is_unique(all,["id"]) &&
         ps::is_unique(tagged,["id"]) && impossible.row_bound == ps::RowBound::Zero
+});
+
+pub def entity_union: test::Test = verify("union keeps a common entity independently of origin and uniqueness", fn() {
+    let branch = fn(source: String, logical: String, primary: Bool) {
+        let key = make_col("owner",False,ps::ValueDomain::Infinite);
+        let origin = ps::ColumnOrigin::CastField({source,target:"Asset",field:"owner"}.ty!(ps::CastFieldOrigin));
+        let entity = Some({logical,primary}.ty!(ps::EntityKey));
+        make_summary([key <~ {origin,entity}],unbounded,["owner"],[],None)
+    };
+    let left = branch("a","AssetId",True);
+    let same = ps::infer_summary(ps::SummaryOp::UnionAll,[left,branch("b","AssetId",False)]);
+    let other = ps::infer_summary(ps::SummaryOp::UnionAll,[left,branch("c","AccountId",False)]);
+    same.columns[0].origin == ps::ColumnOrigin::None &&
+        same.columns[0].entity == Some({logical:"AssetId",primary:False}.ty!(ps::EntityKey)) &&
+        !ps::is_unique(same,["owner"]) && other.columns[0].entity == None
 });
 
 pub def semi_join_refines_tuple_bounds: test::Test = verify("successive semi-joins retain both bounds", fn() {
@@ -150,7 +166,24 @@ pub def union_occurrences_and_expansion: test::Test = verify("union counts each 
     let right = make_summary([peer],unbounded,[],[],None);
     let repeated = ps::infer_summary(ps::SummaryOp::UnionAll,[left,left]);
     let expanded = ps::infer_summary(ps::SummaryOp::IdentityJoin(join_spec([peer],False)),[left,right]);
-    ps::aggregate_safe(repeated,[],None,True) && !ps::aggregate_safe(expanded,[],None,True)
+    ps::aggregate_safe(repeated,[],"owner") && !ps::aggregate_safe(expanded,[],"owner")
+});
+
+pub def contribution_composition: test::Test = verify("each weighted source must determine one joined row", fn() {
+    let owner = make_col("owner",False,ps::ValueDomain::Infinite);
+    let peer = make_col("peer",False,ps::ValueDomain::Infinite);
+    let left = make_summary([owner],unbounded,["owner"],[],None);
+    let right = make_summary([peer],unbounded,[],[],None);
+    let spec = join_spec([peer],False) <~ {preserves_peer:True};
+    let joined = ps::infer_summary(ps::SummaryOp::IdentityJoin(spec),[left,right]);
+    let project = fn(input: ps::PlanSummary, names: Array(String)) {
+        let computed = ps::project_expressions(input,[(owner <~ {name:"value"},None)],[("value",names)]);
+        ps::project_rows(computed,[(peer,Some("value"))])
+    };
+    let latest = ps::infer_summary(ps::SummaryOp::TopPer({partition_keys:["owner"], count:1, extra_columns:[]}.ty!(ps::TopPerSummary)),[joined]);
+    let safe = fn(input: ps::PlanSummary) { ps::aggregate_safe(input,[],"peer") };
+    safe(joined) && safe(project(joined,["peer"])) && !safe(project(joined,["owner"])) &&
+        !safe(project(joined,["owner","peer"])) && safe(project(latest,["owner","peer"]))
 });
 
 pub def projected_coercion_does_not_publish_an_alias: test::Test = verify("a converted column keeps its result type and does not inherit a key", fn() {
@@ -159,4 +192,122 @@ pub def projected_coercion_does_not_publish_an_alias: test::Test = verify("a con
     let converted = key <~ {logical:"Int",storage:intent::ResultType::Int};
     let output = ps::project_expressions(input,[(converted,None)],[("id",["id"])]);
     output.columns == [converted] && !ps::is_unique(output,["id"])
+});
+
+pub def published_grain_survives_grouping: test::Test = verify("grouping preserves published dependencies and variant separation across branches", fn() {
+    let id = make_col("id",False,ps::ValueDomain::Infinite);
+    let tag = make_col("tag",False,ps::ValueDomain::Infinite);
+    let time = make_col("time",False,ps::ValueDomain::Infinite);
+    let branch = fn(value: String) {
+        let input = make_summary([id,tag <~ {domain:ps::value_domain_finite([value])},time],unbounded,[],[],None);
+        ps::global_subject(ps::implement(input,ps::Contract::Published("Sample")),"id","tag")
+    };
+    let input = ps::infer_summary(ps::SummaryOp::UnionAll,[branch("server"),branch("storage")]);
+    let keys = ["id","tag","time"];
+    let grouped = ps::infer_summary(ps::SummaryOp::GroupProject({
+        columns:input.columns, key_refs:array::map(keys,fn(column) { {column,normalized:False}.ty!(ps::GroupKeyRef) }),
+        projected_keys:Some(keys), aliases:array::map(keys,fn(key) { (key,key) }), expressions:[], masks:[], empty_group:False
+    }.ty!(ps::GroupProjectSummary)),[input]);
+    let output = ps::project_rows(grouped,[(id <~ {name:"asset"},Some("id")),(tag,Some("tag"))]);
+    ps::determines_column(input,["id"],"tag",[]) && ps::determines_column(output,["asset"],"tag",[]) &&
+        !ps::is_unique(output,["asset"])
+});
+
+pub def overlapping_branch_dependencies: test::Test = verify("equal branch keys can identify rows with different values", fn() {
+    let id = make_col("id",False,ps::ValueDomain::Infinite);
+    let payload = make_col("payload",False,ps::ValueDomain::Infinite);
+    let branch = fn(value: String) {
+        make_summary([id,payload <~ {domain:ps::value_domain_finite([value])}],unbounded,["id"],[],None)
+    };
+    let first = branch("first");
+    let second = branch("second");
+    let union = ps::infer_summary(ps::SummaryOp::UnionAll,[first,second]);
+    let latest = ps::infer_summary(ps::SummaryOp::TopPer({partition_keys:["id"], count:1, extra_columns:[]}.ty!(ps::TopPerSummary)),[union]);
+    let distinct = ps::infer_summary(ps::SummaryOp::Distinct,[union]);
+    let repeated = ps::infer_summary(ps::SummaryOp::UnionAll,[latest,latest]);
+    !ps::determines_column(union,["id"],"payload",[]) && !ps::determines_column(distinct,["id"],"payload",[]) &&
+        ps::determines_column(latest,["id"],"payload",[]) && ps::is_unique(latest,["id"]) && !ps::is_unique(repeated,["id"])
+});
+
+pub def guarded_projection_chain: test::Test = verify("a renamed null mask activates and preserves the guarded identity", fn() {
+    let id = make_col("id",True,ps::ValueDomain::Infinite);
+    let alias = id <~ {name:"witness"};
+    let input = make_summary([id],unbounded,[],[],None);
+    let guarded = {require_all:True, guards:[fd::Attribute::Column("id")],
+        dependencies:[fd::rule([fd::Attribute::Column("id")],[fd::Attribute::Row])]}.ty!(ps::GuardedEvidence);
+    let input = input <~ {factors:[input.factors[0] <~ {guarded:[guarded]}]};
+    let projected = ps::project_with_masks(input,[(id,Some("id")),(alias,None)],[ ("witness",["id"]) ],[("id","witness")]);
+    let present = ps::refine(projected,[ps::Constraint::NotNull("witness")]);
+    let narrowed = ps::project_rows(present,[(id <~ {name:"key"},Some("id"))]);
+    !ps::is_unique(projected,["id"]) && ps::is_unique(narrowed,["key"])
+});
+
+pub def left_join_over_alternatives: test::Test = verify("left join retains distinct matched populations and one null extension per left row", fn() {
+    let owner = make_col("owner",False,ps::ValueDomain::Infinite);
+    let peer = make_col("peer",False,ps::ValueDomain::Infinite);
+    let payload = make_col("payload",False,ps::ValueDomain::Infinite);
+    let branch = fn(value: String) {
+        make_summary([peer,payload <~ {domain:ps::value_domain_finite([value])}],unbounded,["peer"],[],None)
+    };
+    let left = make_summary([owner],unbounded,["owner"],[],None);
+    let right = ps::infer_summary(ps::SummaryOp::UnionAll,[branch("first"),branch("second")]);
+    let joined = ps::infer_summary(ps::SummaryOp::IdentityJoin(join_spec([peer,payload],True)),[left,right]);
+    let present = ps::refine(joined,[ps::Constraint::NotNull("peer")]);
+    let selected = ps::refine(present,[ps::Constraint::EqConst(("payload","first"))]);
+    array::length(joined.factors) == 3 && array::length(present.factors) == 2 &&
+        !ps::is_unique(joined,["owner"]) && !ps::determines_column(present,["owner"],"payload",[]) &&
+        ps::is_unique(present,["owner","payload"]) && ps::is_unique(selected,["owner"]) &&
+        ps::determines_column(present,["owner"],"peer",[])
+});
+
+pub def many_union_alternatives: test::Test = verify("more than 32 branches retain domain, key and local tuple bounds", fn() {
+    let id = make_col("id",False,ps::ValueDomain::Infinite);
+    let tag = make_col("tag",False,ps::ValueDomain::Infinite);
+    let branches = array::map(edsl::int_range(34), fn(index) {
+        make_summary([id,tag <~ {domain:ps::value_domain_finite([`\{index}`])}],ps::RowBound::AtMost(1),["id"],[],None)
+    });
+    let union = ps::infer_summary(ps::SummaryOp::UnionAll,branches);
+    let selected = ps::refine(union,[ps::Constraint::EqConst(("tag","0"))]);
+    let distinct = ps::infer_summary(ps::SummaryOp::Distinct,[union]);
+    array::length(union.factors) > 32 && ps::is_unique(distinct,["id","tag"]) && ps::is_unique(selected,[])
+});
+
+pub def left_join_constant_requires_match: test::Test = verify("a peer constant does not agree with NULL-extended rows", fn() {
+    let owner = make_col("owner",False,ps::ValueDomain::Infinite);
+    let peer = make_col("peer",False,ps::ValueDomain::Infinite);
+    let kind = make_col("kind",False,ps::value_domain_finite(["peer"]));
+    let left = make_summary([owner],unbounded,["owner"],[],None);
+    let right = ps::extend(make_summary([peer],unbounded,["peer"],[],None),kind,[]);
+    let joined = ps::infer_summary(ps::SummaryOp::IdentityJoin(join_spec([peer,kind],True) <~ {expand:False}),[left,right]);
+    ps::is_unique(joined,["owner"]) && !ps::determines_column(joined,[],"kind",[]) &&
+        ps::determines_column(ps::refine(joined,[ps::Constraint::NotNull("peer")]),[],"kind",[])
+});
+
+pub def hidden_tuple_bounds_survive_projection: test::Test = verify("a hidden bounded tuple still bounds its visible dependents", fn() {
+    let owner = make_col("owner",False,ps::ValueDomain::Infinite);
+    let category = make_col("category",False,ps::ValueDomain::Infinite);
+    let relation = fd::rule([fd::Attribute::Column("owner")],[fd::Attribute::Column("category")]);
+    let input = make_summary([owner,category],unbounded,[],[relation],None);
+    let peer = make_summary([],ps::RowBound::AtMost(4),[],[],None);
+    let semi = join_spec([],False) <~ {inner_join:False,expand:False,key_pairs:[]};
+    let bounded = ps::infer_summary(ps::SummaryOp::IdentityJoin(semi),[input,peer]);
+    let once = ps::project_rows(bounded,[(category <~ {name:"type"},Some("category"))]);
+    let twice = ps::project_rows(once,[(category,Some("type"))]);
+    let selected = ps::infer_summary(ps::SummaryOp::TopPer({partition_keys:["category"],count:1,extra_columns:[]}.ty!(ps::TopPerSummary)),[twice]);
+    selected.row_bound == ps::RowBound::AtMost(4) && ps::is_unique(selected,["category"])
+});
+
+pub def hidden_scope_survives_projection: test::Test = verify("renamed alternate keys retain disjointness through hidden joined attributes", fn() {
+    let id = make_col("id",False,ps::ValueDomain::Infinite);
+    let alias = make_col("alias",False,ps::ValueDomain::Infinite);
+    let tag = make_col("tag",False,ps::ValueDomain::Infinite);
+    let branch = fn(value: String) {
+        let input = make_summary([id,alias,tag <~ {domain:ps::value_domain_finite([value])}],unbounded,["id"],[],None);
+        ps::global_subject(ps::implement(input,ps::Contract::Published("Sample")),"id","tag")
+    };
+    let input = ps::infer_summary(ps::SummaryOp::UnionAll,[branch("first"),branch("second")]);
+    let equal = ps::refine(input,[ps::Constraint::EqCols(("id","alias"))]);
+    let projected = ps::project_rows(equal,[(alias <~ {name:"key"},Some("alias"))]);
+    let distinct = ps::infer_summary(ps::SummaryOp::Distinct,[projected]);
+    !ps::is_unique(input,["alias"]) && ps::is_unique(projected,["key"]) && ps::is_unique(distinct,["key"])
 });

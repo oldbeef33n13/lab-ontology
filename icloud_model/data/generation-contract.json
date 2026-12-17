@@ -426,7 +426,7 @@
             "unit": {
               "symbol": "byte",
               "quantity": "data_size",
-              "scale": 1.0
+              "scale": 1
             }
           },
           {
@@ -10433,6 +10433,24 @@
         "filterable": true,
         "groupable": true,
         "half_open": false,
+        "id": "unified_status_raw",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "unifiedStatus",
+        "computed": true,
+        "dataset": "network_device",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
         "id": "unified_status",
         "input_kinds": [
           "Text"
@@ -10810,6 +10828,107 @@
         "authorized": true,
         "column": "SITE_TYPE",
         "computed": false,
+        "dataset": "site",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
+        "id": "site_source",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq",
+          "Ne"
+        ],
+        "projectable": true,
+        "values": [
+          {
+            "id": "OcCloudCampus",
+            "label": "OcCloudCampus",
+            "wires": [
+              {
+                "Text": "2"
+              }
+            ]
+          },
+          {
+            "id": "OcCloudOptix",
+            "label": "OcCloudOptix",
+            "wires": [
+              {
+                "Text": "8"
+              }
+            ]
+          },
+          {
+            "id": "OcDmeIq",
+            "label": "OcDmeIq",
+            "wires": [
+              {
+                "Text": "16"
+              }
+            ]
+          },
+          {
+            "id": "OcIdeaManager",
+            "label": "OcIdeaManager",
+            "wires": [
+              {
+                "Text": "32"
+              }
+            ]
+          },
+          {
+            "id": "OcImasterCloud",
+            "label": "OcImasterCloud",
+            "wires": [
+              {
+                "Text": "1"
+              }
+            ]
+          },
+          {
+            "id": "OcQiankun",
+            "label": "OcQiankun",
+            "wires": [
+              {
+                "Text": "4"
+              }
+            ]
+          },
+          {
+            "id": "OpImasterCloudClient",
+            "label": "OpImasterCloudClient",
+            "wires": [
+              {
+                "Text": "8192"
+              }
+            ]
+          },
+          {
+            "id": "OpNceCampus",
+            "label": "OpNceCampus",
+            "wires": [
+              {
+                "Text": "4096"
+              }
+            ]
+          },
+          {
+            "id": "OpNeosight",
+            "label": "OpNeosight",
+            "wires": [
+              {
+                "Text": "2048"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "authorized": true,
+        "column": "SITE_TYPE",
+        "computed": true,
         "dataset": "site",
         "filterable": true,
         "groupable": true,
@@ -12484,75 +12603,6 @@
       },
       {
         "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "interface_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "interface_kpi_utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "interface_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "interface_kpi_utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "interface_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "interface_kpi_utc_month",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
         "column": "assetNumber",
         "computed": false,
         "dataset": "server_device",
@@ -13163,6 +13213,24 @@
         "filterable": true,
         "groupable": true,
         "half_open": false,
+        "id": "unified_status_raw",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "unifiedStatus",
+        "computed": true,
+        "dataset": "server_device",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
         "id": "unified_status",
         "input_kinds": [
           "Text"
@@ -13412,75 +13480,6 @@
           "Eq",
           "Ge",
           "Lt"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "server_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "server_kpi_utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "server_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "server_kpi_utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "server_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "server_kpi_utc_month",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
         ],
         "projectable": true,
         "values": []
@@ -15305,6 +15304,24 @@
         "filterable": true,
         "groupable": true,
         "half_open": false,
+        "id": "unified_status_raw",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "unifiedStatus",
+        "computed": true,
+        "dataset": "storage_device",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
         "id": "unified_status",
         "input_kinds": [
           "Text"
@@ -15523,6 +15540,24 @@
         "filterable": true,
         "groupable": true,
         "half_open": false,
+        "id": "admin_state_raw",
+        "input_kinds": [
+          "Int"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "adminState",
+        "computed": true,
+        "dataset": "frame",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
         "id": "admin_state",
         "input_kinds": [
           "Text"
@@ -15688,7 +15723,7 @@
         "computed": true,
         "dataset": "network_slot",
         "filterable": true,
-        "groupable": false,
+        "groupable": true,
         "half_open": false,
         "id": "slot_is_daughter_card",
         "input_kinds": [
@@ -16014,6 +16049,24 @@
         "authorized": true,
         "column": "adminstatus",
         "computed": false,
+        "dataset": "network_slot",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
+        "id": "admin_status_raw",
+        "input_kinds": [
+          "Int"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "adminstatus",
+        "computed": true,
         "dataset": "network_slot",
         "filterable": true,
         "groupable": true,
@@ -16878,6 +16931,24 @@
         "filterable": true,
         "groupable": true,
         "half_open": false,
+        "id": "unified_status_raw",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "unifiedStatus",
+        "computed": true,
+        "dataset": "pon_device",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
         "id": "unified_status",
         "input_kinds": [
           "Text"
@@ -17460,6 +17531,24 @@
         "filterable": true,
         "groupable": true,
         "half_open": false,
+        "id": "unified_status_raw",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "unifiedStatus",
+        "computed": true,
+        "dataset": "pon_onu_role",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
         "id": "unified_status",
         "input_kinds": [
           "Text"
@@ -18035,6 +18124,24 @@
         "filterable": true,
         "groupable": true,
         "half_open": false,
+        "id": "unified_status_raw",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "unifiedStatus",
+        "computed": true,
+        "dataset": "pon_olt_role",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
         "id": "unified_status",
         "input_kinds": [
           "Text"
@@ -18451,75 +18558,6 @@
       },
       {
         "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "onu_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "onu_utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "onu_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "onu_utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "onu_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "onu_utc_month",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
         "column": "ifInBandRate",
         "computed": false,
         "dataset": "pon_port_kpi",
@@ -18760,75 +18798,6 @@
       },
       {
         "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "pon_port_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "pon_port_kpi_utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "pon_port_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "pon_port_kpi_utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "pon_port_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "pon_port_kpi_utc_month",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
         "column": "connectedTerminals",
         "computed": false,
         "dataset": "ap_radio_ssid_kpi",
@@ -19009,75 +18978,6 @@
       },
       {
         "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "ap_radio_ssid_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "ap_radio_ssid_kpi_utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "ap_radio_ssid_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "ap_radio_ssid_kpi_utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "ap_radio_ssid_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "ap_radio_ssid_kpi_utc_month",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
         "column": "cpuUsage",
         "computed": false,
         "dataset": "device_kpi",
@@ -19233,75 +19133,6 @@
           "Eq",
           "Ge",
           "Lt"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "device_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "device_kpi_utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "device_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "device_kpi_utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "device_kpi",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "device_kpi_utc_month",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
         ],
         "projectable": true,
         "values": []
@@ -20935,6 +20766,9 @@
             "wires": [
               {
                 "Text": "HuaweiStorageDevice"
+              },
+              {
+                "Text": "FCSwitchDevice"
               }
             ]
           },
@@ -20948,20 +20782,23 @@
             ]
           },
           {
-            "id": "FcSwitch",
-            "label": "FcSwitch",
-            "wires": [
-              {
-                "Text": "FCSwitchDevice"
-              }
-            ]
-          },
-          {
             "id": "Collaboration",
             "label": "Collaboration",
             "wires": [
               {
                 "Text": "CollaborationElement"
+              }
+            ]
+          },
+          {
+            "id": "System",
+            "label": "System",
+            "wires": [
+              {
+                "Text": "SystemService"
+              },
+              {
+                "Text": "system"
               }
             ]
           }
@@ -21569,6 +21406,24 @@
         "filterable": true,
         "groupable": true,
         "half_open": false,
+        "id": "physical_link_status_raw",
+        "input_kinds": [
+          "Int"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "linkStatus",
+        "computed": true,
+        "dataset": "physical_link",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
         "id": "physical_link_status",
         "input_kinds": [
           "Text"
@@ -22107,6 +21962,24 @@
         "authorized": true,
         "column": "unifiedStatus",
         "computed": false,
+        "dataset": "collaboration_device",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
+        "id": "unified_status_raw",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "unifiedStatus",
+        "computed": true,
         "dataset": "collaboration_device",
         "filterable": true,
         "groupable": true,
@@ -24003,6 +23876,24 @@
         "filterable": true,
         "groupable": true,
         "half_open": false,
+        "id": "unified_status_raw",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "unifiedStatus",
+        "computed": true,
+        "dataset": "fc_switch_device",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
         "id": "unified_status",
         "input_kinds": [
           "Text"
@@ -24242,75 +24133,6 @@
       },
       {
         "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_NetworkAPKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_NetworkAPKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_NetworkAPKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_month",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
         "column": "channel",
         "computed": false,
         "dataset": "source_NetworkApRadioKPI",
@@ -24500,75 +24322,6 @@
         "groupable": false,
         "half_open": false,
         "id": "ts",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_NetworkApRadioKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_NetworkApRadioKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_NetworkApRadioKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_month",
         "input_kinds": [
           "DateTimeUtc"
         ],
@@ -24795,75 +24548,6 @@
       },
       {
         "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_NetworkDeviceBoardKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_NetworkDeviceBoardKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_NetworkDeviceBoardKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_month",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
         "column": "onlineRate",
         "computed": false,
         "dataset": "source_NetworkDeviceOnlineKPI",
@@ -24989,75 +24673,6 @@
         "groupable": false,
         "half_open": false,
         "id": "ts",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_NetworkDeviceOnlineKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_NetworkDeviceOnlineKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_NetworkDeviceOnlineKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_month",
         "input_kinds": [
           "DateTimeUtc"
         ],
@@ -26848,6 +26463,24 @@
         "filterable": true,
         "groupable": true,
         "half_open": false,
+        "id": "admin_status_raw",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "adminStatus",
+        "computed": true,
+        "dataset": "source_PhysicalServerProcessor",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
         "id": "admin_status",
         "input_kinds": [
           "Text"
@@ -27313,75 +26946,6 @@
       },
       {
         "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_PonDeviceEthernetPortKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_PonDeviceEthernetPortKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_PonDeviceEthernetPortKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_month",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
         "column": "cpuUsage",
         "computed": false,
         "dataset": "source_PonDeviceKPI",
@@ -27553,75 +27117,6 @@
         "groupable": false,
         "half_open": false,
         "id": "ts",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_PonDeviceKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_PonDeviceKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_PonDeviceKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_month",
         "input_kinds": [
           "DateTimeUtc"
         ],
@@ -29241,6 +28736,24 @@
         "authorized": true,
         "column": "runningStatus",
         "computed": false,
+        "dataset": "source_SYS_Controller",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
+        "id": "running_status_raw",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "runningStatus",
+        "computed": true,
         "dataset": "source_SYS_Controller",
         "filterable": true,
         "groupable": true,
@@ -31022,6 +30535,24 @@
         "filterable": true,
         "groupable": true,
         "half_open": false,
+        "id": "disk_type_raw",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "diskType",
+        "computed": true,
+        "dataset": "source_SYS_StorageDisk",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
         "id": "disk_type",
         "input_kinds": [
           "Text"
@@ -31934,6 +31465,24 @@
         "filterable": true,
         "groupable": true,
         "half_open": false,
+        "id": "health_status_raw",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "healthStatus",
+        "computed": true,
+        "dataset": "source_SYS_StoragePort",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
         "id": "health_status",
         "input_kinds": [
           "Text"
@@ -32201,6 +31750,24 @@
         "filterable": true,
         "groupable": true,
         "half_open": false,
+        "id": "running_status_raw",
+        "input_kinds": [
+          "Text"
+        ],
+        "ops": [
+          "Eq"
+        ],
+        "projectable": true,
+        "values": []
+      },
+      {
+        "authorized": true,
+        "column": "runningStatus",
+        "computed": true,
+        "dataset": "source_SYS_StoragePort",
+        "filterable": true,
+        "groupable": true,
+        "half_open": false,
         "id": "running_status",
         "input_kinds": [
           "Text"
@@ -32448,75 +32015,6 @@
       },
       {
         "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_StorageDeviceKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_StorageDeviceKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_StorageDeviceKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_month",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
         "column": "avgreadiosize",
         "computed": false,
         "dataset": "source_StorageHardDriveKPI",
@@ -32667,75 +32165,6 @@
         "id": "utility",
         "input_kinds": [
           "Number"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_StorageHardDriveKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_hour",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_StorageHardDriveKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_day",
-        "input_kinds": [
-          "DateTimeUtc"
-        ],
-        "ops": [
-          "Eq",
-          "Ne",
-          "Gt",
-          "Ge",
-          "Lt",
-          "Le"
-        ],
-        "projectable": true,
-        "values": []
-      },
-      {
-        "authorized": true,
-        "column": "ts",
-        "computed": true,
-        "dataset": "source_StorageHardDriveKPI",
-        "filterable": true,
-        "groupable": true,
-        "half_open": false,
-        "id": "utc_month",
-        "input_kinds": [
-          "DateTimeUtc"
         ],
         "ops": [
           "Eq",
@@ -33560,7 +32989,7 @@
       },
       {
         "cardinality": {
-          "from": "Many0",
+          "from": "Optional",
           "to": "Many0"
         },
         "from_dataset": "collaboration_device",

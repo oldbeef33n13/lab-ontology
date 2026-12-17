@@ -323,7 +323,7 @@ def test_device_cast: Fn(String, String, Type, String) -> protocol::RowAlignment
         variant_type: test_device_kind_ref.logical,
         variant_enum: TestDeviceKind.type,
         variant,
-        variant_name: "_kind", paths: [], attributes: [], traits: []
+        variant_name: "_kind", identity_keys: ["_kind", "device_id"], paths: [], attributes: [], traits: []
     }.ty!(protocol::RowAlignment)
 };
 def empty_symbols: p::PublicSymbols = {datasets: [], members: [], relations: []}.ty!(

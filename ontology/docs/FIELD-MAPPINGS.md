@@ -21,19 +21,42 @@ type Alarm = struct {
 };
 ```
 
-字段类型保留业务身份，variant property 描述来源编码；`itag` 使用整数来源编码，没有源标签时默认使用 PascalCase variant 名称。字符串来源使用 `rename`，同一 variant 的其他来源编码使用 `alias`。同一类型的来源编码只能使用同一种物理存储类型；不同 variant 的 wire 集合必须互斥。字段可用 `Option(AlarmSeverity)` 表达 SQL NULL。
+原生枚举的每个成员对应唯一的物理编码。整数用 `itag`，字符串用 `rename`，无标签时采用成员名。同类型内的编码互异且物理类型一致。`Option` 表达 SQL NULL。排序由 `order_by_itag` 显式授权。枚举 codec 接受规范成员名、整数 `itag` 或 `{tag}` 对象。`description` 提供展示和知识检索用的称谓。多个来源值归入同一分类时，保留原始字段并另行发布计算分类。
+
+## 只给计算字段定义枚举
+
+多个编码具有相同的业务含义时，原始列可以直接使用 `Int` 或 `String`。例如链路状态保留 `Option(Int)`，计算维度用 `v::member(PhysicalLinkStatus::Fault, [2, 3])` 声明故障。按编码分组得到两组，按故障分类分组得到一组。只有分类可以从枚举成员数推导分组上界。
+
+`@v::computed_mapping(domain, publish_id, source_field)` 使用严格映射。SQL NULL 保留为空，未登记的非空编码在分类解码时会报错。业务明确规定兜底类别时使用 `@v::computed_domain`。
+
+## 从原生枚举派生分类
 
 ```telora
-type State = enum {
-    @ev::rename("active")
-    @ev::alias("up")
-    Up,
-    @ev::rename("inactive")
-    Down
+type StateCode = enum {
+    @ev::rename("active") Active,
+    @ev::rename("up") Up,
+    @ev::rename("inactive") Inactive
+};
+type State = enum { Online, Offline };
+def classify: Fn(StateCode) -> State = fn(code) {
+    match code {
+        StateCode::Active => State::Online,
+        StateCode::Up => State::Online,
+        StateCode::Inactive => State::Offline
+    }
+};
+@domain::dataset("device", "devices", ["id"])
+@domain::dimension("state_raw", ["state_raw"], "原始状态")
+@domain::dimension("state", ["state"], "在线分类")
+@v::derive("state", "status", classify)
+type Device = struct {
+    id: String,
+    @g::filterable("state_raw")
+    status: Option(StateCode)
 };
 ```
 
-来源值域是封闭契约：未声明的非空编码在结果解码时失败，不能悄悄解释为其他 variant。公开值使用 variant 身份，查询筛选 lower 到来源 wire；多个 wire 对应同一 variant 时使用 IN，投影负责规范化为 variant。存储表示不授予 enum 原始 Int/String 的算术或文本能力。
+`derive` 在构建时对原生枚举逐值求值。`state_raw` 保留三种状态，`state` 归为两类，两者继承同一来源的可空性。按 `state` 分组时 SQL 先归类，按 `state_raw` 分组时保留每个编码。分类等值筛选可直接匹配对应的来源编码集合。
 
 ## 平行计算分类
 

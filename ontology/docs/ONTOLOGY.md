@@ -49,7 +49,7 @@ type Item = struct {
 
 ## 封闭值域与平行分类
 
-来源值域封闭时，字段直接使用具名 enum；来源编码由 variant 的 `rename`、`alias`、`itag` Property 声明。非封闭来源保留原始字段，通过 `values::computed` 发布平行计算分类；未知非空来源映射为显式 Unknown，SQL NULL 保持 NULL。
+来源值域封闭时，字段直接使用具名 enum；每个成员用 `rename` 或 `itag` 声明唯一来源编码，默认采用成员名。多值归类或非封闭来源保留原始字段，通过 `values::computed` 发布平行计算分类；未知非空来源映射为显式 Unknown，SQL NULL 保持 NULL。
 
 可复用的映射用 `values::mapping` 定义一次，使用 `@values::computed_domain(domain, id, source, fallback)` 分别绑定来源字段与发布名。各字段的物理来源、可空性及查询权限仍独立。排序由 enum 的 `order_by_itag` 及互异整数标签授权。筛选、投影、分组、codec 与排序共用映射事实，见[字段映射](FIELD-MAPPINGS.md)。
 

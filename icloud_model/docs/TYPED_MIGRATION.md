@@ -29,8 +29,6 @@ bin/telora -C icloud_model build @src/lib --staged \
   -o "$TMPDIR/ic-service.wasm"
 node scripts/check-model-publication.mjs "$TMPDIR/ic-service.wasm" \
   /path/to/dari/packages/dari-model/src/telora-model.ts
-node scripts/check-icloud-resource-roles.mjs "$TMPDIR/ic-service.wasm" \
-  /path/to/dari/packages/dari-model/src/telora-model.ts
 node scripts/check-icloud-grain-quantities.mjs "$TMPDIR/ic-service.wasm" \
   /path/to/dari/packages/dari-model/src/telora-model.ts
 node icloud_model/tests/semantic-knowledge.mjs "$TMPDIR/ic-service.wasm"

@@ -12,10 +12,10 @@ use ontology::scalars as s;
 use ontology::samples as samples;
 use ontology::relations as r;
 use ontology::ontology as edsl;
-use ontology::query as qb;
 @domain::bind(p::PonElementById.type, "res_id")
 @r::sources("onu_kpi_of_pon_device", ["source_EntPonElementAssociationPonDeviceOnuKPI"])
 @domain::dataset("onu_kpi", "PonDeviceOnuKPI", ["res_id", "ts"])
+@domain::time_dimension("sample_time", "onu_kpi_ts", "采样时间")
 @domain::metric("ts")
 @edsl::dataset_description(
     "ONU KPI 采样",
@@ -28,9 +28,6 @@ type PonDeviceOnuKPI = struct {
     @m::column("tenantId")
     tenant_id: i::TenantId,
     @g::filterable("onu_kpi_ts")
-    @g::utc_bucket_view("onu_utc_hour", qb::UtcBucketUnit::Hour)
-    @g::utc_bucket_view("onu_utc_day", qb::UtcBucketUnit::Day)
-    @g::utc_bucket_view("onu_utc_month", qb::UtcBucketUnit::Month)
     @edsl::field_role(edsl::FieldRole::Classification)
     ts: s::DateTimeUtc,
     @m::column("ifInBandRate")

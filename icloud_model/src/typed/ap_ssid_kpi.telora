@@ -10,7 +10,6 @@ use ontology::scalars as s;
 use ontology::samples as samples;
 use ontology::relations as r;
 use ontology::ontology as edsl;
-use ontology::query as qb;
 @domain::entity_by("Ssid")
 type SsidById = struct(String);
 # 字节数使用 Int，避免 Float 改变精度
@@ -18,6 +17,7 @@ type ByteCount = struct(q::IntegerBytes);
 @domain::bind(SsidById.type, "res_id")
 @domain::dimension("ssid_name", ["ssid_name"], "")
 @domain::dataset("ap_radio_ssid_kpi", "NetworkApRadioSsidKPI", ["res_id", "tenant_id", "ts"])
+@domain::time_dimension("sample_time", "ap_ssid_sample_time", "采样时间")
 @domain::metric("ts")
 @domain::relations(relations)
 @edsl::relation_description(
@@ -35,9 +35,6 @@ type NetworkApRadioSsidKPI = struct {
     @domain::attribute("parent_id")
     parent_id: domain::Reference(i::NetworkDeviceById),
     @g::filterable("ap_ssid_sample_time")
-    @g::utc_bucket_view("ap_radio_ssid_kpi_utc_hour", qb::UtcBucketUnit::Hour)
-    @g::utc_bucket_view("ap_radio_ssid_kpi_utc_day", qb::UtcBucketUnit::Day)
-    @g::utc_bucket_view("ap_radio_ssid_kpi_utc_month", qb::UtcBucketUnit::Month)
     @edsl::field_role(edsl::FieldRole::Classification)
     ts: s::DateTimeUtc,
     @m::column("connectedTerminals")

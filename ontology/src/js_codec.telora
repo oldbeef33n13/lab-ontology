@@ -59,10 +59,11 @@ def ranges: Fn(Type, intent::ResultType) -> Array(NumberRange) = fn(ty, storage)
         ]
     )
 };
-type EnumCase = struct {
+type MappingCase = struct {
     name: String,
     wires: Array(Value)
 };
+type EnumCase = struct { name: String, wire: Value };
 type EnumDescription = struct {
     kind: String,
     storage: intent::ResultType,
@@ -95,21 +96,12 @@ def enum_description: Fn(Type, intent::ResultType) -> Value = fn(ty, storage) {
             let wire = if storage == intent::ResultType::String {
                 codec::encode(v.name)
             } else {
-                match array::find(
-                    tags,
-                    fn(t) {
-                        t.0 == v.name
-                    }
-                ) {
+                match array::find(tags, fn(tag) { tag.0 == v.name }) {
                     Some(tag) => codec::encode(tag.1),
-                    None => fail!(
-                        "integer enum codec requires exactly one itag per variant",
-                        ty,
-                        v.name
-                    )
+                    None => fail!("integer enum codec requires one itag per variant", ty, v.name)
                 }
             };
-            {name: v.name, wires: [wire]}.ty!(EnumCase)
+            {name: v.name, wire}.ty!(EnumCase)
         }
     );
     codec::encode(
@@ -196,7 +188,7 @@ def descriptions: Fn(Type, intent::ResultType) -> Array(Description) = fn(ty, st
     }
 };
 type MappingDescription = struct {
-    cases: Array(EnumCase),
+    cases: Array(MappingCase),
     fallback: Option(String)
 };
 def mapping: Fn(edsl::DimensionEntry) -> Value = fn(entry) {
@@ -216,7 +208,7 @@ def mapping: Fn(edsl::DimensionEntry) -> Value = fn(entry) {
                         }
                     }
                 )
-            }.ty!(EnumCase)
+            }.ty!(MappingCase)
         }
     );
     codec::encode({cases, fallback: entry.fallback}.ty!(MappingDescription))

@@ -1,10 +1,12 @@
 use crate::dimensions as dims;
+use crate::semantic_model as semantic;
 use crate::functional_dependencies as fd;
 # Structural Graph lowering and Plan validation are
 # shared with the value-based transform. Runtime thresholds remain symbols.
 use crate::ontology as edsl;
 use crate::samples as samples;
 use std::type_property as property;
+use std::type_desc as td;
 use crate::intent as intent;
 use crate::query as qb;
 use crate::sqlite as sqlite;
@@ -38,6 +40,7 @@ type Member = struct {
     orderable: Bool,
 };
 type GroupingDimension = struct {
+    temporal: Bool,
     name: String,
     keys: Array(String),
     nullable_keys: Array(String),
@@ -45,7 +48,11 @@ type GroupingDimension = struct {
     lookup_identity: Option(String),
     lookup_domain: Option(String)
 };
+pub type IdentityTarget = struct {member: String, logical: String, role: String};
+pub type IdentityLift = struct {concrete: String, abstract_type: String};
 type Dataset = struct {
+    identity_targets: Array(IdentityTarget),
+    identity_lifts: Array(IdentityLift),
     id: String,
     symbol: String,
     members: Array(Member),
@@ -53,6 +60,7 @@ type Dataset = struct {
     row_type: Option(String),
     identity_keys: Option(Array(String)),
     grain_keys: Option(Array(String)),
+    candidate_keys: Array(Array(Array(String))),
     identity_attributes: Option(Array(String)),
     dimensions: Array(GroupingDimension)
 };
@@ -137,9 +145,18 @@ type BooleanPredicate = struct {
     left: RowPredicate,
     right: RowPredicate
 };
-pub def comparable_logical: Fn(edsl::FilterOp, String, String) -> Bool = fn(op, left, right) {
-    left == right || ((op == edsl::FilterOp::Eq || op == edsl::FilterOp::Ne) &&
-        (left == `Reference(\{right})` || right == `Reference(\{left})`))
+# An implementation injects a concrete ID into its published global key.
+# Sibling implementations do not acquire a conversion to each other.
+pub def comparable_logical: Fn(Array(Dataset), edsl::FilterOp, String, String) -> Bool = fn(catalog, op, left, right) {
+    let denotes = fn(value: String, target: String) { value == target || value == `Reference(\{target})` };
+    left == right || ((op == edsl::FilterOp::Eq || op == edsl::FilterOp::Ne) && (
+        denotes(left, right) || denotes(right, left) || array::any(catalog, fn(dataset) {
+            array::any(dataset.identity_lifts, fn(lift) {
+                (denotes(left, lift.concrete) && denotes(right, lift.abstract_type)) ||
+                (denotes(right, lift.concrete) && denotes(left, lift.abstract_type))
+            })
+        })
+    ))
 };
 
 type RowPredicate = enum {
@@ -170,7 +187,6 @@ type Request = struct {
     predicate: Array(Threshold),
     row_predicates: Array(RowPredicate),
     order_by: Array(Order),
-    partition: Option(Partition),
     take: Option(Int),
     identity: Array(String),
 };
@@ -435,7 +451,11 @@ def collect: Fn(edsl::PreparedPayload, String) -> Collected = fn(payload, namesp
                     Some(members) => members,
                     None => []
                 };
-                let dimension = fn(name: String, keys: Array(String), description: String) {
+                let dimension = fn(name: String, keys: Array(String), description: String, temporal: Bool) {
+                    if temporal && !array::any(members, fn(member) {
+                        member.symbol == keys[0] && (member.storage == intent::ResultType::DateTimeUtc ||
+                            member.storage == intent::ResultType::EpochMillis || member.logical == "DateTimeTz")
+                    }) { fail!("time_dimension requires an Instant member", entity.id, name, keys) } else { () };
                     if array::any(keys, fn(key) {
                         !array::any(members, fn(member) {
                             member.symbol == key && member.kind == "dimension" && member.projectable
@@ -450,7 +470,7 @@ def collect: Fn(edsl::PreparedPayload, String) -> Collected = fn(payload, namesp
                         }
                     });
                     {
-                        name, keys, description,
+                        name, keys, description, temporal,
                         nullable_keys: array::filter(keys, fn(key) {
                             array::any(members, fn(member) { member.symbol == key && member.nullable })
                         }),
@@ -464,10 +484,45 @@ def collect: Fn(edsl::PreparedPayload, String) -> Collected = fn(payload, namesp
                         }
                     }.ty!(GroupingDimension)
                 };
+                let keys = published_keys(identity.0);
+                let targets = array::flat_map(members, fn(member) {
+                    let own = keys == Some([member.id]);
+                    let declared = array::find(types, fn(t) { t.logical == member.logical && t.storage == member.storage });
+                    if member.kind != "dimension" || !member.projectable { [] } else {
+                        let subject = match entity.group_identity {
+                            Some(binding) => if own { Some(binding.identity) } else { None },
+                            None => None
+                        };
+                        let target = match (subject, declared) {
+                            (Some(ty), _) => Some(ty),
+                            (_, Some(t)) => match property::get_type_prop(t.ty, semantic::ReferenceInfo.type) {
+                                Some(reference) => Some(reference.identity),
+                                None => if own && property::get_type_prop(t.ty, semantic::IdentityInfo.type) != None { Some(t.ty) } else { None }
+                            },
+                            _ => None
+                        };
+                        match target {
+                            Some(ty) => if ty == String.type || ty == Int.type { [] } else {
+                                let logical = type_ref(ty, member.storage).logical;
+                                let role = if subject != None { "subject" } else if own { "record" } else { "reference" };
+                                [{member:member.id, logical, role}.ty!(IdentityTarget)]
+                            },
+                            None => []
+                        }
+                    }
+                });
                 {
                     id: entity.id,
-                    identity_keys: published_keys(identity.0),
+                    identity_targets: targets, identity_lifts: [],
+                    identity_keys: keys,
                     grain_keys: published_keys(entity.grain_fields),
+                    candidate_keys: array::flat_map(edsl::candidate_columns(entity.entity_type), fn(key) {
+                        # Each physical key component can have several direct public names.
+                        let components = array::map(key, fn(column) {
+                            array::map(array::filter(raw, fn(d) { entity.fields[d.field].column == column }), fn(d) { d.id })
+                        });
+                        if array::all(components, fn(names) { names != [] }) { [components] } else { [] }
+                    }),
                     identity_attributes: Some(array::map(array::filter(attributes, fn(d) {
                         identity.2 || array::any(array::concat([identity.0, identity.1]), fn(index) { d.field == index })
                     }), fn(d) { d.id })),
@@ -476,7 +531,7 @@ def collect: Fn(edsl::PreparedPayload, String) -> Collected = fn(payload, namesp
                     symbol: string::join([namespace, string::replace(entity.id, "-", "_")], "::"),
                     members,
                     dimensions: array::map(dims::declared(entity.entity_type), fn(spec) {
-                        dimension(spec.name, spec.keys, spec.description)
+                        dimension(spec.name, spec.keys, spec.description, spec.temporal)
                     })
                 }.ty!(Dataset)
             }
@@ -677,9 +732,9 @@ def comparison_function: Fn(edsl::FilterOp) -> qb::ScalarFunction = fn(op) {
 };
 
 def bind_peer: Fn(edsl::PreparedPayload, Array(Dataset), qb::BuildCtx, qb::Plan, qb::Exists, Existence) -> (qb::BuildCtx, qb::Exists) = fn(payload, catalog, ctx, plan, item, spec) {
-    # A preferred relation first correlates a local copy of the anchor.
-    let peer = match array::find(item.path, fn(join) { join.source.alias == spec.peer.id }) {
-        Some(join) => join.source,
+    # Graph lowering records the allocated peer even when the anchor is the subquery source.
+    let peer = match item.predicate_source {
+        Some(source) => source,
         None => item.source
     };
     let scoped = plan <~ {sources: [peer], joins: []};
@@ -747,52 +802,34 @@ def row_predicate: Fn(
         },
         RowPredicate::Or(expression) => combine_predicates(payload, nodes, catalog, ctx, plan, source_alias, expression, qb::ScalarFunction::Or),
         RowPredicate::MappedComparison(predicate) => {
-            let node = match array::find(
-                nodes,
-                fn(n) {
-                    n.id == predicate.node
-                }
-            ) {
-                Some(n) => n,
-                None => fail!("unknown membership node", predicate.node)
-            };
-            let owner = match array::find(
-                payload.entities,
-                fn(e) {
-                    e.id == node.entity
-                }
-            ) {
-                Some(e) => e.index,
-                None => fail!("unknown membership dataset", node.entity)
-            };
-            let dimension = match array::find(
-                payload.dimensions,
-                fn(d) {
-                    d.entity == owner && d.id == predicate.dimension
-                }
-            ) {
-                Some(d) => d,
-                None => fail!("unknown semantic membership dimension", predicate.dimension)
-            };
-            if !dimension.authorized || !dimension.filterable || dimension.canonical_values == [] ||
-                (predicate.op != edsl::FilterOp::Eq && predicate.op != edsl::FilterOp::Ne) {
-                fail!(
-                    "semantic comparison requires an authorized mapped equality dimension",
-                    predicate.dimension
-                )
-            } else if !supports_filter_operation(dimension.ops, predicate.op) {
-                let op = if predicate.op == edsl::FilterOp::Eq { "Eq" } else { "Ne" };
-                fail!(`dimension \{dimension.id} does not support this filter operation: \{op}`, predicate.dimension)
+            if predicate.op != edsl::FilterOp::Eq && predicate.op != edsl::FilterOp::Ne {
+                fail!("semantic member comparison requires Eq or Ne", predicate.dimension)
             } else { () };
-            let scoped = predicate_scope(payload, owner, source_alias(node.id));
-            let filtered = edsl::filter_value_with_context(
-                ctx,
-                scoped,
-                dimension,
-                predicate.op,
-                edsl::FilterInput::Text(predicate.member)
+            let (owner, _, dimension) = filter_dimension(
+                payload, nodes, catalog, predicate.node, predicate.dimension, predicate.op
             );
-            (filtered.0, filtered.1, [])
+            let scoped = predicate_scope(payload, owner, source_alias(predicate.node));
+            if dimension.canonical_values != [] {
+                let filtered = edsl::filter_value_with_context(
+                    ctx, scoped, dimension, predicate.op, edsl::FilterInput::Text(predicate.member)
+                );
+                (filtered.0, filtered.1, [])
+            } else {
+                let ty = match edsl::resolved_type(payload.entities[owner].entity_type, dimension.id) {
+                    Some(ty) => groups::representation(ty),
+                    None => fail!("semantic comparison requires a mapped or computed enum dimension", predicate.dimension)
+                };
+                if td::kind(ty) != td::TypeDescKind::Enum ||
+                    !array::any(td::variants(ty), fn(v) { v.name == predicate.member && v.payload == None }) {
+                    fail!("unknown unit member of computed enum dimension", predicate.dimension, predicate.member)
+                } else { () };
+                let output = match edsl::graph_identity_output(ctx, payload, dimension, scoped.entities[owner].source) {
+                    Some(output) => output,
+                    None => fail!("computed enum requires a resolved identity", predicate.dimension)
+                };
+                let tag = qb::bind(output.0, qb::Val::String(predicate.member));
+                (tag.0, qb::scalar(comparison_function(predicate.op), [output.1, tag.1]), output.2)
+            }
         },
         RowPredicate::Null(predicate) => {
             let node = match array::find(
@@ -878,7 +915,7 @@ def row_predicate: Fn(
             let (right_node, right_id) = predicate.right;
             let (left_owner, left, left_dimension) = filter_dimension(payload, nodes, catalog, left_node, left_id, predicate.op);
             let (right_owner, right, right_dimension) = filter_dimension(payload, nodes, catalog, right_node, right_id, predicate.op);
-            if !comparable_logical(predicate.op, left.logical, right.logical) || left.storage != right.storage {
+            if !comparable_logical(catalog, predicate.op, left.logical, right.logical) || left.storage != right.storage {
                 fail!("dimension comparison requires operands of the same business type", left_id, right_id)
             } else { () };
             let a = edsl::dimension_output_with_context(ctx, predicate_scope(payload, left_owner, source_alias(left_node)), left_dimension);
@@ -967,6 +1004,54 @@ pub def build_query_projected: Fn(Dialect, qb::QueryAst, Array(String), Array((S
     }
 };
 
+# Predicates are bound after graph lowering, so include their inputs when
+# choosing the physical sources for each entity.
+def predicate_reads: Fn(RowPredicate, Fn(String) -> Bool) -> Bool = fn(predicate, reads) {
+    match predicate {
+        RowPredicate::Comparison(p) => reads(p.dimension),
+        RowPredicate::MappedComparison(p) => reads(p.dimension),
+        RowPredicate::Null(p) => reads(p.dimension),
+        RowPredicate::CompareDimensions(p) => reads(p.left.1) || reads(p.right.1),
+        RowPredicate::Default(p) => predicate_reads(p.value, reads),
+        RowPredicate::Not(p) => predicate_reads(p, reads),
+        RowPredicate::And(p) => predicate_reads(p.left, reads) || predicate_reads(p.right, reads),
+        RowPredicate::Or(p) => predicate_reads(p.left, reads) || predicate_reads(p.right, reads),
+        RowPredicate::Nested(p) => predicate_reads(p.predicate, reads),
+        RowPredicate::Exists(_) => False,
+        RowPredicate::BoolParameter(_) => False
+    }
+};
+
+def plan_extensions: Fn(edsl::PreparedPayload, Request, Array(Existence)) -> edsl::PreparedPayload =
+    fn(payload, request, existence) {
+        let entities = array::map(payload.entities, fn(entity) {
+            match entity.source.extension {
+                None => entity,
+                Some(ext) => {
+                    let base = fn(index: Int) {
+                        !array::any(ext.columns, fn(column) { column == entity.fields[index].column })
+                    };
+                    let reads = fn(id: String) {
+                        array::any(payload.dimensions, fn(d) { d.entity == entity.index && d.id == id && !base(d.field) })
+                    };
+                    let required = array::any(request.projections, fn(p) { reads(p.id) }) ||
+                        array::any(request.order_by, fn(o) { reads(o.id) }) ||
+                        array::any(request.row_predicates, fn(p) { predicate_reads(p, reads) }) ||
+                        array::any(existence, fn(spec) { predicate_reads(spec.predicate, reads) }) ||
+                        array::any(entity.scope, fn(scope) { !base(scope.index) }) ||
+                        array::any(payload.measures, fn(m) { m.entity == entity.index && !base(m.field) }) ||
+                        array::any(payload.relations, fn(edge) {
+                            let forward = edge.from == entity.index;
+                            (forward || edge.to == entity.index) && array::any(request.edges, fn(e) { e.relation == edge.id }) &&
+                                !edsl::relation_inputs_known(edge, forward, base)
+                        });
+                    if required { entity } else { entity <~ {source: entity.source <~ {extension: None}} }
+                }
+            }
+        });
+        payload <~ {entities}
+    };
+
 pub def check_type_with_result_encoding: Fn(edsl::PreparedPayload, Array(Dataset), Request, Dialect, Bool, Option(String)) -> (Value, Array(fd::Dependency)) = fn(
     payload,
     catalog,
@@ -976,6 +1061,7 @@ pub def check_type_with_result_encoding: Fn(edsl::PreparedPayload, Array(Dataset
     distinct_column
 ) {
     let existence = match request.existence { Some(value) => value, None => [] };
+    let payload = plan_extensions(payload, request, existence);
     let outer_nodes = array::filter(request.nodes, fn(node) {
         !array::any(existence, fn(spec) { spec.peer.id == node.id })
     });
@@ -1231,73 +1317,15 @@ pub def check_type_with_result_encoding: Fn(edsl::PreparedPayload, Array(Dataset
         }, payload.profile))},
         _ => ast
     };
-    let ast = match request.partition {
-        None => ast,
-        Some(spec) => {
-            if ast.selection == None || array::any(request.projections, fn(p) { p.deny_none }) {
-                fail!("Remote top_per requires final order_by and take, and a projection without deny_none")
-            } else { () };
-            let plan = match ast.plan {
-                qb::QueryPlan::Rows(plan) => plan,
-                _ => fail!("Remote top_per requires a row or grouped projection"),
-            };
-            let target = fn(name: String) {
-                let p = match array::find(request.projections, fn(p) { p.name == name }) {
-                    Some(p) => p,
-                    None => fail!("Unknown projected top_per column", name),
-                };
-                let alias = `\{p.node}_\{p.id}`;
-                match array::find(plan.projection, fn(item) {
-                    match item {
-                        qb::SelectItem::NamedExpr(e) => e.alias == alias,
-                        qb::SelectItem::Aggregate(e) => e.alias == alias,
-                        qb::SelectItem::Computed(e) => e.alias == alias,
-                        _ => False,
-                    }
-                }) {
-                    Some(item) => (p, item, alias),
-                    None => fail!("Missing projected top_per column", name),
-                }
-            };
-            let keys = array::map(spec.keys, fn(name) {
-                match target(name).1 {
-                    qb::SelectItem::NamedExpr(e) => e.expr,
-                    _ => fail!("Remote top_per partition keys must be dimensions", name),
-                }
-            });
-            let terms = array::map(spec.terms, fn(term) {
-                let (p, item, alias) = target(term.column);
-                if !find(p.node, p.kind, p.id).orderable {
-                    fail!("Projected top_per column has no declared business ordering", term.column)
-                } else { () };
-                let key = match item {
-                    qb::SelectItem::NamedExpr(e) => qb::OrderKey::Expr(e.expr),
-                    _ => qb::OrderKey::AggregateRef({alias}.ty!(qb::AggregateRef)),
-                };
-                qb::order_by(key, term.direction)
-            });
-            let ties = array::filter(plan.grouping, fn(expr) {
-                !array::any(keys, fn(key) { key == expr }) &&
-                !array::any(terms, fn(term) { term.key == qb::OrderKey::Expr(expr) })
-            });
-            let ordering = array::concat([terms, array::map(ties, fn(expr) {
-                qb::order_by(qb::OrderKey::Expr(expr), qb::Ordering::Asc)
-            })]);
-            let bound = qb::take_bound(ast.ctx, spec.count);
-            let ranked = qb::validate(plan <~ {partition: Some(qb::partitioned_top_n_bound(keys, ordering, bound.1) <~ {count_rows: spec.count_rows})}, payload.profile);
-            ast <~ {ctx: bound.0, plan: qb::QueryPlan::Rows(ranked)}
-        },
-    };
     let nonnull_columns = array::map(
         array::filter(request.projections, fn(p) { p.deny_none }),
         fn(p) { `\{p.node}_\{p.id}` }
     );
     # 投影重命名非空且存在最终选择时，最外层 SELECT 直接携带投影、ORDER BY 与 LIMIT。
-    let counted_partition = match request.partition { Some(spec) => spec.count_rows == Some(True), None => False };
-    let renames: Array((String, String)) = array::concat([array::map(
+    let renames: Array((String, String)) = array::map(
         request.projections,
         fn(p) { (`\{p.node}_\{p.id}`, p.name) }
-    ), if counted_partition { [("__dari_partition_total", "partition_total_count"), ("__dari_partition_fetched", "partition_fetched_count")] } else { [] }]);
+    );
     let query_ast = match (dialect, distinct_column) {
         (Dialect::Uql, Some(name)) => match array::find(request.projections, fn(p) {
             p.name == name && p.kind == "dimension"
@@ -1425,7 +1453,7 @@ pub def check_type_with_result_encoding: Fn(edsl::PreparedPayload, Array(Dataset
             total_sql: match total_query { Some(query) => Some(query.sql), None => None },
             total_bindings: match total_query { Some(query) => Some(query.bindings), None => None },
             bindings: query.bindings,
-            columns: array::concat([public_columns, if counted_partition { [{name: "partition_total_count", type: intent::ResultType::Int, nullable: False, logical: "Int", wire_encoding: None}.ty!(Column), {name: "partition_fetched_count", type: intent::ResultType::Int, nullable: False, logical: "Int", wire_encoding: None}.ty!(Column)] } else { [] }]),
+            columns: public_columns,
             max_rows: if request.take != None {
                 let limit = qb::result_bound(ast);
                 match finite_group_bound {

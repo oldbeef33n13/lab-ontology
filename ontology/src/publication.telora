@@ -133,6 +133,20 @@ def prepare_with_alignments: Fn(edsl::PreparedPayload, String, Array((String, ty
         fail!("duplicate public row type")
     } else { () };
     let casts = array::map(cast_declarations, fn(mapping) {
+        let traits = array::map(mapping.traits, fn(trait) {
+            let implements = fn(edge: edsl::RelationEntry) {
+                model.entities[edge.from].id == mapping.dataset || model.entities[edge.to].id == mapping.dataset
+            };
+            match array::find(model.relations, fn(edge) {
+                implements(edge) && (edge.id == trait.relation || array::any(relation_origins, fn(origin) {
+                    origin.id == edge.id && origin.parent == trait.relation
+                }))
+            }) {
+                Some(edge) => trait <~ {relation: edge.id},
+                None => fail!("trait requires a relation on its implementing dataset", mapping.dataset, trait.symbol)
+            }
+        });
+        let mapping = mapping <~ {traits};
         match array::find(catalog, fn(dataset) { dataset.id == mapping.dataset }) {
             Some(dataset) => {
                 let symbol = fn(id: String, target_field: String) {
@@ -155,6 +169,30 @@ def prepare_with_alignments: Fn(edsl::PreparedPayload, String, Array((String, ty
             },
             None => fail!("cast source must identify a published dataset", mapping.dataset),
         }
+    });
+    # Only a direct, complete, globally keyed implementation admits scalar ID equality.
+    let catalog = array::map(catalog, fn(dataset) {
+        let lifts = array::flat_map(casts, fn(mapping) {
+            if mapping.symbol != dataset.symbol || mapping.paths != [] || mapping.identity_keys != [mapping.identity_name] { [] }
+            else { array::flat_map(dataset.members, fn(member) {
+                if member.symbol == mapping.identity && dataset.identity_keys == Some([member.id]) &&
+                    member.logical != "String" && member.logical != "Int" && member.logical != mapping.identity_type {
+                    [{concrete: member.logical, abstract_type: mapping.identity_type}.ty!(typed_query::IdentityLift)]
+                } else { [] }
+            }) }
+        });
+        let targets = array::flat_map(dataset.members, fn(member) {
+            match array::find(dataset.identity_targets, fn(t) { t.member == member.id }) {
+                Some(target) => [target <~ {member:member.symbol}],
+                None => if array::any(lifts, fn(lift) { lift.concrete == member.logical }) && dataset.identity_keys == Some([member.id]) {
+                    [{member:member.symbol,logical:member.logical,role:"record"}.ty!(typed_query::IdentityTarget)]
+                } else if array::any(dataset.dimensions, fn(d) { d.lookup_identity == Some(member.symbol) }) &&
+                    array::any(casts, fn(c) { c.identity_type == member.logical && c.identity_keys == [c.identity_name] }) {
+                    [{member:member.symbol,logical:member.logical,role:"reference"}.ty!(typed_query::IdentityTarget)]
+                } else { [] }
+            }
+        });
+        dataset <~ {identity_lifts:lifts, identity_targets:targets}
     });
     let relations = typed_query::relation_symbols(model, namespace);
     let relation_names = dict::from_pairs(declarations.relations);
@@ -269,7 +307,8 @@ def prepare_with_alignments: Fn(edsl::PreparedPayload, String, Array((String, ty
     );
     let codec_module: String = codec_publication::module_source(type_refs, model);
     let cast_targets = array::map(casts, fn(cast) { protocol::cast_contract(cast, public_types) });
-    let casts_digest = hash::sha256(`\{json::stringify(codec::encode(array::map(casts, protocol::cast_fingerprint)))}|\{json::stringify(codec::encode(cast_targets))}`);
+    let extensions = array::map(model.entities, fn(entity) { entity.source.extension });
+    let casts_digest = hash::sha256(`\{json::stringify(codec::encode(extensions))}|\{json::stringify(codec::encode(array::map(casts, protocol::cast_fingerprint)))}|\{json::stringify(codec::encode(cast_targets))}`);
     let contract_id: String = hash::sha256(
         json::stringify(
             codec::encode(
@@ -335,11 +374,17 @@ pub def stage_with_knowledge: Fn(
             let definition = semantic::define(revision, roots, profile);
             let prepared = world::prepare(definition);
             let inherited = virtual::inherit(prepared.payload, subsets);
-            let program = prepare_with_alignments(inherited.0, namespace, aliases, dataset_symbols, casts, alignments, subsets, inherited.1);
+            let model = inherited.0 <~ {entities: array::map(inherited.0.entities, edsl::prepare_extension)};
+            let knowledge_world = definition <~ {
+                local_knowledge: array::push(definition.local_knowledge, Value::Array([
+                    codec::encode("subsets"), codec::encode(subsets)
+                ]))
+            };
+            let program = prepare_with_alignments(model, namespace, aliases, dataset_symbols, casts, alignments, subsets, inherited.1);
             {
                 runtime: program,
                 information: dict::from_pairs(
-                    array::concat([[("ontology.knowledge", world::publication(definition, prepared))], knowledge])
+                    array::concat([[("ontology.knowledge", world::publication(knowledge_world, prepared))], knowledge])
                 )
             }
         },

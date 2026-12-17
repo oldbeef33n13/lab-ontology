@@ -11,13 +11,11 @@ use ontology::samples as samples;
 use ontology::values as v;
 use ontology::relations as r;
 use ontology::ontology as edsl;
-use ontology::query as qb;
 use super::storage as storage;
-use super::fc_switch as fc;
 use ontology::quantity::{EffectiveCount};
 @domain::subject("StorageDevice", "raw_res_id")
-@domain::subject("FcSwitch", "raw_res_id")
 @domain::dataset("source_StorageDeviceKPI", "StorageDeviceKPI", ["raw_res_id", "raw_ts"])
+@domain::time_dimension("sample_time", "ts", "采样时间")
 @domain::metric("raw_ts")
 @domain::relations(relations)
 type StorageDeviceKPI = struct {
@@ -28,7 +26,6 @@ type StorageDeviceKPI = struct {
     @g::exact("parent_id")
     @domain::targets([
         {name: "storage_parent", identity: storage::StorageById.type}.ty!(domain::ReferenceTarget),
-        {name: "fc_parent", identity: fc::FcSwitchById.type}.ty!(domain::ReferenceTarget)
     ])
     raw_parent_id: Option(domain::Reference(String)),
     @m::column("projectId")
@@ -36,9 +33,6 @@ type StorageDeviceKPI = struct {
     raw_project_id: Option(String),
     @m::column("ts")
     @g::filterable("ts")
-    @g::utc_bucket_view("utc_hour", qb::UtcBucketUnit::Hour)
-    @g::utc_bucket_view("utc_day", qb::UtcBucketUnit::Day)
-    @g::utc_bucket_view("utc_month", qb::UtcBucketUnit::Month)
     @edsl::field_role(edsl::FieldRole::Classification)
     raw_ts: s::DateTimeUtc,
     @m::column("resId")
@@ -48,7 +42,6 @@ type StorageDeviceKPI = struct {
             {name: "storage_owner", identity: storage::StorageById.type}.ty!(
                 domain::ReferenceTarget
             ),
-            {name: "fc_owner", identity: fc::FcSwitchById.type}.ty!(domain::ReferenceTarget)
         ]
     )
     raw_res_id: domain::Reference(String),
@@ -64,19 +57,12 @@ type StorageDeviceKPI = struct {
     memory_usage: Option(metric::MemoryUtilization),
 };
 def storage_owner: r::Endpoint = domain::endpoint(StorageDeviceKPI.type, "storage_owner");
-def fc_owner: r::Endpoint = domain::endpoint(StorageDeviceKPI.type, "fc_owner");
 
 def relations: Array(r::Relation) = [
     r::relation(
         "source_HuaweiStorageDeviceAssociationStorageDeviceKPI",
         storage::subject,
         storage_owner,
-        {from: edsl::Cardinality::Optional, to: edsl::Cardinality::Many0}
-    ),
-    r::relation(
-        "source_FCSwitchDevice_StorageDeviceKPI",
-        fc::subject,
-        fc_owner,
         {from: edsl::Cardinality::Optional, to: edsl::Cardinality::Many0}
     ),
 ];

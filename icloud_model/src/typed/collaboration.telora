@@ -1,3 +1,4 @@
+use ontology::values as v;
 use ontology::semantic as domain;
 use ontology::enum_values as ev;
 use ontology::knowledge_policy as knowledge_policy;
@@ -19,6 +20,9 @@ pub use self::{CollaborationBySerial};
 @domain::entity_by("Collaboration")
 type CollaborationById = struct(CollaborationId);
 @domain::subject("Collaboration", "id")
+# Serial numbers can repeat. Only the inventory ID establishes a unique device.
+@domain::dimension("unified_status_raw", ["unified_status_raw"], "原始编码")
+@v::computed_mapping(i::device_status_domain, "unified_status", "unified_status")
 @domain::dimension("unified_status", ["unified_status"], "")
 @domain::dimension("classification", ["classification"], "")
 @domain::dataset("collaboration_device", "EntCollaborationElement", ["id"])
@@ -47,9 +51,9 @@ type IEntCollaborationElement = struct {
     @g::filterable("project_id")
     raw_project_id: Option(CollaborationProjectId),
     @m::column("unifiedStatus")
-    @g::filterable("unified_status")
+    @g::exact("unified_status_raw")
     @edsl::dimension_alias("unified_status", "设备状态")
-    unified_status: Option(i::DeviceStatus),
+    unified_status: Option(String),
     @m::column("version")
     @g::search_field
     version: Option(String),
@@ -103,7 +107,7 @@ def relations: Array(r::Relation) = [
         "source_EntCollaborationElement_T_CURRENT_ALARM",
         domain::endpoint(IEntCollaborationElement.type, "serial_identity"),
         alarm_reference,
-        {from: edsl::Cardinality::Many0, to: edsl::Cardinality::Many0}
+        {from: edsl::Cardinality::Optional, to: edsl::Cardinality::Many0}
     ),
     r::relation(
         "source_EntCollaborationElement_X_TENANT_VIEW",

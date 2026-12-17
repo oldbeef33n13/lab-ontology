@@ -8,11 +8,10 @@ use crate::groups as groups;
 use std::pipeline as pipeline;
 use std::json as json;
 use std::codec as codec;
-use std::value::{Value};
 
 @prelude::property(PropertyTarget::Variant)
 type Tags = struct {
-    values: Array(edsl::FilterInput),
+    wire: edsl::FilterInput,
     id: String,
     itag: Option(Int)
 };
@@ -21,61 +20,22 @@ type OrderByITag = struct {};
 def itag: Fn(Int) -> Fn(property::VariantPropertyCtx, Option(Tags)) -> Tags = fn(value) {
     fn(ctx, previous) {
         if previous != None {
-            fail!("itag must be declared once, before source aliases", ctx.name)
+            fail!("itag must be declared once, before rename", ctx.name)
         } else {
             ()
         };
-        {values: [edsl::FilterInput::Int(value)], id: ctx.name, itag: Some(value)}
+        {wire: edsl::FilterInput::Int(value), id: ctx.name, itag: Some(value)}
     }
 };
 def rename: Fn(String) -> Fn(property::VariantPropertyCtx, Option(Tags)) -> Tags = fn(value) {
     fn(ctx, previous) {
         match previous {
-            Some(before) => if before.itag != None && array::all(
-                before.values,
-                fn(v) {
-                    match v {
-                        edsl::FilterInput::Int(_) => True,
-                        _ => False
-                    }
-                }
-            ) {
-                {values: [edsl::FilterInput::Text(value)], id: ctx.name, itag: before.itag}
+            Some(before) => if match before.wire { edsl::FilterInput::Int(_) => True, _ => False } {
+                {wire: edsl::FilterInput::Text(value), id: ctx.name, itag: before.itag}
             } else {
-                fail!("rename must be declared once, before aliases", ctx.name)
+                fail!("rename must be declared once", ctx.name)
             },
-            None => {values: [edsl::FilterInput::Text(value)], id: ctx.name, itag: None},
-        }
-    }
-};
-def alias: for(Wire: codec::Encode) Fn(
-    Wire
-) -> Fn(property::VariantPropertyCtx, Option(Tags)) -> Tags = fn(value) {
-    let input = match codec::encode(value) {
-        Value::String(text) => edsl::FilterInput::Text(text),
-        Value::Int(number) => edsl::FilterInput::Int(number),
-        _ => fail!("enum alias requires Int or String")
-    };
-    fn(ctx, previous) {
-        match previous {
-            Some(before) => {
-                if !array::all(
-                    before.values,
-                    fn(source) {
-                        match (source, input) {
-                            (edsl::FilterInput::Text(_), edsl::FilterInput::Text(_)) => True,
-                            (edsl::FilterInput::Int(_), edsl::FilterInput::Int(_)) => True,
-                            _ => False
-                        }
-                    }
-                ) {
-                    fail!("enum alias must match primary source storage", ctx.name)
-                } else {
-                    ()
-                };
-                before <~ {values: array::push(before.values, input)}
-            },
-            None => fail!("enum alias requires a primary source tag", ctx.name)
+            None => {wire: edsl::FilterInput::Text(value), id: ctx.name, itag: None},
         }
     }
 };
@@ -133,7 +93,7 @@ def prepare_members: Fn(Type) -> Array(edsl::CanonicalValueSpec) = fn(ty) {
             let tag = match property::get_variant_prop(ty, variant.index, Tags.type) {
                 Some(tag) => tag,
                 None => {
-                    values: [edsl::FilterInput::Text(variant.name)],
+                    wire: edsl::FilterInput::Text(variant.name),
                     id: variant.name,
                     itag: None
                 }.ty!(Tags),
@@ -142,7 +102,7 @@ def prepare_members: Fn(Type) -> Array(edsl::CanonicalValueSpec) = fn(ty) {
                 Some(info) => info.label,
                 None => tag.id,
             };
-            {id: tag.id, label, wires: tag.values}.ty!(edsl::CanonicalValueSpec)
+            {id: tag.id, label, wires: [tag.wire]}.ty!(edsl::CanonicalValueSpec)
         }
     )
 };
@@ -249,7 +209,6 @@ pub use self::{
     Description,
     itag,
     rename,
-    alias,
     description,
     variant_names,
     order_by_itag,

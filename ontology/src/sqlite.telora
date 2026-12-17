@@ -168,7 +168,7 @@ pub def render_scalar_sql: Fn(ScalarFunction, Array(String)) -> String = fn(func
                 qb::UtcBucketUnit::Month => "Month",
                 qb::UtcBucketUnit::Week => "Week",
                 qb::UtcBucketUnit::Day => "Day",
-                _ => fail!("unsupported calendar bucket unit")
+                qb::UtcBucketUnit::Hour => "Hour"
             };
             `dari_calendar_bucket(\{parts[0]}, '\{name}', \{parts[1]})`
         },
@@ -359,9 +359,10 @@ def render_join_condition: Fn(JoinCondition, BuildCtx) -> String = fn(condition,
 };
 
 def render_source: Fn(Source, BuildCtx) -> String = fn(source_item, ctx) {
+    let table = qb::source_table(source_item, fn(name) { name });
     match source_item.scope {
-        None => `\{source_item.table} AS \{source_item.alias}`,
-        Some(scope) => `(SELECT * FROM \{source_item.table} AS \{source_item.alias} WHERE \{render_expr(scope, ctx)}) AS \{source_item.alias}`,
+        None => `\{table} AS \{source_item.alias}`,
+        Some(scope) => `(SELECT * FROM \{table} AS \{source_item.alias} WHERE \{render_expr(scope, ctx)}) AS \{source_item.alias}`,
     }
 };
 

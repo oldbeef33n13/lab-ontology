@@ -274,3 +274,59 @@ pub def typed_pair_projection_keeps_outer_order: test::Test = test::should_ok(
         } else { () }
     }
 );
+
+pub def repeated_preferred_exists_binds_the_allocated_peer: test::Test = test::should_ok(fn() {
+    let related = payload <~ {
+        profile: profile <~ {
+            allowed_operators: array::concat([profile.allowed_operators, [qb::Operator::Exists, qb::Operator::Having]]),
+            allow_distinct: True
+        },
+        relations: [{
+            id: "preferred_peer",
+            label: "preferred_peer",
+            summary: "",
+            from: 0,
+            to: 0,
+            cardinality: {from: edsl::Cardinality::Many0, to: edsl::Cardinality::Optional},
+            key: edsl::RelationKey::Prefer((
+                edsl::RelationKey::Eq({from: 0, to: 0}),
+                edsl::RelationKey::Eq({from: 1, to: 1})
+            )),
+            guard: None
+        }.ty!(edsl::RelationEntry)]
+    };
+    let base = codec::decode@[typed::Request](typed_hidden_order).unwrap!();
+    let exists = array::map([1, 2, 3], fn(parameter) {
+        {
+            nested: False,
+            anchor: "d",
+            peer: {id: "peer", entity: "server"},
+            edge: {relation: "preferred_peer", from: "peer", to: "d"},
+            predicate: typed::RowPredicate::Comparison({
+                node: "peer", dimension: "id", op: edsl::FilterOp::Eq,
+                parameter, input_type: intent::ResultType::Int, subnet: None
+            }.ty!(typed::ComparisonPredicate)),
+            min_count: None,
+            negated: False,
+            any_group: None,
+            embedded: None
+        }.ty!(typed::Existence)
+    });
+    let template = typed::check_type(
+        related, typed::collect(related, "demo").datasets, base <~ {existence: Some(exists)}, typed::Dialect::Uql
+    );
+    let sql = match template {
+        Value::Object(fields) => match dict::get(fields, "sql") {
+            Some(Value::String(text)) => text,
+            _ => fail!("missing SQL in typed template", template)
+        },
+        _ => fail!("invalid typed template", template)
+    };
+    if !array::all(array::enumerate(["peer", "peer_2", "peer_3"]), fn(entry) {
+        let alias = typed::quote(typed::Dialect::Uql, entry.1);
+        let column = typed::quote(typed::Dialect::Uql, "ID");
+        string::contains(sql, `\{alias}.\{column} = :__dari_\{entry.0 + 1}`)
+    }) {
+        fail!(`each EXISTS predicate must use its allocated peer alias: \{sql}`)
+    } else { () }
+});

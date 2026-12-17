@@ -236,11 +236,11 @@ def graph: Fn(String) -> Value = fn(body) {
 def query: Fn(String) -> q::Query = fn(body) {
     sqlite::build_query(intent::query_intent_ast_factory(payload)(graph(body)))
 };
-pub def unordered_enum_display_only: test::Test = verify(fn() {
-    let _ = query(
+pub def display_order_does_not_imply_business_order: test::Test = verify(fn() {
+    let ordered = query(
         r#""select":[{"node":"r","dimension":"status"}],"order_by":[{"column":"r_status","direction":"Asc"}]"#
     );
-    !intent::dimension_orderable(dimension("status")) && dimension("status").canonical_order == []
+    ordered.sql != "" && dimension("status").canonical_order == []
 });
 pub def runtime_contract: Value = program.contract;
 pub def runtime_cases: Value = codec::encode(
@@ -273,26 +273,16 @@ pub def runtime_fixture: Value = codec::encode(
     {contract: runtime_contract, cases: runtime_cases}.ty!(RuntimeFixture)
 );
 @ev::order_by_itag
-type AliasedCode = enum {
-    @ev::itag(1)
-    @ev::alias(11)
-    Normal,
-    @ev::itag(2)
-    Fault
+type StatusCode = enum {
+    @ev::itag(1) Normal,
+    @ev::itag(11) Offline,
+    @ev::itag(2) Fault
 };
-pub def integer_source_aliases_do_not_create_multiple_itags: test::Test = verify(
+pub def source_codes_retain_distinct_tags_and_order: test::Test = verify(
     fn() {
-        array::length(ev::integer_tags(AliasedCode.type)) == 2 && ev::itag_order(AliasedCode.type) == [
-            "Normal",
-            "Fault"
-        ] && require(
-            array::find(
-                ev::members(AliasedCode.type),
-                fn(member) {
-                    member.id == "Normal"
-                }
-            )
-        ).wires == [edsl::FilterInput::Int(1), edsl::FilterInput::Int(11)]
+        ev::itag_order(StatusCode.type) == ["Normal", "Fault", "Offline"] &&
+        array::all(ev::members(StatusCode.type), fn(member) { array::length(member.wires) == 1 }) &&
+        require(array::find(ev::members(StatusCode.type), fn(member) { member.id == "Offline" })).wires == [edsl::FilterInput::Int(11)]
     }
 );
 @s::dataset("wrong_type", "wrong_type", [])

@@ -1,3 +1,4 @@
+use ontology::values as v;
 use ontology::semantic as domain;
 use ontology::enum_values as ev;
 use ontology::knowledge_policy as knowledge_policy;
@@ -10,7 +11,9 @@ use ontology::relations as r;
 use ontology::ontology as edsl;
 use super::pon_device as p;
 @domain::subject("PonElement", "id")
-@domain::dimension("manufacturer", ["manufacturer"], "")
+@domain::dimension("manufacturer", ["manufacturer"], "厂商登记全名，按登记原文匹配，保留语言和大小写。空白登记与未登记分开。")
+@domain::dimension("unified_status_raw", ["unified_status_raw"], "原始编码")
+@v::computed_mapping(i::device_status_domain, "unified_status", "unified_status")
 @domain::dimension("unified_status", ["unified_status"], "")
 @domain::dimension("admin_state", ["admin_state"], "")
 @domain::dataset("pon_olt_role", "EntPonElement", ["id"])
@@ -67,9 +70,9 @@ type IEntPonElement = struct {
     @g::search_field
     product_name: Option(String),
     @m::column("unifiedStatus")
-    @g::filterable("unified_status")
+    @g::exact("unified_status_raw")
     @edsl::dimension_alias("unified_status", "设备状态")
-    unified_status: Option(i::DeviceStatus),
+    unified_status: Option(String),
     @m::column("refParentSubnet")
     @g::filterable("ref_parent_subnet")
     raw_ref_parent_subnet: Option(domain::Reference(site::SiteById)),

@@ -1,3 +1,4 @@
+use ontology::values as v;
 use ontology::quantity as count_quantity;
 use ontology::quantity as quantity;
 use ontology::semantic as domain;
@@ -19,6 +20,8 @@ type CpuCount = struct(count_quantity::Count);
 @domain::subject("StorageController", "raw_id")
 @domain::dimension("health_status", ["health_status"], "")
 @domain::dimension("role", ["role"], "")
+@domain::dimension("running_status_raw", ["running_status_raw"], "原始编码")
+@v::computed_mapping(running_status_domain, "running_status", "running_status")
 @domain::dimension("running_status", ["running_status"], "")
 @r::sources("controller_belongs_to_storage", ["source_HuaweiStorageDeviceAssociationSYS_Controller"])
 @domain::dataset("source_SYS_Controller", "SYS_Controller", ["raw_id"])
@@ -75,8 +78,8 @@ type SysController = struct {
     @g::filterable("health_status")
     health_status: Option(StorageControllerHealthStatus),
     @m::column("runningStatus")
-    @g::filterable("running_status")
-    running_status: Option(StorageControllerRunningStatus),
+    @g::exact("running_status_raw")
+    running_status: Option(String),
     @m::column("role")
     @g::filterable("role")
     role: Option(StorageControllerRole),
@@ -108,22 +111,25 @@ type StorageControllerHealthStatus = enum {
 @knowledge_policy::reverse_references(True)
 type StorageControllerRunningStatus = enum {
     @ev::description("unknown", "未知")
-    @ev::rename("0")
     Unknown,
 
     @ev::description("online", "在线")
-    @ev::rename("1")
-    @ev::alias("27")
     Online,
 
     @ev::description("running", "运行")
-    @ev::rename("2")
     Running,
 
     @ev::description("offline", "离线")
-    @ev::rename("28")
     Offline,
 };
+def running_status_domain: v::Domain(StorageControllerRunningStatus, String) = v::mapping(
+    "running_status", StorageControllerRunningStatus.type, String.type, [
+        v::member(StorageControllerRunningStatus::Unknown, ["0"]),
+        v::member(StorageControllerRunningStatus::Online, ["1", "27"]),
+        v::member(StorageControllerRunningStatus::Running, ["2"]),
+        v::member(StorageControllerRunningStatus::Offline, ["28"])
+    ]
+);
 
 @knowledge_policy::reverse_references(True)
 type StorageControllerRole = enum {

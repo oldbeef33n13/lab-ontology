@@ -1,3 +1,4 @@
+use ontology::values as v;
 use ontology::semantic as domain;
 use ontology::enum_values as ev;
 use ontology::knowledge_policy as knowledge_policy;
@@ -13,11 +14,13 @@ type PonId = struct(String);
 type PonElementById = struct(PonId);
 
 @domain::subject("PonElement", "id")
-@domain::dimension("manufacturer", ["manufacturer"], "")
+@domain::dimension("manufacturer", ["manufacturer"], "厂商登记全名，按登记原文匹配，保留语言和大小写。空白登记与未登记分开。")
+@domain::dimension("unified_status_raw", ["unified_status_raw"], "原始编码")
+@v::computed_mapping(i::device_status_domain, "unified_status", "unified_status")
 @domain::dimension("unified_status", ["unified_status"], "")
 @domain::dimension("pon_class", ["pon_class"], "")
 @domain::dimension("admin_state", ["admin_state"], "")
-@edsl::dataset_description("PON 资源台账", "光接入资源包含 OLT、ONU 及无源分光器。ic::DeviceBase::ALL 包含全部光接入资源。受管设备集合 ic::DeviceBase::MANAGED 仅收录其中的 OLT 与 ONU。")
+@edsl::dataset_description("PON 资源台账", "光接入资源包含 OLT、ONU 及无源分光器。ic::AbstractDevice::ALL 包含全部光接入资源。受管设备集合 ic::AbstractDevice::MANAGED 仅收录其中的 OLT 与 ONU。")
 @domain::dataset("pon_device", "EntPonElement", ["id"])
 @domain::relations(relations)
 @domain::alternatives(alternatives)
@@ -29,9 +32,9 @@ type IEntPonElement = struct {
     @g::filterable("pon_class")
     classification: Option(PonClass),
     @m::column("unifiedStatus")
-    @g::filterable("unified_status")
+    @g::exact("unified_status_raw")
     @edsl::dimension_alias("unified_status", "设备状态")
-    unified_status: Option(i::DeviceStatus),
+    unified_status: Option(String),
     @m::column("createTime")
     @g::filterable_field_view("pon_create_ms_time", s::EpochMillis.type, "pon_create_ms")
     create_time: Option(s::EpochMillis),
@@ -118,21 +121,6 @@ type PonClass = enum {
     Olt,
 };
 
-@knowledge_policy::reverse_references(True)
-type PonCommuState = enum {
-    @ev::description("Online", "在线")
-    @ev::rename("1")
-    Online,
-
-    @ev::description("Offline", "离线")
-    @ev::rename("0")
-    @ev::alias("2")
-    @ev::alias("3")
-    @ev::alias("4")
-    @ev::alias("14")
-    @ev::alias("15")
-    Offline,
-};
 
 @knowledge_policy::reverse_references(True)
 type PonDeviceAdminState = enum {
@@ -186,4 +174,4 @@ pub use self::{PonId, PonElementById, subject, relations, alternatives};
 
 pub use self::{IEntPonElement};
 
-pub use self::{PonClass, PonCommuState, PonDeviceAdminState};
+pub use self::{PonClass, PonDeviceAdminState};

@@ -662,6 +662,12 @@ type ComputedField = struct {
 type ComputedFields = struct {
     items: Array(ComputedField)
 };
+pub def computed_mapping: for(Business, Wire) Fn(
+    Domain(Business, Wire), String, String
+) -> Fn(Type, Option(ComputedFields)) -> ComputedFields = fn(declared, id, source) {
+    contract::publish_name(id);
+    computed_field(id, source, declared.definition)
+};
 def computed_domain: for(Business: codec::Encode, Wire: codec::Encode) Fn(
     Domain(Business, Wire),
     String,
@@ -674,6 +680,9 @@ def computed_domain: for(Business: codec::Encode, Wire: codec::Encode) Fn(
         _ => fail!("computed classification fallback requires an enum variant", id)
     };
     let definition = declared.definition <~ {fallback: Some(name)};
+    computed_field(id, source, definition)
+};
+def computed_field: Fn(String, String, Definition) -> Fn(Type, Option(ComputedFields)) -> ComputedFields = fn(id, source, definition) {
     fn(row, previous) {
         let before = match previous {
             Some(spec) => spec.items,
@@ -700,6 +709,32 @@ def computed_domain: for(Business: codec::Encode, Wire: codec::Encode) Fn(
                 }.ty!(ComputedField)
             )
         }
+    }
+};
+# Compile a total enum function once, retaining the source dimension and its own codec.
+pub def derive: for(Source: codec::Decode, Target: codec::Encode) Fn(
+    String, String, Fn(Source) -> Target
+) -> Fn(Type, Option(ComputedFields)) -> ComputedFields = fn(id, source, classify) {
+    contract::publish_name(id);
+    let pairs = array::map(ev::members(Source.type), fn(member) {
+        let code = codec::decode@[Source](Value::String(member.id)).unwrap!();
+        (codec::encode(classify(code)), member.wires)
+    });
+    let values = array::flat_map(ev::members(Target.type), fn(target) {
+        let wires = array::flat_map(pairs, fn(pair) {
+            if pair.0 == Value::String(target.id) { pair.1 } else { [] }
+        });
+        if wires == [] { [] } else { [target <~ {wires}] }
+    });
+    let definition = prepare_definition({
+        id, value: Target.type, wire: ev::storage_type(Source.type), values,
+        half_open: False, order: ev::itag_order(Target.type)
+    });
+    fn(row, previous) {
+        if base_type(m::field_type(row, source)) != Source.type {
+            fail!("classification source enum does not match field", id, source)
+        } else { () };
+        computed_field(id, source, definition)(row, previous)
     }
 };
 def computed: for(Business: codec::Encode, Wire: codec::Encode) Fn(

@@ -10,12 +10,14 @@ use std::value::{Value};
 use std::codec as codec;
 use std::array as array;
 use typed::classifications as classes;
+def device_keys: Array(String) = ["device_id"];
 def resource_kind_ref: typed_query::TypeRef = typed_query::type_ref(classes::ResourceKind.type, intent::ResultType::String);
 def resource_class_ref: typed_query::TypeRef = typed_query::type_ref(classes::ResourceClass.type, intent::ResultType::String);
-type DeviceBase = struct {
+type AbstractDevice = struct {
     device_id: classes::DeviceById,
     name: String,
     ip: Option(String),
+    mac: Option(String),
     resource_kind: classes::ResourceKind,
     resource_class: Option(classes::ResourceClass),
     sn: Option(String),
@@ -23,7 +25,7 @@ type DeviceBase = struct {
     unified_status: Option(typed::inventory::DeviceStatus)
 };
 def identity_ref: typed_query::TypeRef = typed_query::type_ref(classes::DeviceById.type, intent::ResultType::String);
-def device_base_symbol: String = "ic::DeviceBase";
+def abstract_device_symbol: String = "ic::AbstractDevice";
 def enum_name: Fn(Value) -> String = fn(value) {
     match value {
         Value::String(name) => name,
@@ -51,8 +53,8 @@ def component_traits: Fn(String) -> Array(protocol::CollectionTrait) = fn(datase
         collections("source_HuaweiStorageDeviceAssociationSYS_Fan", "source_HuaweiStorageDeviceAssociationSYS_PowerSupply")
     } else { [] }
 };
-def device_cast: Fn(String, String, String, String, classes::ResourceKind, String, Option(String), protocol::CastAttribute) -> protocol::RowAlignment =
-    fn(dataset, identity, label, ip, kind, model, vendor, classification) {
+def device_cast: Fn(String, String, String, String, String, classes::ResourceKind, String, Option(String), protocol::CastAttribute) -> protocol::RowAlignment =
+    fn(dataset, identity, label, ip, mac, kind, model, vendor, classification) {
         let attributes: Array(protocol::CastAttribute) = [
             {name: "sn", member: Some("sn"), logical: "String", nullable: True, mapping: [], constant: None},
             {name: "model", member: Some(model), logical: "String", nullable: True, mapping: [], constant: None},
@@ -60,16 +62,16 @@ def device_cast: Fn(String, String, String, String, classes::ResourceKind, Strin
             {name: "vendor", member: vendor, logical: "String", nullable: True, mapping: [], constant: None},
             classification
         ];
-        {dataset, symbol: "", target: device_base_symbol, target_shape: DeviceBase.type, identity, label,
-            identity_name:"device_id", label_name:"name", properties:[("ip", ip)],
+        {dataset, symbol: "", target: abstract_device_symbol, target_shape: AbstractDevice.type, identity, label,
+            identity_name:"device_id", label_name:"name", properties:[("ip", ip), ("mac", mac)],
             identity_type: identity_ref.logical, variant_type: resource_kind_ref.logical,
-            variant_enum: classes::ResourceKind.type, variant: enum_name(codec::encode(kind)), variant_name: "resource_kind", paths: [], traits: component_traits(dataset), attributes}.ty!(protocol::RowAlignment)
+            identity_keys:device_keys, variant_enum: classes::ResourceKind.type, variant: enum_name(codec::encode(kind)), variant_name: "resource_kind", paths: [], traits: component_traits(dataset), attributes}.ty!(protocol::RowAlignment)
     };
 def dataset_symbols: Array((String, String, String)) = [
     ("network_device", "ic::NetworkDevice::SOURCE", "ic::NetworkDevice"),
     ("server_device", "ic::ServerDevice::SOURCE", "ic::ServerDevice"),
     ("storage_device", "ic::StorageDevice::SOURCE", "ic::StorageDevice"),
-    ("fc_switch_device", "ic::FcSwitch::SOURCE", "ic::FcSwitch"),
+    ("fc_switch_device", "ic::StorageDevice::FC_SWITCH", "ic::FcSwitch"),
     ("pon_olt_role", "ic::PonDevice::OLT", "ic::PonOlt"),
     ("pon_onu_role", "ic::PonDevice::ONU", "ic::PonOnu"),
     ("collaboration_device", "ic::CollaborationDevice::SOURCE", "ic::CollaborationDevice"),
@@ -115,8 +117,8 @@ def dataset_symbols: Array((String, String, String)) = [
     ("source_StorageDeviceKPI", "ic::StorageDeviceKpi::SOURCE", "ic::StorageDeviceKpi"),
     ("source_StorageHardDriveKPI", "ic::StorageDiskKpi::SOURCE", "ic::StorageDiskKpi"),
 ];
-def casts: Array(protocol::RowAlignment) = [
-    device_cast("network_device", "id", "device_name", "device_ip_address", classes::ResourceKind::NetworkDevice, "product_name", Some("manufacturer"),
+def root_casts: Array(protocol::RowAlignment) = [
+    device_cast("network_device", "id", "device_name", "device_ip_address", "device_mac", classes::ResourceKind::NetworkDevice, "product_name", Some("manufacturer"),
         resource_class(Some("device_class"), [
             ("Wac", classes::ResourceClass::NetworkWirelessController),
             ("Lsw", classes::ResourceClass::NetworkSwitch),
@@ -129,7 +131,7 @@ def casts: Array(protocol::RowAlignment) = [
             ("Lb", classes::ResourceClass::NetworkLoadBalancer),
             ("Others", classes::ResourceClass::NetworkOther),
         ], None)),
-    device_cast("server_device", "id", "name", "ip_address", classes::ResourceKind::Server, "product_name", Some("manufacturer"),
+    device_cast("server_device", "id", "name", "ip_address", "mac", classes::ResourceKind::Server, "product_name", Some("manufacturer"),
         resource_class(Some("server_class"), [
             ("Server", classes::ResourceClass::ServerGeneral),
             ("Subrack", classes::ResourceClass::ServerSubrack),
@@ -146,7 +148,7 @@ def casts: Array(protocol::RowAlignment) = [
             ("NeCategoryServerSwitch", classes::ResourceClass::ServerSwitchBoard),
             ("NeCategoryServerEdge", classes::ResourceClass::ServerEdge),
         ], None)),
-    device_cast("storage_device", "id", "name", "ip_address", classes::ResourceKind::Storage, "product_model", Some("manufacturer"),
+    device_cast("storage_device", "id", "name", "ip_address", "mac", classes::ResourceKind::Storage, "product_model", Some("manufacturer"),
         resource_class(Some("storage_device_subclass"), [
             ("EnterpriseFlashStorageDevice", classes::ResourceClass::StorageEnterpriseFlash),
             ("DistributedStorageDevice", classes::ResourceClass::StorageDistributed),
@@ -159,21 +161,20 @@ def casts: Array(protocol::RowAlignment) = [
             ("EthernetSwitchDevice", classes::ResourceClass::StorageEthernetSwitch),
             ("FcSwitchDevice", classes::ResourceClass::StorageFcSwitch),
         ], None)),
-    device_cast("fc_switch_device", "id", "name", "ip_address", classes::ResourceKind::FcSwitch, "product_model", Some("manufacturer"),
-        resource_class(None, [], None)),
-    device_cast("pon_device", "id", "pon_name", "ip_address", classes::ResourceKind::PonElement, "product_name", Some("manufacturer"),
+    device_cast("pon_device", "id", "pon_name", "ip_address", "mac", classes::ResourceKind::PonElement, "product_name", Some("manufacturer"),
         resource_class(Some("pon_class"), [
             ("Olt", classes::ResourceClass::PonOlt),
             ("Onu", classes::ResourceClass::PonOnu),
             ("Spl", classes::ResourceClass::PonSplitter),
         ], None)),
-    device_cast("pon_olt_role", "id", "pon_olt_name", "ip_address", classes::ResourceKind::PonElement, "product_name", Some("manufacturer"),
-        resource_class(None, [], Some(classes::ResourceClass::PonOlt))),
-    device_cast("pon_onu_role", "id", "pon_onu_name", "ip_address", classes::ResourceKind::PonElement, "product_name", Some("manufacturer"),
-        resource_class(None, [], Some(classes::ResourceClass::PonOnu))),
-    device_cast("collaboration_device", "id", "name", "ip_address", classes::ResourceKind::Collaboration, "product_name", None,
+    device_cast("collaboration_device", "id", "name", "ip_address", "mac", classes::ResourceKind::Collaboration, "product_name", None,
         resource_class(Some("classification"), [("Collaboration", classes::ResourceClass::CollaborationTerminal)], None)),
 ];
+def casts: Array(protocol::RowAlignment) = protocol::implementations(root_casts, virtual_subdatasets, [
+    ("fc_switch_device", resource_class(None, [], Some(classes::ResourceClass::StorageFcSwitch))),
+    ("pon_olt_role", resource_class(None, [], Some(classes::ResourceClass::PonOlt))),
+    ("pon_onu_role", resource_class(None, [], Some(classes::ResourceClass::PonOnu)))
+]);
 use ontology::scalars as scalars;
 type DeviceCpuSample = struct {
     device_id: classes::DeviceById, resource_kind: classes::ResourceKind,
@@ -205,7 +206,7 @@ fn(dataset, time, cpu, memory, paths) {
     ];
     {dataset, symbol:"", target:"ic::DeviceCpuSample", target_shape:DeviceCpuSample.type,
         identity:"", label:"", identity_name:"device_id", label_name:"name", properties:[], identity_type:identity_ref.logical, variant_type:resource_kind_ref.logical,
-        variant_enum:classes::ResourceKind.type,variant:paths[0].variant,variant_name:"resource_kind",paths,traits:[],attributes}.ty!(protocol::RowAlignment)
+        identity_keys:device_keys, variant_enum:classes::ResourceKind.type,variant:paths[0].variant,variant_name:"resource_kind",paths,traits:[],attributes}.ty!(protocol::RowAlignment)
 };
 def samples: Array(protocol::RowAlignment) = [
     device_sample("device_kpi","device_kpi_ts_raw","device_cpu_sample","device_memory_sample",[
@@ -218,9 +219,7 @@ def samples: Array(protocol::RowAlignment) = [
     ]),
     device_sample("source_StorageDeviceKPI","ts","cpu_usage","memory_usage",[
         owner_path("ic::StorageDevice::SOURCE","ic::STORAGE_DEVICE_HAS_KPI",True,classes::ResourceKind::Storage,
-            "id","name","ip_address","ic::STORAGE_DEVICE_SITE"),
-        owner_path("ic::FcSwitch::SOURCE","ic::FC_SWITCH_HAS_STORAGE_DEVICE_KPI",True,classes::ResourceKind::FcSwitch,
-            "id","name","ip_address","ic::FC_SWITCH_BELONGS_TO_SITE")
+            "id","name","ip_address","ic::STORAGE_DEVICE_SITE")
     ]),
     device_sample("source_PonDeviceKPI","ts","cpu_usage","mem_usage",[
         owner_path("ic::PonDevice::SOURCE","ic::PON_DEVICE_HAS_KPI",True,classes::ResourceKind::PonElement,
@@ -251,7 +250,7 @@ def components: Fn(Bool) -> Array(protocol::RowAlignment) = fn(fan) {
         ];
         {dataset, symbol:"", target:if fan { "ic::Fan" } else { "ic::PowerSupply" }, target_shape:Component.type,
             identity:"", label:"", identity_name:"device_id", label_name:"name", properties:[], identity_type:identity_ref.logical, variant_type:resource_kind_ref.logical,
-            variant_enum:classes::ResourceKind.type, variant:path.variant, variant_name:"resource_kind",
+            identity_keys:device_keys, variant_enum:classes::ResourceKind.type, variant:path.variant, variant_name:"resource_kind",
             paths:[path], traits:[], attributes}.ty!(protocol::RowAlignment)
     };
     [
@@ -283,21 +282,36 @@ def input_declarations: Array((String, typed_query::TypeRef)) = [
 use ontology::abstract_union::{UnionSet, UnionSetMember, UnionSetRelationMember, expand};
 def device_scope: Fn(Bool) -> UnionSet = fn(managed) {
     let included = fn(dataset: String) {
-        if managed { dataset != "pon_device" } else { dataset != "pon_olt_role" && dataset != "pon_onu_role" }
+        if managed { dataset != "pon_device" } else { True }
+    };
+    let device_relations = fn(entries: Array((String, String))) {
+        let inherited = array::flat_map(virtual_subdatasets, fn(subset) {
+            match array::find(entries, fn(entry) { entry.0 == subset.parent }) {
+                Some(parent) => if array::any(entries, fn(entry) { entry.0 == subset.dataset }) {
+                    []
+                } else { [(subset.dataset, parent.1)] },
+                None => []
+            }
+        });
+        array::filter(array::concat([entries, inherited]), fn(entry) { included(entry.0) })
     };
     let selected = array::filter(casts, fn(cast) { included(cast.dataset) });
     {
-        id: if managed { "ic::DeviceBase::MANAGED" } else { "ic::DeviceBase::ALL" },
-        all: if managed { None } else { Some("ic::DeviceBase::ALL") },
-        rowType: device_base_symbol,
-        identityKeys: ["resource_kind", "device_id"], subjectKeys: [], subjectAttributes: [], referenceKeys: [],
+        id: if managed { "ic::AbstractDevice::MANAGED" } else { "ic::AbstractDevice::ALL" },
+        all: if managed { None } else { Some("ic::AbstractDevice::ALL") },
+        rowType: abstract_device_symbol,
+        identityKeys: device_keys, subjectKeys: [], subjectAttributes: [], referenceKeys: [],
         description: if managed {
-            "六域受管设备。光接入域仅含 OLT 和 ONU，排除无源分光器和接入终端。跨域身份由 resource_kind 与 device_id 共同确定。"
+            "五域受管设备，存储域含 FC 交换机。光接入域仅含 OLT 和 ONU，排除无源分光器和接入终端。device_id 全局唯一，resource_kind 表示设备大类。"
         } else {
-            "网络、服务器、存储、光纤交换、光接入和协作六域设备台账。光接入域含 OLT、ONU 和无源分光器。接入终端在集合外。受管设备用 ic::DeviceBase::MANAGED。跨域身份由 resource_kind 与 device_id 共同确定。"
+            "网络、服务器、存储、光接入和协作五域设备台账。存储域含 FC 交换机。光接入域含 OLT、ONU 和无源分光器。接入终端在集合外。受管设备用 ic::AbstractDevice::MANAGED。device_id 全局唯一，resource_kind 表示设备大类。"
         },
         names: if managed { ["managed device", "受管设备"] } else { ["device", "设备", "全量设备"] },
-        datasets: array::map(selected, fn(cast) { cast.dataset }),
+        datasets: array::flat_map(selected, fn(cast) {
+            if array::any(virtual_subdatasets, fn(subset) { subset.dataset == cast.dataset && included(subset.parent) }) {
+                []
+            } else { [cast.dataset] }
+        }),
         members: array::map(selected, fn(cast) {
             let attributes = array::flat_map(cast.attributes, fn(attribute) {
                 match attribute.member {
@@ -331,60 +345,52 @@ def device_scope: Fn(Bool) -> UnionSet = fn(managed) {
             peer: "current_alarm",
             description: "设备作为主设备的告警。每条告警至多匹配一台主设备，按设备域和租户解析台账身份。",
             cardinality: Some({from: "Optional", to: "Many0"}.ty!(ontology::abstract_union::UnionCardinality)),
-            members: array::map(array::filter([
+            members: array::map(device_relations([
                 ("network_device", "ic::ALARM_MAIN_NETWORK_DEVICE"),
                 ("server_device", "ic::ALARM_MAIN_SERVER_DEVICE"),
                 ("storage_device", "ic::ALARM_MAIN_STORAGE_DEVICE"),
-                ("fc_switch_device", "ic::ALARM_MAIN_FC_SWITCH"),
                 ("pon_device", "ic::ALARM_MAIN_PON_DEVICE"),
-                ("pon_olt_role", "ic::ALARM_MAIN_PON_DEVICE"),
-                ("pon_onu_role", "ic::ALARM_MAIN_PON_DEVICE"),
                 ("collaboration_device", "ic::ALARM_MAIN_COLLABORATION_DEVICE")
-            ], fn(entry) { included(entry.0) }), fn(entry) {
+            ]), fn(entry) {
                 {dataset: entry.0, relation: Some(entry.1), reversed: True, absent: None}.ty!(UnionSetRelationMember)
             })
         }, {
             symbol: "ic::DEVICE_ATTACHED_LINK",
             peer: "physical_link",
             description: "物理链路连接两端设备。设备侧展开得到链路，链路侧展开得到两端的设备台账，包含本端。按设备身份归并可去除多条并行链路造成的重复。", cardinality: Some({from: "Many0", to: "Many0"}.ty!(ontology::abstract_union::UnionCardinality)),
-            members: array::concat([array::map(array::filter([
+            members: array::concat([array::map(device_relations([
                 ("network_device", "ic::PHYSICAL_LINK_ATTACHED_DEVICE"),
                 ("server_device", "ic::PHYSICAL_LINK_ATTACHED_SERVER"),
                 ("storage_device", "ic::STORAGE_DEVICE_ATTACHED_LINK"),
-                ("fc_switch_device", "ic::FC_SWITCH_ATTACHED_LINK"),
                 ("pon_device", "ic::PON_DEVICE_ATTACHED_LINK"),
-                ("pon_olt_role", "ic::PON_DEVICE_ATTACHED_LINK"),
-                ("pon_onu_role", "ic::PON_DEVICE_ATTACHED_LINK")
-            ], fn(entry) { included(entry.0) }), fn(entry) {
+            ]), fn(entry) {
                 {dataset: entry.0, relation: Some(entry.1), reversed: True, absent: None}.ty!(UnionSetRelationMember)
             }), [{dataset: "collaboration_device", relation: None, reversed: False, absent: Some(True)}.ty!(UnionSetRelationMember)]])
         }, {
             symbol: "ic::DEVICE_BELONGS_TO_SITE",
             peer: "site",
             description: "设备所在站点。", cardinality: None,
-            members: array::concat([array::map(array::filter([
+            members: array::concat([array::map(device_relations([
                 ("network_device", "ic::NETWORK_DEVICE_LOCATED_AT_SITE"),
                 ("server_device", "ic::SERVER_LOCATED_AT_SITE"),
                 ("storage_device", "ic::STORAGE_DEVICE_SITE"),
-                ("fc_switch_device", "ic::FC_SWITCH_BELONGS_TO_SITE"),
                 ("pon_device", "ic::PON_DEVICE_BELONGS_TO_SITE"),
                 ("pon_olt_role", "ic::PON_OLT_BELONGS_TO_SITE"),
                 ("pon_onu_role", "ic::PON_ONU_BELONGS_TO_SITE")
-            ], fn(entry) { included(entry.0) }), fn(entry) { {dataset: entry.0, relation: Some(entry.1), reversed: False, absent: None}.ty!(UnionSetRelationMember) }), [{dataset: "collaboration_device", relation: None, reversed: False, absent: Some(True)}.ty!(UnionSetRelationMember)]])
+            ]), fn(entry) { {dataset: entry.0, relation: Some(entry.1), reversed: False, absent: None}.ty!(UnionSetRelationMember) }), [{dataset: "collaboration_device", relation: None, reversed: False, absent: Some(True)}.ty!(UnionSetRelationMember)]])
         }, {
             symbol: "ic::DEVICE_BELONGS_TO_TENANT",
             peer: "tenant",
             description: "设备所属租户。", cardinality: None,
-            members: array::map(array::filter([
+            members: array::map(device_relations([
                 ("network_device", "ic::NETWORK_DEVICE_BELONGS_TO_TENANT"),
                 ("server_device", "ic::SERVER_BELONGS_TO_TENANT"),
                 ("storage_device", "ic::STORAGE_DEVICE_BELONGS_TO_TENANT"),
-                ("fc_switch_device", "ic::FC_SWITCH_BELONGS_TO_TENANT"),
                 ("pon_device", "ic::PON_DEVICE_BELONGS_TO_TENANT"),
                 ("pon_olt_role", "ic::PON_OLT_BELONGS_TO_TENANT"),
                 ("pon_onu_role", "ic::PON_ONU_BELONGS_TO_TENANT"),
                 ("collaboration_device", "ic::COLLABORATION_DEVICE_BELONGS_TO_TENANT")
-            ], fn(entry) { included(entry.0) }), fn(entry) { {dataset: entry.0, relation: Some(entry.1), reversed: False, absent: None}.ty!(UnionSetRelationMember) })
+            ]), fn(entry) { {dataset: entry.0, relation: Some(entry.1), reversed: False, absent: None}.ty!(UnionSetRelationMember) })
         }]
     }.ty!(UnionSet)
 };
@@ -394,9 +400,9 @@ def device_managed: UnionSet = device_scope(True);
 def sample_scope: Fn(Array(protocol::RowAlignment),Array(String),String) -> UnionSet = fn(sources,names,description) {
     let rowType = sources[0].target;
     let id = `\{rowType}::ALL`;
-    let observation = "每台设备的最新采样按 resource_kind 与 device_id 分区，取 ts 最大的记录，保留缺测值。先排除空值再取最新得到的是最近有效采样。";
-    {id,all:Some(id),rowType,identityKeys:[],subjectKeys:["resource_kind","device_id"],
-        subjectAttributes:["name","ip","unified_status","site_name"],referenceKeys:[],names,description:`\{description}\{observation}`,
+    let observation = "每台设备的最新采样按 device_id 分区，取 ts 最大的记录，保留缺测值。先排除空值再取最新得到的是最近有效采样。";
+    {id,all:Some(id),rowType,identityKeys:[],subjectKeys:device_keys,
+        subjectAttributes:["resource_kind","name","ip","unified_status","site_name"],referenceKeys:[],names,description:`\{description}\{observation}`,
         datasets:array::map(sources, fn(cast) { cast.dataset }),
         members:array::map(sources,fn(cast) {
             let attrs = array::map(cast.attributes,fn(a) { (a.name,match a.member { Some(key) => key, None => "" }) });
@@ -408,15 +414,15 @@ def sample_scope: Fn(Array(protocol::RowAlignment),Array(String),String) -> Unio
     }.ty!(UnionSet)
 };
 def cpu_all: UnionSet = sample_scope(samples,["CPU 利用率","整机 CPU","device cpu samples"],
-    "网络、服务器、存储、光纤交换和 PON 的整机 CPU 利用率原始采样。每条采样按资源键唯一匹配台账设备，未匹配或多重匹配的采样不纳入。设备身份为 resource_kind 与 device_id，ts 表示实际采样时刻，同一行的 cpu_usage 和 memory_usage 分别是该时刻的 CPU 与内存利用率，均为可空百分比。站点和状态来自当前台账。");
+    "网络、服务器、存储（含 FC 交换机）和 PON 的整机 CPU 利用率原始采样。每条采样按资源键唯一匹配台账设备，未匹配或多重匹配的采样不纳入。device_id 全局唯一，ts 表示实际采样时刻，同一行的 cpu_usage 和 memory_usage 分别是该时刻的 CPU 与内存利用率，均为可空百分比。站点和状态来自当前台账。");
 def memory_all: UnionSet = sample_scope(memory_samples,["memory","memory usage","device memory samples","整机内存利用率"],
-    "网络、服务器、存储、光纤交换和 PON 的整机内存采样。每条采样唯一匹配台账设备，未匹配或多重匹配的采样不纳入。resource_kind 与 device_id 共同标识设备，ts 为采样时刻，memory_usage 为可空的 ic::MemoryUtilization 百分比，cpu_usage 为同一采样点的 CPU 利用率。");
+    "网络、服务器、存储（含 FC 交换机）和 PON 的整机内存采样。每条采样唯一匹配台账设备，未匹配或多重匹配的采样不纳入。device_id 全局唯一，ts 为采样时刻，memory_usage 为可空的 ic::MemoryUtilization 百分比，cpu_usage 为同一采样点的 CPU 利用率。");
 def component_scope: Fn(Bool,Bool) -> UnionSet = fn(fan, modules) {
     let sources = array::filter(components(fan),fn(c){ !modules || c.dataset != "network_power" });
     let rowType = sources[0].target;
     let id = if modules { `\{rowType}::MODULES` } else { `\{rowType}::ALL` };
     let power_status = "unified_health_status 表示健康状态。存储电源另有独立的运行状态 ic::StoragePowerSupply::SOURCE 的 running_status，健康正常时也可能运行离线。运行状态条件可在存储分支合并前筛选。";
-    {id, all:if modules {None} else {Some(id)}, rowType, identityKeys:[], subjectKeys:[], subjectAttributes:[], referenceKeys:["resource_kind","device_id"],
+    {id, all:if modules {None} else {Some(id)}, rowType, identityKeys:[], subjectKeys:[], subjectAttributes:[], referenceKeys:device_keys,
         names:if fan { ["fan","fans","风扇"] } else if modules { ["power supply","power module","power","psu","电源模块"] } else { ["power supply","power","psu","电源"] },
         description:if fan {
             "每个风扇一行，覆盖网络风扇插槽、服务器和存储风扇。component_name 为风扇名，unified_health_status 为统一健康状态，name 为宿主名，site_name 为宿主站点。"
@@ -446,7 +452,6 @@ def link_sites: RelationPaths = {
         ("ic::PHYSICAL_LINK_ATTACHED_SERVER", "ic::SERVER_LOCATED_AT_SITE"),
         ("ic::STORAGE_DEVICE_ATTACHED_LINK", "ic::STORAGE_DEVICE_SITE"),
         ("ic::PON_DEVICE_ATTACHED_LINK", "ic::PON_DEVICE_BELONGS_TO_SITE"),
-        ("ic::FC_SWITCH_ATTACHED_LINK", "ic::FC_SWITCH_BELONGS_TO_SITE")
     ]
 };
 
@@ -458,11 +463,11 @@ def alarm_device_sites: RelationPaths = {
         ("ic::ALARM_MAIN_SERVER_DEVICE", "ic::SERVER_LOCATED_AT_SITE"),
         ("ic::ALARM_MAIN_STORAGE_DEVICE", "ic::STORAGE_DEVICE_SITE"),
         ("ic::ALARM_MAIN_PON_DEVICE", "ic::PON_DEVICE_BELONGS_TO_SITE"),
-        ("ic::ALARM_MAIN_FC_SWITCH", "ic::FC_SWITCH_BELONGS_TO_SITE")
     ]
 };
 
 def virtual_subdatasets: Array(virtual::Subset) = [
+    {dataset:"fc_switch_device", parent:"storage_device", predicate:{member:"device_type",equals:"ic::StorageDeviceDeviceType::FcSwitch"}},
     {dataset:"network_fan", parent:"network_slot", predicate:{member:"function_type",equals:"ic::NetworkSlotFunctionType::Fan"}},
     {dataset:"network_power", parent:"network_slot", predicate:{member:"function_type",equals:"ic::NetworkSlotFunctionType::Pwr"}},
     {
@@ -541,7 +546,6 @@ def program: publication::Program = publication::stage_with_knowledge(
             ("alarm_main_server_device", "ic::ALARM_MAIN_SERVER_DEVICE"),
             ("alarm_main_storage_device", "ic::ALARM_MAIN_STORAGE_DEVICE"),
             ("alarm_main_pon_device", "ic::ALARM_MAIN_PON_DEVICE"),
-            ("alarm_main_fc_switch", "ic::ALARM_MAIN_FC_SWITCH"),
             ("alarm_main_collaboration_device", "ic::ALARM_MAIN_COLLABORATION_DEVICE"),
             ("alarm_site_reference", "ic::ALARM_SITE_REFERENCE"),
             ("alarm_belongs_to_tenant", "ic::ALARM_BELONGS_TO_TENANT"),
@@ -558,7 +562,6 @@ def program: publication::Program = publication::stage_with_knowledge(
             ("physical_link_attached_server", "ic::PHYSICAL_LINK_ATTACHED_SERVER"),
             ("pon_device_attached_link", "ic::PON_DEVICE_ATTACHED_LINK"),
             ("storage_device_attached_link", "ic::STORAGE_DEVICE_ATTACHED_LINK"),
-            ("fc_switch_attached_link", "ic::FC_SWITCH_ATTACHED_LINK"),
             ("network_port_attached_link", "ic::NETWORK_PORT_ATTACHED_LINK"),
             ("source_EnterpriseNetworkLTP_X_TENANT_VIEW", "ic::NETWORK_PORT_BELONGS_TO_TENANT"),
             ("source_PhysicalServerMemory_X_TENANT_VIEW", "ic::SERVER_MEMORY_BELONGS_TO_TENANT"),
@@ -588,10 +591,6 @@ def program: publication::Program = publication::stage_with_knowledge(
             ("source_EnterpriseOpticalModule_X_TENANT_VIEW", "ic::NETWORK_OPTICAL_MODULE_BELONGS_TO_TENANT"),
             ("source_EntNetworkElementView_EnterpriseOpticalModule", "ic::NETWORK_DEVICE_HAS_NETWORK_OPTICAL_MODULE"),
             ("source_EnterpriseNetworkLTP_EnterpriseOpticalModule", "ic::NETWORK_PORT_HAS_NETWORK_OPTICAL_MODULE"),
-            ("source_FCSwitchDevice_EnterprisePhysicalLink_a", "ic::FC_SWITCH_AT_LINK_A_END"),
-            ("source_FCSwitchDevice_EnterprisePhysicalLink_z", "ic::FC_SWITCH_AT_LINK_Z_END"),
-            ("source_FCSwitchDevice_T_CURRENT_ALARM", "ic::FC_SWITCH_HAS_RELATED_ALARM"),
-            ("source_FCSwitchDevice_X_TENANT_VIEW", "ic::FC_SWITCH_BELONGS_TO_TENANT"),
             ("source_EntNetworkElementView_NetworkAPKPI", "ic::NETWORK_DEVICE_HAS_NETWORK_AP_KPI"),
             ("source_EntNetworkElementView_NetworkApRadioKPI", "ic::NETWORK_DEVICE_HAS_NETWORK_AP_RADIO_KPI"),
             ("source_EnterpriseSlot_NetworkDeviceBoardKPI", "ic::NETWORK_SLOT_HAS_NETWORK_BOARD_KPI"),
@@ -621,9 +620,7 @@ def program: publication::Program = publication::stage_with_knowledge(
             ("source_SYS_StorageDiskAssociationX_TENANT_VIEW", "ic::STORAGE_DISK_BELONGS_TO_TENANT"),
             ("source_HuaweiStorageDeviceAssociationSYS_StoragePort", "ic::STORAGE_DEVICE_HAS_STORAGE_PORT"),
             ("source_SYS_StoragePortAssociationX_TENANT_VIEW", "ic::STORAGE_PORT_BELONGS_TO_TENANT"),
-            ("source_FCSwitchDevice_SYS_StoragePort", "ic::FC_SWITCH_HAS_STORAGE_PORT"),
             ("source_HuaweiStorageDeviceAssociationStorageDeviceKPI", "ic::STORAGE_DEVICE_HAS_KPI"),
-            ("source_FCSwitchDevice_StorageDeviceKPI", "ic::FC_SWITCH_HAS_STORAGE_DEVICE_KPI"),
             ("source_SYS_StorageDisk_StorageHardDriveKPI", "ic::STORAGE_DISK_HAS_KPI"),
             ("source_EntPonElementAssociationX_SITE_VIEW", "ic::PON_DEVICE_BELONGS_TO_SITE"),
             ("pon_olt_belongs_to_site", "ic::PON_OLT_BELONGS_TO_SITE"),
@@ -631,7 +628,6 @@ def program: publication::Program = publication::stage_with_knowledge(
             ("source_V_SITE_T_CURRENT_ALARM", "ic::SITE_HAS_RELATED_ALARM"),
             ("source_HuaweiStorageDeviceAggregationT_CURRENT_ALARM", "ic::STORAGE_DEVICE_HAS_RELATED_ALARM"),
             ("source_EntTerminalElement_X_SITE_VIEW", "ic::TERMINAL_DEVICE_BELONGS_TO_SITE"),
-            ("source_FCSwitchDevice_X_SITE_VIEW", "ic::FC_SWITCH_BELONGS_TO_SITE"),
         ]
     }.ty!(publication::PublicSymbols),
     array::concat([casts,samples,memory_samples,components(True),components(False)]),
@@ -641,7 +637,7 @@ def program: publication::Program = publication::stage_with_knowledge(
             ("ic::NetworkDevice::SOURCE", "manufacturer"),
             ("ic::ServerDevice::SOURCE", "manufacturer"),
             ("ic::StorageDevice::SOURCE", "manufacturer"),
-            ("ic::FcSwitch::SOURCE", "manufacturer"),
+            ("ic::StorageDevice::FC_SWITCH", "manufacturer"),
             ("ic::PonDevice::SOURCE", "manufacturer"),
             ("ic::PonDevice::OLT", "manufacturer"),
             ("ic::PonDevice::ONU", "manufacturer")
@@ -667,7 +663,13 @@ impl service::TransformService for ModelService {
     transform: fn(self, input) {
         let request = codec::decode@[ModelRequest](input).unwrap!();
         if request.method == "capability.solve" {
-            goal::solve(self.program.capabilities, [device_all, device_managed], request.input)
+            # Site contributor receipts carry the resource domain alongside the
+            # canonical ID so archived inventories with overlapping IDs stay distinct.
+            let contributor_keys = ["resource_kind", "device_id"];
+            goal::solve(self.program.capabilities, [
+                device_all <~ {identityKeys:contributor_keys},
+                device_managed <~ {identityKeys:contributor_keys}
+            ], request.input)
         } else if request.method == "expand_union" {
             expand([device_all, device_managed, cpu_all, memory_all, component_scope(True,False), component_scope(False,False), component_scope(False,True)], request.input)
         } else { publication::dispatch(self.program, input) }

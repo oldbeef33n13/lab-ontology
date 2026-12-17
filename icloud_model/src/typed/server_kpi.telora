@@ -11,11 +11,11 @@ use ontology::scalars as s;
 use ontology::samples as samples;
 use ontology::relations as r;
 use ontology::ontology as edsl;
-use ontology::query as qb;
 use ontology::quantity::{Percent, Watts};
 @domain::bind(server::ServerById.type, "res_id")
 @r::sources("server_kpi_of_server", ["source_PhysicalServer_ServerDeviceKPI"])
 @domain::dataset("server_kpi", "ServerDeviceKPI", ["res_id", "tenant_id", "ts"])
+@domain::time_dimension("sample_time", "server_kpi_ts_raw", "采样时间")
 @domain::metric("ts")
 @domain::relations(relations)
 type ServerDeviceKPI = struct {
@@ -24,9 +24,6 @@ type ServerDeviceKPI = struct {
     @m::column("tenantId")
     tenant_id: i::TenantId,
     @g::filterable("server_kpi_ts_raw")
-    @g::utc_bucket_view("server_kpi_utc_hour", qb::UtcBucketUnit::Hour)
-    @g::utc_bucket_view("server_kpi_utc_day", qb::UtcBucketUnit::Day)
-    @g::utc_bucket_view("server_kpi_utc_month", qb::UtcBucketUnit::Month)
     @edsl::field_role(edsl::FieldRole::Classification)
     ts: s::DateTimeUtc,
     @m::column("memUsage")

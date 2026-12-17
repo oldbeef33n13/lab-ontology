@@ -1,4 +1,5 @@
 use ontology::capability;
+use ontology::values as v;
 use ontology::semantic as domain;
 use ontology::enum_values as ev;
 use ontology::knowledge_policy as knowledge_policy;
@@ -11,24 +12,51 @@ use ontology::ontology as edsl;
 @domain::entity_by("Site")
 type SiteById = struct(i::SiteId);
 @knowledge_policy::reverse_references(True)
+type SiteSource = enum {
+    @ev::rename("1")
+    OcImasterCloud,
+    @ev::rename("2")
+    OcCloudCampus,
+    @ev::rename("4")
+    OcQiankun,
+    @ev::rename("8")
+    OcCloudOptix,
+    @ev::rename("16")
+    OcDmeIq,
+    @ev::rename("32")
+    OcIdeaManager,
+    @ev::rename("2048")
+    OpNeosight,
+    @ev::rename("4096")
+    OpNceCampus,
+    @ev::rename("8192")
+    OpImasterCloudClient,
+};
+@knowledge_policy::reverse_references(True)
 type SiteType = enum {
     @ev::description("Online site", "线上站点")
-    @ev::rename("1")
-    @ev::alias("2")
-    @ev::alias("4")
-    @ev::alias("8")
-    @ev::alias("16")
-    @ev::alias("32")
     Online,
 
     @ev::description("Offline site", "线下站点")
-    @ev::rename("2048")
-    @ev::alias("4096")
-    @ev::alias("8192")
     Offline,
+};
+def classify_site_type: Fn(SiteSource) -> SiteType = fn(code) {
+    match code {
+        SiteSource::OcImasterCloud => SiteType::Online,
+        SiteSource::OcCloudCampus => SiteType::Online,
+        SiteSource::OcQiankun => SiteType::Online,
+        SiteSource::OcCloudOptix => SiteType::Online,
+        SiteSource::OcDmeIq => SiteType::Online,
+        SiteSource::OcIdeaManager => SiteType::Online,
+        SiteSource::OpNeosight => SiteType::Offline,
+        SiteSource::OpNceCampus => SiteType::Offline,
+        SiteSource::OpImasterCloudClient => SiteType::Offline,
+    }
 };
 @edsl::dataset_description("站点", "站点的线上、线下分类由 site_type 表示，使用 SiteType 的 Online、Offline 取值。")
 @domain::subject("Site", "site_id")
+@domain::dimension("site_source", ["site_source"], "原始编码")
+@v::derive("site_type", "site_type", classify_site_type)
 @domain::dimension("site_type", ["site_type"], "")
 @r::sources("site_belongs_to_tenant", ["source_X_TENANT_VIEW_X_SITE_VIEW"])
 @r::sources("network_device_located_at_site", ["source_EntNetworkElement_X_SITE_VIEW"])
@@ -46,9 +74,9 @@ type XSiteView = struct {
     @edsl::dimension_description("site_name", "站点名称", "台账登记的完整站点名。按指定全名查站点用等值匹配，按名称片段检索用包含匹配。名称可能重复，身份以站点 ID 为准。")
     site_name: Option(String),
     @m::column("SITE_TYPE")
-    @g::filterable("site_type")
+    @g::filterable("site_source")
     @edsl::dimension_description("site_type", "站点类型", "线上站点（Online）和线下站点（Offline）是站点的分类，与设备运行状态独立。")
-    site_type: Option(SiteType),
+    site_type: Option(SiteSource),
     @m::column("TENANT_ID")
     tenant_id: Option(domain::Reference(i::TenantById)),
     @m::column("REF_PARENT_SUBNET")

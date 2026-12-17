@@ -1,9 +1,9 @@
+use ontology::values as v;
 use super::site as site;
 use ontology::quantity as quantity;
 use super::pon_device as pon;
 use super::port as port;
 use super::storage as storage;
-use super::fc_switch as fc_switch;
 use ontology::semantic as domain;
 use ontology::enum_values as ev;
 use ontology::knowledge_policy as knowledge_policy;
@@ -20,8 +20,11 @@ type LinkId = struct(String);
 type PhysicalLinkById = struct(LinkId);
 @domain::subject("PhysicalLink", "id")
 @domain::dimension("physical_link_direction", ["physical_link_direction"], "")
+@domain::dimension("physical_link_status_raw", ["physical_link_status_raw"], "原始编码")
+@v::computed_mapping(physical_link_status_domain, "physical_link_status", "link_status")
 @domain::dimension("physical_link_status", ["physical_link_status"], "")
 @domain::dimension("physical_link_type", ["physical_link_type"], "")
+@edsl::dataset_description("物理链路", "每行代表一条物理链路，记录两端的设备、端口和链路状态。")
 @domain::dataset("physical_link", "EnterprisePhysicalLink", ["id"])
 @domain::native_pairs(
     [{name: "link_ne_names", left: "physical_link_a_ne_name", right: "physical_link_z_ne_name"}]
@@ -33,9 +36,6 @@ type EnterprisePhysicalLink = struct {
     @m::column("aNeResId")
     @domain::targets(
         [
-            {name: "fc_a_reference", identity: fc_switch::FcSwitchById.type}.ty!(
-                domain::ReferenceTarget
-            ),
             {name: "a_device", identity: i::NetworkDeviceById.type}.ty!(domain::ReferenceTarget),
             {name: "a_pon", identity: pon::PonElementById.type}.ty!(domain::ReferenceTarget),
             {name: "a_storage", identity: storage::StorageById.type}.ty!(domain::ReferenceTarget),
@@ -65,14 +65,12 @@ type EnterprisePhysicalLink = struct {
     @g::filterable("physical_link_direction")
     direction: Option(PhysicalLinkDirection),
     @m::column("linkStatus")
-    @g::filterable("physical_link_status")
-    link_status: Option(PhysicalLinkStatus),
+    @g::exact("physical_link_status_raw")
+    @edsl::dimension_description("physical_link_status", "链路状态", "故障链路对应 Fault，涵盖全部已归一的故障来源值。正常、未知、离线和未管理各有独立状态。")
+    link_status: Option(Int),
     @m::column("zNeResId")
     @domain::targets(
         [
-            {name: "fc_z_reference", identity: fc_switch::FcSwitchById.type}.ty!(
-                domain::ReferenceTarget
-            ),
             {name: "z_device", identity: i::NetworkDeviceById.type}.ty!(domain::ReferenceTarget),
             {name: "z_pon", identity: pon::PonElementById.type}.ty!(domain::ReferenceTarget),
             {name: "z_storage", identity: storage::StorageById.type}.ty!(domain::ReferenceTarget),
@@ -209,22 +207,25 @@ type PhysicalLinkDirection = enum {
 @knowledge_policy::reverse_references(True)
 type PhysicalLinkStatus = enum {
     @ev::description("FAULT", "故障")
-    @ev::itag(2)
-    @ev::alias(3)
     Fault,
     @ev::description("NORMAL", "正常")
-    @ev::itag(0)
     Normal,
     @ev::description("UNKNOWN", "未知")
-    @ev::itag(1)
     Unknown,
     @ev::description("OFFLINE", "离线")
-    @ev::itag(4)
     Offline,
     @ev::description("UNMANAGE", "未管理")
-    @ev::itag(5)
     Unmanage,
 };
+def physical_link_status_domain: v::Domain(PhysicalLinkStatus, Int) = v::mapping(
+    "physical_link_status", PhysicalLinkStatus.type, Int.type, [
+        v::member(PhysicalLinkStatus::Fault, [2, 3]),
+        v::member(PhysicalLinkStatus::Normal, [0]),
+        v::member(PhysicalLinkStatus::Unknown, [1]),
+        v::member(PhysicalLinkStatus::Offline, [4]),
+        v::member(PhysicalLinkStatus::Unmanage, [5])
+    ]
+);
 
 def cardinality: edsl::RelationCardinality = {
     from: edsl::Cardinality::Many0,
@@ -305,7 +306,6 @@ def alternatives: Array(domain::Alternative) = [
     attached("physical_link_attached_server", a_server, z_server, server::subject),
     attached("pon_device_attached_link", domain::endpoint(EnterprisePhysicalLink.type, "a_pon"), domain::endpoint(EnterprisePhysicalLink.type, "z_pon"), pon::subject),
     attached("storage_device_attached_link", domain::endpoint(EnterprisePhysicalLink.type, "a_storage"), domain::endpoint(EnterprisePhysicalLink.type, "z_storage"), storage::subject),
-    attached("fc_switch_attached_link", fc_switch::a_reference, fc_switch::z_reference, fc_switch::subject),
     attached("network_port_attached_link", domain::endpoint(EnterprisePhysicalLink.type, "a_port_dn"), domain::endpoint(EnterprisePhysicalLink.type, "z_port_dn"), port::subject),
 ];
 def links: Array(r::Link) = [

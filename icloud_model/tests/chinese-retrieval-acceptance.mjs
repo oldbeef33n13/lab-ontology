@@ -100,8 +100,8 @@ assertExactNoHit('功能类型', 'Dimension');
 assert.equal(facts.get('datasets/network_slot').dimensions.function_type.groupable, true);
 
 const slotCardDim = facts.get('datasets/network_slot').dimensions.slot_is_daughter_card;
-assertExactUniqueHit('是否子卡', 'datasets/network_slot#dimensions/slot_is_daughter_card');
-assertSubstringUniqueHit('是否子卡', 'datasets/network_slot#dimensions/slot_is_daughter_card');
+assertAllowedHits('是否子卡', ['network_slot', 'network_fan', 'network_power'].map(
+  dataset => `datasets/${dataset}#dimensions/slot_is_daughter_card`), 'Dimension');
 const daughterCardVal = assertExactUniqueHit('子卡', `${slotCardDim.type}#values/DaughterCard`);
 assertExactUniqueHit('槽位单板', `${slotCardDim.type}#values/MainBoard`);
 const mainBoardVal = assertSubstringUniqueHit('槽位单板', `${slotCardDim.type}#values/MainBoard`);
@@ -126,52 +126,33 @@ assert.deepEqual(facts.get('datasets/server_psu').fields.rated_power.unit, {
   quantity: 'power',
   scale: 1,
 });
-for (const [term, expectedKey] of [
-  ['服务器设备功率', 'datasets/server_kpi#measures/server_system_power'],
-  ['服务器平均功率', 'datasets/server_kpi#measures/server_average_power'],
-  ['服务器峰值功率', 'datasets/server_kpi#measures/server_peak_power'],
-]) {
-  assertExactUniqueHit(term, expectedKey);
-  assertSubstringUniqueHit(term, expectedKey);
+for (const [term, field] of [['设备功率', 'system_power'], ['平均功率', 'server_average_power_sample'], ['峰值功率', 'peak_power']]) {
+  assertExactUniqueHit(term, `datasets/server_kpi#dimensions/${field}`);
 }
 
-// 3. 光功率（跨 kind 唯一命中均值 + 插入式采样维度/极值 + 以太网口维度 + 断茎防串味）
+// 3. 光功率的采样字段。极值由查询显式聚合。
 for (const [term, expectedKey] of [
-  ['ONU 接收光功率', 'datasets/onu_kpi#measures/onu_rx_power'],
-  ['ONU 发送光功率', 'datasets/onu_kpi#measures/onu_tx_power'],
-  ['OLT 侧接收 ONU 的光功率', 'datasets/onu_kpi#measures/onu_olt_rx'],
-  ['PON 端口发送光功率', 'datasets/pon_port_kpi#measures/pon_port_optics_tx_power'],
+  ['ONU 接收光功率', 'datasets/onu_kpi#dimensions/onu_hw_optics_rx_power'],
+  ['ONU 发送光功率', 'datasets/onu_kpi#dimensions/onu_hw_optics_tx_power'],
+  ['OLT 侧接收 ONU 的光功率', 'datasets/onu_kpi#dimensions/hw_gpon_ont_optics_olt_rx_ont_power'],
+  ['PON 端口发送光功率', 'datasets/pon_port_kpi#dimensions/onu_hw_optics_tx_power'],
   ['PON 以太网口接收光功率', 'datasets/source_PonDeviceEthernetPortKPI#dimensions/hw_optics_rx_power'],
   ['PON 以太网口发送光功率', 'datasets/source_PonDeviceEthernetPortKPI#dimensions/hw_optics_tx_power'],
 ]) {
   assertExactUniqueHit(term, expectedKey);
   assertSubstringUniqueHit(term, expectedKey);
+  if (!term.includes('以太网口')) assertExactUniqueHit(term.replace('光功率', '采样光功率'), expectedKey);
 }
-for (const [term, expectedKey] of [
-  ['ONU 接收最大光功率', 'datasets/onu_kpi#measures/onu_rx_power_max'],
-  ['ONU 接收最小光功率', 'datasets/onu_kpi#measures/onu_rx_power_min'],
-  ['ONU 发送最大光功率', 'datasets/onu_kpi#measures/onu_tx_power_max'],
-  ['ONU 发送最小光功率', 'datasets/onu_kpi#measures/onu_tx_power_min'],
-  ['OLT 侧接收 ONU 的最大光功率', 'datasets/onu_kpi#measures/onu_olt_rx_max'],
-  ['OLT 侧接收 ONU 的最小光功率', 'datasets/onu_kpi#measures/onu_olt_rx_min'],
-  ['PON 端口发送最大光功率', 'datasets/pon_port_kpi#measures/pon_port_optics_tx_power_max'],
-  ['PON 端口发送最小光功率', 'datasets/pon_port_kpi#measures/pon_port_optics_tx_power_min'],
-]) {
-  assertExactUniqueHit(term, expectedKey);
-  assertSubstringUniqueHit(term, expectedKey);
+for (const term of ['ONU 接收最大光功率', 'ONU 发送最小光功率', 'PON 端口发送最大光功率']) {
+  assertExactNoHit(term);
 }
-assertExactUniqueHit('ONU 接收采样光功率', 'datasets/onu_kpi#dimensions/onu_hw_optics_rx_power');
-assertExactUniqueHit('ONU 发送采样光功率', 'datasets/onu_kpi#dimensions/onu_hw_optics_tx_power');
-assertExactUniqueHit('OLT 侧接收 ONU 的采样光功率', 'datasets/onu_kpi#dimensions/hw_gpon_ont_optics_olt_rx_ont_power');
-assertExactUniqueHit('PON 端口发送采样光功率', 'datasets/pon_port_kpi#dimensions/onu_hw_optics_tx_power');
-
 assertNoHit('光模块发送光功率');
 assertNoHit('光模块接收光功率');
 assertNoHit('ONU 光功率');
 assertAllowedHits(
   '接收光功率',
   [
-    'datasets/onu_kpi#measures/onu_rx_power',
+    'datasets/onu_kpi#dimensions/onu_hw_optics_rx_power',
     'datasets/source_PonDeviceEthernetPortKPI#dimensions/hw_optics_rx_power',
   ],
   ['Dimension', 'Measure'],
@@ -179,8 +160,8 @@ assertAllowedHits(
 assertAllowedHits(
   '发送光功率',
   [
-    'datasets/onu_kpi#measures/onu_tx_power',
-    'datasets/pon_port_kpi#measures/pon_port_optics_tx_power',
+    'datasets/onu_kpi#dimensions/onu_hw_optics_tx_power',
+    'datasets/pon_port_kpi#dimensions/onu_hw_optics_tx_power',
     'datasets/source_PonDeviceEthernetPortKPI#dimensions/hw_optics_tx_power',
   ],
   ['Dimension', 'Measure'],
@@ -190,24 +171,22 @@ assert.equal(facts.get('datasets/pon_port_kpi').fields.onu_hw_optics_tx_power.un
 
 // 4. 接口与 PON/ONU 速率、包速率、带宽利用率与错误包数（量纲区分 + 去冗余近义）
 for (const [term, expectedKey] of [
-  ['接口接收字节速率', 'datasets/interface_kpi#measures/interface_rx_rate'],
-  ['接口发送字节速率', 'datasets/interface_kpi#measures/interface_tx_rate'],
-  ['接口接收速率', 'datasets/interface_kpi#measures/interface_rx_rate'],
-  ['接口发送速率', 'datasets/interface_kpi#measures/interface_tx_rate'],
-  ['接口接收包速率', 'datasets/interface_kpi#measures/interface_rx'],
-  ['接口发送包速率', 'datasets/interface_kpi#measures/interface_tx'],
-  ['接口接收组播包速率', 'datasets/interface_kpi#measures/interface_multicast_rx'],
-  ['接口发送组播包速率', 'datasets/interface_kpi#measures/interface_multicast_tx'],
-  ['接口接收广播包速率', 'datasets/interface_kpi#measures/interface_broadcast_rx'],
-  ['接口发送广播包速率', 'datasets/interface_kpi#measures/interface_broadcast_tx'],
-  ['接口流入带宽利用率', 'datasets/interface_kpi#measures/interface_in_band_usage_avg'],
-  ['接口流出带宽利用率', 'datasets/interface_kpi#measures/interface_out_band_usage_avg'],
-  ['接口接收错误包数', 'datasets/interface_kpi#measures/interface_in_errors'],
-  ['接口发送错误包数', 'datasets/interface_kpi#measures/interface_out_errors'],
-  ['ONU 接收字节速率', 'datasets/onu_kpi#measures/onu_rx'],
-  ['ONU 发送字节速率', 'datasets/onu_kpi#measures/onu_tx'],
-  ['PON 端口接收字节速率', 'datasets/pon_port_kpi#measures/pon_port_rx_rate'],
-  ['PON 端口发送字节速率', 'datasets/pon_port_kpi#measures/pon_port_tx_rate'],
+  ['接口接收速率', 'datasets/interface_kpi#dimensions/if_hc_in_octets_speed'],
+  ['接口发送速率', 'datasets/interface_kpi#dimensions/if_hc_out_octets_speed'],
+  ['接口接收包速率', 'datasets/interface_kpi#dimensions/if_in_pkt_speed'],
+  ['接口发送包速率', 'datasets/interface_kpi#dimensions/interface_tx_sample'],
+  ['接口接收组播包速率', 'datasets/interface_kpi#dimensions/if_hc_in_multicast_pkts_speed'],
+  ['接口发送组播包速率', 'datasets/interface_kpi#dimensions/if_hc_out_multicast_pkts_speed'],
+  ['接收广播包速率', 'datasets/interface_kpi#dimensions/if_hc_in_broadcast_pkt_speed'],
+  ['发送广播包速率', 'datasets/interface_kpi#dimensions/if_hc_out_broad_pkt_speed'],
+  ['接口流入带宽利用率', 'datasets/interface_kpi#dimensions/if_in_band_rate'],
+  ['接口流出带宽利用率', 'datasets/interface_kpi#dimensions/if_out_band_rate'],
+  ['接口接收错误包数', 'datasets/interface_kpi#dimensions/if_in_errors'],
+  ['接口发送错误包数', 'datasets/interface_kpi#dimensions/interface_out_errors_sample'],
+  ['ONU 接收字节速率', 'datasets/onu_kpi#dimensions/if_hc_in_octets_speed'],
+  ['ONU 发送字节速率', 'datasets/onu_kpi#dimensions/if_hc_out_octets_speed'],
+  ['PON 端口接收字节速率', 'datasets/pon_port_kpi#dimensions/if_hc_in_octets_speed'],
+  ['PON 端口发送字节速率', 'datasets/pon_port_kpi#dimensions/if_hc_out_octets_speed'],
 ]) {
   assertExactUniqueHit(term, expectedKey);
   assertSubstringUniqueHit(term, expectedKey);
@@ -225,52 +204,22 @@ assert.equal(facts.get('datasets/interface_kpi').fields.if_hc_out_octets_speed.u
 assert.equal(facts.get('datasets/interface_kpi').fields.if_in_pkt_speed.unit.symbol, 'packets/s');
 assert.equal(facts.get('datasets/interface_kpi').fields.tx_speed.unit.symbol, 'packets/s');
 
-// 5. CPU 与内存限定词（角色前缀 + 插入式统计量 + 禁止无角色泛名）
-for (const [term, expectedKey] of [
-  ['网络设备整机 CPU 利用率', 'datasets/device_kpi#measures/cpu_usage'],
-  ['网络设备整机 CPU 峰值利用率', 'datasets/device_kpi#measures/cpu_peak'],
-  ['网络设备整机 CPU 最小利用率', 'datasets/device_kpi#measures/device_cpu_sample_min'],
-  ['单板 CPU 利用率', 'datasets/source_NetworkDeviceBoardKPI#measures/board_cpu_usage'],
-  ['单板 CPU 最大利用率', 'datasets/source_NetworkDeviceBoardKPI#measures/board_cpu_usage_max'],
-  ['单板 CPU 最小利用率', 'datasets/source_NetworkDeviceBoardKPI#measures/board_cpu_usage_min'],
-  ['服务器 CPU 利用率', 'datasets/server_kpi#measures/server_cpu_usage'],
-  ['服务器 CPU 平均利用率', 'datasets/server_kpi#measures/server_cpu_usage'],
-  ['服务器 CPU 峰值利用率', 'datasets/server_kpi#measures/server_cpu_peak'],
-  ['服务器 CPU 最小利用率', 'datasets/server_kpi#measures/server_cpu_sample_min'],
-  ['存储设备 CPU 利用率', 'datasets/source_StorageDeviceKPI#measures/storage_cpu_usage'],
-  ['PON 设备 CPU 利用率', 'datasets/source_PonDeviceKPI#measures/pon_cpu_usage'],
-  ['ONU CPU 利用率', 'datasets/onu_kpi#measures/onu_cpu'],
-  ['网络设备整机内存利用率', 'datasets/device_kpi#measures/memory_usage'],
-  ['单板内存利用率', 'datasets/source_NetworkDeviceBoardKPI#measures/board_memory_usage'],
-  ['服务器内存利用率', 'datasets/server_kpi#measures/server_memory_usage'],
-  ['服务器内存平均利用率', 'datasets/server_kpi#measures/server_memory_usage'],
-  ['存储设备内存利用率', 'datasets/source_StorageDeviceKPI#measures/storage_memory_usage'],
-  ['PON 设备内存利用率', 'datasets/source_PonDeviceKPI#measures/pon_memory_usage'],
-  ['ONU 内存利用率', 'datasets/onu_kpi#measures/onu_mem'],
+// 5. CPU 与内存按实际采样主体检索。
+for (const [dataset, cpu, memory, cpuLabel, memoryLabel] of [
+  ['device_kpi', 'device_cpu_sample', 'device_memory_sample', '网络设备整机 CPU 利用率', '网络设备整机内存利用率'],
+  ['source_NetworkDeviceBoardKPI', 'cpu_usage', 'mem_usage', '插槽 CPU 利用率', '插槽内存利用率'],
+  ['server_kpi', 'server_cpu_sample', 'server_memory_sample', 'CPU平均利用率', '内存平均利用率'],
+  ['source_StorageDeviceKPI', 'cpu_usage', 'memory_usage', '设备CPU利用率', '存储设备内存利用率'],
+  ['source_PonDeviceKPI', 'cpu_usage', 'mem_usage', 'PON 设备 CPU 利用率', 'PON 设备内存利用率'],
+  ['onu_kpi', 'cpu_usage', 'mem_usage', 'CPU利用率', '内存利用率'],
 ]) {
-  assertExactUniqueHit(term, expectedKey);
-  assertSubstringUniqueHit(term, expectedKey);
+  assertExactUniqueHit(cpuLabel, `datasets/${dataset}#dimensions/${cpu}`);
+  assertExactUniqueHit(memoryLabel, `datasets/${dataset}#dimensions/${memory}`);
 }
-
-assertExactNoHit('设备 CPU 利用率');
-assertNoHit('设备内存占用率');
-assertExactNoHit('设备内存利用率');
-assertExactNoHit('CPU 利用率');
+assertExactNoHit('单板 CPU 利用率');
+assertExactNoHit('单板内存利用率');
+assertExactNoHit('单板 CPU 最大利用率');
 assertExactNoHit('CPU 使用率');
-assertAllowedHits(
-  'CPU 利用率',
-  [
-    'datasets/device_kpi#measures/cpu_usage',
-    'datasets/device_kpi#measures/device_cpu_latest',
-    'datasets/source_NetworkDeviceBoardKPI#measures/board_cpu_usage',
-    'datasets/server_kpi#measures/server_cpu_usage',
-    'datasets/server_kpi#measures/server_cpu_latest',
-    'datasets/source_StorageDeviceKPI#measures/storage_cpu_usage',
-    'datasets/source_PonDeviceKPI#measures/pon_cpu_usage',
-    'datasets/onu_kpi#measures/onu_cpu',
-  ],
-  'Measure',
-);
 
 // 6. 状态与类型枚举值中文检索与消歧
 const dimTypeKey = (dsId, dimId) => facts.get(`datasets/${dsId}`).dimensions[dimId].type;
@@ -388,7 +337,8 @@ function createFixtureDatabase() {
 }
 
 async function executeTransform(request, db, scenario, dataset, intent, namedParams = {}) {
-  const res = await request('ontology/model', { method: 'transform', input: { intent } });
+  const { root, nodes, steps } = intent;
+  const res = await request('ontology/model', { method: 'transform', input: { intent: { source: {kind: 'scan', root, nodes}, steps } } });
   const sql = res?.sql ?? '';
   assert.ok(sql.length > 0, `${scenario} (${dataset}): expected non-empty SQL in response ${JSON.stringify(res)}`);
   const bindings = res.bindings ?? [];
@@ -452,47 +402,6 @@ const executions = [];
 const db = createFixtureDatabase();
 try {
   await withKnowledgeRunner(artifact, async (_info, request) => {
-    // 7.1 slot_group_by_function_type
-    const q1 = await executeTransform(request, db, 'slot_group_by_function_type', 'network_slot', {
-      root: 's',
-      nodes: [{ id: 's', dataset: 'ic::NetworkSlot::SOURCE' }],
-      steps: [
-        {
-          id: 'p',
-          kind: 'project',
-          body: {
-            kind: 'record',
-            fields: [
-              { name: 'function_type', value: { kind: 'member', node: 's', member: 'function_type' } },
-              { name: 'slot_count', value: { kind: 'member', node: 's', member: 'slot_count' } },
-            ],
-          },
-        },
-        {
-          id: 'o',
-          kind: 'order_by',
-          body: { terms: [{ direction: 'Desc', value: { kind: 'output', name: 'slot_count' } }] },
-        },
-        { id: 't', kind: 'take', body: { count: 50 } },
-      ],
-    });
-    assert.match(q1.sql, /GROUP BY/i);
-    assert.match(q1.sql, /functionType/);
-    const functionTypeCounts = new Map(q1.rows.map((r) => [r.function_type, r.slot_count]));
-    assert.equal(q1.rows.length, 4);
-    assert.equal(functionTypeCounts.get('Fan'), 2);
-    assert.equal(functionTypeCounts.get('Pwr'), 1);
-    assert.equal(functionTypeCounts.get('Other'), 1);
-    assert.equal(functionTypeCounts.get(null), 1);
-    executions.push({
-      scenario: 'slot_group_by_function_type',
-      dataset: 'network_slot',
-      bindings: q1.bindings,
-      rowCount: q1.rows.length,
-      groups: q1.rows,
-      sql: q1.sql,
-    });
-
     // 7.2 slot_filter_subboard (基于词表命中「子卡」动态解析枚举成员 DaughterCard)
     const subboardLogical = daughterCardVal.key.split('#')[0];
     const subboardMember = daughterCardVal.name;
@@ -554,8 +463,7 @@ try {
         method: 'transform',
         input: {
           intent: {
-            root: 's',
-            nodes: [{ id: 's', dataset: 'ic::NetworkSlot::SOURCE' }],
+            source: {kind: 'scan', root: 's', nodes: [{ id: 's', dataset: 'ic::NetworkSlot::SOURCE' }]},
             steps: [
               {
                 id: 'f',

@@ -28,6 +28,8 @@ type SlotId = struct(Int);
 @slot_quantity::unit("Hz", "frequency", 1.0)
 type ProcessorFrequency = struct(Int);
 @domain::subject("ServerProcessor", "raw_id")
+@domain::dimension("admin_status_raw", ["admin_status_raw"], "原始编码")
+@v::computed_mapping(admin_status_domain, "admin_status", "admin_status")
 @domain::dimension("admin_status", ["admin_status"], "")
 @domain::dimension("oper_status", ["oper_status"], "")
 @domain::dimension("processor_type_raw", ["processor_type_raw"], "")
@@ -76,8 +78,8 @@ type PhysicalServerProcessor = struct {
     @g::filterable("oper_status")
     raw_oper_status: Option(ServerProcessorOperStatus),
     @m::column("adminStatus")
-    @g::filterable("admin_status")
-    admin_status: Option(ServerProcessorAdminStatus),
+    @g::exact("admin_status_raw")
+    admin_status: Option(String),
     @m::column("name")
     @g::search("name")
     @edsl::field_role(edsl::FieldRole::Appellation)
@@ -129,18 +131,21 @@ type ServerProcessorOperStatus = enum {
 @knowledge_policy::reverse_references(True)
 type ServerProcessorAdminStatus = enum {
     @ev::description("unknown", "未知")
-    @ev::rename("0")
-    @ev::alias("-1")
     Unknown,
 
     @ev::description("enabled", "已启用")
-    @ev::rename("1")
     Enabled,
 
     @ev::description("disabled", "未启用")
-    @ev::rename("2")
     Disabled,
 };
+def admin_status_domain: v::Domain(ServerProcessorAdminStatus, String) = v::mapping(
+    "admin_status", ServerProcessorAdminStatus.type, String.type, [
+        v::member(ServerProcessorAdminStatus::Unknown, ["0", "-1"]),
+        v::member(ServerProcessorAdminStatus::Enabled, ["1"]),
+        v::member(ServerProcessorAdminStatus::Disabled, ["2"])
+    ]
+);
 
 def cardinality: edsl::RelationCardinality = {
     from: edsl::Cardinality::Optional,

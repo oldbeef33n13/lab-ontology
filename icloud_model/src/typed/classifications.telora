@@ -99,12 +99,10 @@ type ResourceKind = enum {
     Storage,
     @ev::description("PON network element", "PON 网元")
     PonElement,
-    @ev::description("FC switch", "FC 交换机")
-    FcSwitch,
     @ev::description("Collaboration device", "协作设备")
     Collaboration,
-    @ev::description("System service", "系统服务")
-    SystemService,
+    @ev::description("System", "系统")
+    System,
     @ev::description("Unknown", "未知")
     Unknown,
 };
@@ -287,5 +285,5 @@ pub use self::device_class_domain;
 
 pub use self::DeviceClass;
 
-# 资源标识只在资源域内唯一。
+# 设备 ID 在所有设备域中全局唯一。
 pub type DeviceById = struct(String);

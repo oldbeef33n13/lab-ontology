@@ -12,7 +12,6 @@ use ontology::model as m;
 use ontology::groups as g;
 use ontology::scalars as s;
 use ontology::samples as samples;
-use ontology::query as qb;
 @domain::entity_by("PonEthernetPort")
 type PonEthernetPortById = struct(String);
 use ontology::quantity::{EffectiveCount};
@@ -41,6 +40,7 @@ def transmitted_octets_statistics: samples::Group(TransmittedOctets) = samples::
     ["raw_res_id", "raw_ts"]
 )
 @edsl::dataset_description("PON 以太网端口 KPI 采样", "每行是一个端口在一个采集时刻的观测。端口资源 ID 标识采样对象，父资源 ID 关联宿主 PON 设备。端口趋势按端口身份和采集时间展开。")
+@domain::time_dimension("sample_time", "ts", "采样时间")
 @domain::metric("raw_ts")
 @domain::relations(relations)
 type PonDeviceEthernetPortKPI = struct {
@@ -54,9 +54,6 @@ type PonDeviceEthernetPortKPI = struct {
     if_hc_out_octets_speed: Option(quantity::BytesPerSecond),
     @m::column("ts")
     @g::filterable("ts")
-    @g::utc_bucket_view("utc_hour", qb::UtcBucketUnit::Hour)
-    @g::utc_bucket_view("utc_day", qb::UtcBucketUnit::Day)
-    @g::utc_bucket_view("utc_month", qb::UtcBucketUnit::Month)
     raw_ts: s::DateTimeUtc,
     @m::column("resId")
     @g::filterable("res_id")

@@ -44,6 +44,17 @@ def emit_n: Fn(Array(qb::Expr), Int, RenderCtx) -> Arguments = fn(pattern, copie
     })
 };
 
+pub def timestamp_bucket: Fn(qb::UtcBucketUnit, String) -> String = fn(unit, value) {
+    match unit {
+        qb::UtcBucketUnit::Year => fail!("UQL buckets support hour, day and month units only", unit),
+        qb::UtcBucketUnit::Quarter => fail!("UQL buckets support hour, day and month units only", unit),
+        qb::UtcBucketUnit::Week => fail!("UQL buckets support hour, day and month units only", unit),
+        qb::UtcBucketUnit::Hour => `time_floor(CAST(\{value} AS TIMESTAMP), 'PT1H')`,
+        qb::UtcBucketUnit::Day => `CAST(date_trunc('day', CAST(\{value} AS TIMESTAMP)) AS TIMESTAMP)`,
+        qb::UtcBucketUnit::Month => `CAST(date_trunc('month', CAST(\{value} AS TIMESTAMP)) AS TIMESTAMP)`,
+    }
+};
+
 # UQL temporal functions assume UTC execution; the zoned bucket is the one
 # exception and carries the timezone as a host-bound symbolic parameter.
 # EpochMillis restates value across the guard and arithmetic so every occurrence
@@ -56,14 +67,7 @@ def utc_bucket_sql: Fn(qb::UtcBucketSpec, qb::Expr, RenderCtx) -> Emitted = fn(s
             {sql: `CAST(FLOOR(UNIX_TIMESTAMP(\{rendered.sql}) / \{seconds}) * \{seconds * 1000} AS BIGINT)`, ctx: rendered.ctx}
         } else {
             let rendered = emit_expr(value, ctx);
-            let sql = match spec.unit {
-                qb::UtcBucketUnit::Year => fail!("UQL buckets support hour, day and month units only", spec),
-                qb::UtcBucketUnit::Quarter => fail!("UQL buckets support hour, day and month units only", spec),
-                qb::UtcBucketUnit::Week => fail!("UQL buckets support hour, day and month units only", spec),
-                qb::UtcBucketUnit::Hour => `time_floor(CAST(\{rendered.sql} AS TIMESTAMP), 'PT1H')`,
-                qb::UtcBucketUnit::Day => `CAST(date_trunc('day', CAST(\{rendered.sql} AS TIMESTAMP)) AS TIMESTAMP)`,
-                qb::UtcBucketUnit::Month => `CAST(date_trunc('month', CAST(\{rendered.sql} AS TIMESTAMP)) AS TIMESTAMP)`,
-            };
+            let sql = timestamp_bucket(spec.unit, rendered.sql);
             {sql, ctx: rendered.ctx}
         },
         qb::UtcBucketEncoding::Date => do {
@@ -142,6 +146,18 @@ pub def epoch_millis_sql: Fn(Array(String)) -> String = fn(parts) {
     `concat(\{date}, 'T', \{time}, '.', \{millis}, 'Z')`
 };
 
+pub def zoned_bucket: Fn(qb::UtcBucketUnit, String, String) -> String = fn(unit, value, zone) {
+    let name = match unit {
+        qb::UtcBucketUnit::Year => fail!("UQL zoned buckets support hour, day and month units only", unit),
+        qb::UtcBucketUnit::Quarter => fail!("UQL zoned buckets support hour, day and month units only", unit),
+        qb::UtcBucketUnit::Week => fail!("UQL zoned buckets support hour, day and month units only", unit),
+        qb::UtcBucketUnit::Hour => "hour",
+        qb::UtcBucketUnit::Day => "day",
+        qb::UtcBucketUnit::Month => "month",
+    };
+    `date_trunc('\{name}', \{value}, \{zone})`
+};
+
 # The zoned bucket delegates calendar arithmetic to the engine's three-argument
 # date_trunc: the value keeps the same CAST the UTC buckets use (naive values
 # read as UTC) and the timezone renders after the value as the host-bound
@@ -149,14 +165,6 @@ pub def epoch_millis_sql: Fn(Array(String)) -> String = fn(parts) {
 # millis members arrive wrapped in EpochMillisToUtc; the engine reads the raw
 # epoch-millis integer, so the combination renders the inner value directly.
 def zoned_time_bucket_sql: Fn(qb::UtcBucketUnit, Array(qb::Expr), RenderCtx) -> Emitted = fn(unit, args, ctx) {
-    let name = match unit {
-        qb::UtcBucketUnit::Year => fail!("UQL zoned buckets support day and month units only", unit),
-        qb::UtcBucketUnit::Quarter => fail!("UQL zoned buckets support day and month units only", unit),
-        qb::UtcBucketUnit::Week => fail!("UQL zoned buckets support day and month units only", unit),
-        qb::UtcBucketUnit::Hour => fail!("UQL zoned buckets support day and month units only", unit),
-        qb::UtcBucketUnit::Day => "day",
-        qb::UtcBucketUnit::Month => "month",
-    };
     let value = match args[0] {
         qb::Expr::Scalar(inner) => match inner.function {
             qb::ScalarFunction::EpochMillisToUtc => emit_expr(inner.args[0], ctx),
@@ -171,7 +179,7 @@ def zoned_time_bucket_sql: Fn(qb::UtcBucketUnit, Array(qb::Expr), RenderCtx) -> 
         },
     };
     let zone = emit_expr(args[1], value.ctx);
-    {sql: `date_trunc('\{name}', \{value.sql}, \{zone.sql})`, ctx: zone.ctx}
+    {sql: zoned_bucket(unit, value.sql, zone.sql), ctx: zone.ctx}
 };
 
 def ordered_sql: Fn(String, qb::Ordering) -> String = fn(value, direction) {
@@ -349,7 +357,7 @@ def render_exprs: Fn(Array(qb::Expr), RenderCtx) -> Emitted = fn(exprs, ctx) {
 };
 
 def render_source: Fn(qb::Source, RenderCtx) -> Emitted = fn(source, ctx) {
-    let table = quoted(source.table);
+    let table = qb::source_table(source, quoted);
     let alias = quoted(source.alias);
     match source.scope {
         None => {sql: `\{table} AS \{alias}`, ctx},

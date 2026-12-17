@@ -20,6 +20,7 @@ type Score = struct(Float);
 @s::dataset("sample", "samples", ["id"])
 @s::record_counts(["cnt"])
 @domain::dimension("group_key", ["group_key"], "")
+@domain::dimension("name", ["name"], "")
 type Sample = struct {
     @g::exact("id")
     id: String,
@@ -122,8 +123,7 @@ def check_filter: Fn(String, String, Option(typed::Dialect)) -> Value = fn(
     dialect
 ) {
     let wire = `{
-        "root": "k",
-        "nodes": [{"id": "k", "dataset": "test::sample"}],
+        "source": {"kind": "scan", "root": "k", "nodes": [{"id": "k", "dataset": "test::sample"}]},
         "steps": [
             {"id": "f", "kind": "filter", "body": \{filter_body_json}},
             {"id": "p", "kind": "project", "body": {"kind": "record", "fields": [
@@ -329,6 +329,36 @@ pub def nullable_dimension_unwrap_or_false_uses_row_predicates: test::Test = ver
     }
 );
 
+def name_filter: String = r#"{"kind":"binary","op":"==","left":{"kind":"member","node":"k","member":"name"},"right":{"kind":"parameter","index":0,"input_type":"String","nullable":false,"logical":"String"}}"#;
+
+def unwrap_filter: Fn(String, String) -> String = fn(predicate, fallback) {
+    `{"kind":"call","name":"unwrap_or","args":[\{predicate},\{fallback}]}`
+};
+
+pub def nested_false_fallbacks_are_elided_in_uql_row_and_count_queries: test::Test = verify(
+    fn() {
+        let inner = unwrap_filter(name_filter, false_fallback);
+        let disjunction = `{"kind":"binary","op":"||","left":\{inner},"right":\{name_filter}}`;
+        let body = unwrap_filter(disjunction, false_fallback);
+        let checked = check_filter(body, "name", Some(typed::Dialect::Uql));
+        let count_sql = codec::decode@[String](field(checked, "total_sql")).unwrap!();
+        array::all([sql_of(checked), count_sql], fn(sql) {
+            string::contains(sql, "WHERE ") && string::contains(sql, " OR ") &&
+                !string::contains(sql, "COALESCE(") && !string::contains(sql, "CASE WHEN")
+        })
+    }
+);
+
+pub def negated_false_fallback_keeps_null_handling_in_uql: test::Test = verify(
+    fn() {
+        let inner = unwrap_filter(name_filter, false_fallback);
+        let body = `{"kind":"unary","op":"!","value":\{inner}}`;
+        let sql = sql_of(check_filter(body, "name", Some(typed::Dialect::Uql)));
+        string::contains(sql, "NOT ") &&
+            (string::contains(sql, "COALESCE(") || string::contains(sql, "CASE WHEN"))
+    }
+);
+
 
 pub def nullable_threshold_requires_explicit_null_policy: test::Test = test::should_fail_with(
     fn() {
@@ -352,3 +382,54 @@ pub def threshold_fallback_uses_shared_type_check: test::Test = test::should_fai
     },
     "unwrap_or fallback requires a nonnullable value of the same business type and encoding"
 );
+
+def projected_name_filter: String = r#"{"kind":"binary","op":"==","left":{"kind":"output","name":"label"},"right":{"kind":"parameter","index":0,"input_type":"String","nullable":false,"logical":"String"}}"#;
+
+def derived_query: Fn(String) -> Value = fn(step) {
+    let wire = `{
+        "source":{"kind":"regroup","inputs":[{
+            "source":{"kind":"scan","root":"k","nodes":[{"id":"k","dataset":"test::sample"}]},
+            "steps":[{"id":"p","kind":"project","body":{"kind":"record","fields":[
+                {"name":"label","value":{"kind":"member","node":"k","member":"name"}},
+                {"name":"metric","value":{"kind":"member","node":"k","member":"avg_val"}}
+            ]}}]
+        }]},
+        "steps":[\{step},
+            {"id":"o","kind":"order_by","body":{"terms":[{"direction":"Asc","value":{"kind":"output","name":"label"}}]}},
+            {"id":"t","kind":"take","body":{"count":10}}
+        ]
+    }`;
+    protocol::check_type(payload, catalog, [], "having-unwrap-or-contract",
+        codec::encode({intent:parse(wire), dialect:Some(typed::Dialect::Uql)}.ty!(Envelope)))
+};
+
+def derived_filter: Fn(String) -> Value = fn(body) {
+    derived_query(`{"id":"f","kind":"filter","body":\{body}}`)
+};
+
+pub def derived_filter_elides_false_after_grouping: test::Test = verify(fn() {
+    let inner = unwrap_filter(projected_name_filter, false_fallback);
+    let predicate = `{"kind":"binary","op":"||","left":\{inner},"right":\{projected_name_filter}}`;
+    let checked = derived_filter(unwrap_filter(predicate, false_fallback));
+    let total = codec::decode@[String](field(checked, "total_sql")).unwrap!();
+    array::all([sql_of(checked), total], fn(sql) {
+        string::contains(sql, "WHERE ") && string::contains(sql, " OR ") &&
+            string::contains(sql, ":__dari_0") && !string::contains(sql, ":__dari_1") && !string::contains(sql, "COALESCE(")
+    })
+});
+
+pub def derived_values_preserve_observable_fallbacks: test::Test = verify(fn() {
+    let inner = unwrap_filter(projected_name_filter, false_fallback);
+    let projection = `{"id":"v","kind":"project","body":{"kind":"record","fields":[
+        {"name":"label","value":{"kind":"output","name":"label"}}, {"name":"matches","value":\{inner}}
+    ]}}`;
+    array::all([
+        derived_query(projection),
+        derived_filter(`{"kind":"unary","op":"!","value":\{inner}}`),
+        derived_filter(unwrap_filter(projected_name_filter, true_fallback)),
+        derived_filter(unwrap_filter(projected_name_filter, dynamic_bool_fallback))
+    ], fn(result) {
+        let sql = sql_of(result);
+        string::contains(sql, "COALESCE(") && string::contains(sql, ":__dari_1")
+    })
+});

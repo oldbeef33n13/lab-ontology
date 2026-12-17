@@ -1,4 +1,5 @@
 use ontology::capability;
+use ontology::values as v;
 use ontology::semantic as domain;
 use ontology::enum_values as ev;
 use ontology::knowledge_policy as knowledge_policy;
@@ -22,14 +23,16 @@ type ServerById = struct(ServerId);
 @domain::entity_by("Server")
 type ServerByOriginId = struct(ServerOriginId);
 @domain::subject("Server", "id")
+@domain::dimension("unified_status_raw", ["unified_status_raw"], "原始编码")
+@v::computed_mapping(i::device_status_domain, "unified_status", "unified_status")
 @domain::dimension("unified_status", ["unified_status"], "")
 @domain::dimension("server_class", ["server_class"], "")
-@domain::dimension("manufacturer", ["manufacturer"], "")
+@domain::dimension("manufacturer", ["manufacturer"], "厂商登记全名，按登记原文匹配，保留语言和大小写。空白登记与未登记分开。")
 @r::sources("server_belongs_to_tenant", ["source_PhysicalServer_X_TENANT_VIEW"])
 @r::sources("server_located_at_site", ["source_PhysicalServer_X_SITE_VIEW"])
 @capability::inventory("owner", "服务器")
 @domain::dataset("server_device", "PhysicalServerView", ["id"])
-@edsl::dataset_description("服务器清单", "每个服务器身份一行；server_device_count 代表服务器台数，可按健康状态或连接状态分组")
+@edsl::dataset_description("服务器清单", "每个服务器身份一行，可按设备统一状态分组统计台数")
 @domain::relations(relations)
 @domain::alternatives(alternatives)
 type PhysicalServer = struct {
@@ -60,9 +63,9 @@ type PhysicalServer = struct {
     @g::filterable("server_class")
     classification: Option(ServerClass),
     @m::column("unifiedStatus")
-    @g::filterable("unified_status")
+    @g::exact("unified_status_raw")
     @edsl::dimension_alias("unified_status", "设备状态")
-    unified_status: Option(i::DeviceStatus),
+    unified_status: Option(String),
     @g::search("manufacturer")
     @edsl::field_role(edsl::FieldRole::Classification)
     manufacturer: Option(String),
@@ -168,47 +171,6 @@ type ServerClass = enum {
     NeCategoryServerEdge,
 };
 
-@knowledge_policy::reverse_references(True)
-type ServerHealth = enum {
-    @ev::description("normal", "正常")
-    @ev::itag(0)
-    Normal,
-    @ev::description("warning", "警告")
-    @ev::itag(1)
-    Warning,
-    @ev::description("minor", "一般")
-    @ev::itag(2)
-    Minor,
-    @ev::description("major", "严重")
-    @ev::itag(3)
-    Major,
-    @ev::description("critical", "紧急")
-    @ev::itag(4)
-    Critical,
-    @ev::description("error", "错误")
-    @ev::itag(-1)
-    Error,
-    @ev::description("unknown", "未知")
-    @ev::itag(-2)
-    Unknown,
-};
-
-@knowledge_policy::reverse_references(True)
-type ServerDeviceConnectStatus = enum {
-    @ev::description("Online", "在线")
-    @ev::itag(1)
-    Online,
-    @ev::description("Offline", "离线")
-    @ev::itag(3)
-    Offline,
-    @ev::description("SNMP unreachable", "SNMP不可达")
-    @ev::itag(4)
-    SnmpUnreachable,
-    @ev::description("Redfish unreachable", "Redfish不可达")
-    @ev::itag(5)
-    RedfishUnreachable,
-};
-
 def cardinality: edsl::RelationCardinality = {
     from: edsl::Cardinality::Many0,
     to: edsl::Cardinality::Optional
@@ -244,4 +206,4 @@ pub use self::{
 
 pub use self::{PhysicalServer};
 
-pub use self::{ServerClass, ServerHealth, ServerDeviceConnectStatus};
+pub use self::{ServerClass};

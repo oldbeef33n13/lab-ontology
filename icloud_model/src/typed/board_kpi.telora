@@ -13,24 +13,21 @@ use ontology::model as m;
 use ontology::groups as g;
 use ontology::scalars as s;
 use ontology::samples as samples;
-use ontology::query as qb;
 use ontology::quantity::{EffectiveCount};
 @capability::site_series("raw_tenant_id", "raw_project_id", "网络插槽", "个插槽")
 @domain::bind(slot::NetworkSlotByNativeId.type, "raw_res_id")
-@edsl::dataset_description("网络设备单板 KPI 采样", "每行对应一个插槽的一个采样时刻。采样覆盖板卡、风扇和电源，部件类别以关联插槽 ic::NetworkSlot::function_type 为准。整机 CPU 利用率见 ic::NetworkDeviceKpi::SOURCE。")
+@edsl::dataset_description("网络设备插槽 KPI 采样", "每行对应一个插槽的一个采样时刻。采样覆盖板卡、风扇和电源，部件类别以关联插槽 ic::NetworkSlot::function_type 为准。整机 CPU 利用率见 ic::NetworkDeviceKpi::SOURCE。")
 @domain::dataset(
     "source_NetworkDeviceBoardKPI",
     "NetworkDeviceBoardKPI",
     ["raw_res_id", "raw_tenant_id", "raw_ts"]
 )
+@domain::time_dimension("sample_time", "ts", "采样时间")
 @domain::metric("raw_ts")
 @domain::relations(source_relations)
 type NetworkDeviceBoardKPI = struct {
     @m::column("ts")
     @g::filterable("ts")
-    @g::utc_bucket_view("utc_hour", qb::UtcBucketUnit::Hour)
-    @g::utc_bucket_view("utc_day", qb::UtcBucketUnit::Day)
-    @g::utc_bucket_view("utc_month", qb::UtcBucketUnit::Month)
     raw_ts: s::DateTimeUtc,
     @m::column("resId")
     @g::filterable("res_id")
@@ -45,12 +42,12 @@ type NetworkDeviceBoardKPI = struct {
     @g::filterable("project_id")
     raw_project_id: domain::Reference(site::SiteById),
     @m::column("cpuUsage")
-    @edsl::dimension_alias("cpu_usage", "单板CPU利用率")
+    @edsl::dimension_alias("cpu_usage", "插槽CPU利用率")
     @g::filterable("cpu_usage")
     @samples::observation(metric::cpu_summary, [])
     raw_cpu_usage: Option(metric::CpuUtilization),
     @m::column("memUsage")
-    @edsl::dimension_alias("mem_usage", "单板内存利用率")
+    @edsl::dimension_alias("mem_usage", "插槽内存利用率")
     @g::filterable("mem_usage")
     @samples::observation(metric::memory_summary, [])
     raw_mem_usage: Option(metric::MemoryUtilization),

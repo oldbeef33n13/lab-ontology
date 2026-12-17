@@ -119,7 +119,7 @@ function entity(s, r) {
 function dataset(s, d) {
   const subjects = (d.subjects ?? []).map(subject => ({ entity: address('entities', subject.entity), field: member(d.id, 'fields', subject.field) }));
   for (const subject of subjects) if (!s.facts.has(subject.entity)) merge(s, subject.entity, {identities: []});
-  merge(s, address('datasets', d.id), { source: d.source, grain: d.grain, group_identity: d.group_identity ?? null, kind: d.kind, scope: d.scope, clock: d.clock, references: d.references ?? [], ...(subjects.length ? {subjects} : {}) }, subjects.map(subject => subject.entity));
+  merge(s, address('datasets', d.id), { source: d.source, ...(d.extension ? {extension: d.extension} : {}), grain: d.grain, group_identity: d.group_identity ?? null, kind: d.kind, scope: d.scope, clock: d.clock, references: d.references ?? [], ...(subjects.length ? {subjects} : {}) }, subjects.map(subject => subject.entity));
   if (d.description) merge(s, address('datasets', d.id), {names: [d.description.label], doc: d.description.summary});
   for (const r of d.roles) {
     merge(s, member(d.id, 'roles', r.id), { entity: address('entities', r.entity), identity: typeref(s, r.identity), optional: r.optional,
@@ -128,6 +128,7 @@ function dataset(s, d) {
   }
   for (const f of d.fields) {
     const { name, ...value } = f;
+    if (d.extension?.fields.includes(name)) value.source = d.extension.table;
     const validCount = f.valid_count ? member(d.id, 'fields', f.valid_count) : null;
     merge(s, member(d.id, 'fields', name), column(s, {...value, valid_count: validCount}), [...typerefs(s, f.type), ...(validCount ? [validCount] : [])]);
     if (f.time !== null) merge(s, member(d.id, 'time_roles', name), { field: member(d.id, 'fields', name), encoding: f.time.encoding,
@@ -297,8 +298,31 @@ function memberOrigins(s) {
     }
   }
 }
+function subsets(s, declarations) {
+  s.subsets = declarations;
+}
+function inheritMembers(s) {
+  for (const {dataset, parent} of s.subsets ?? []) {
+    const source = address('datasets', parent) + '#';
+    const target = address('datasets', dataset) + '#';
+    const rebind = ref => ref.startsWith(source) ? target + ref.slice(source.length) : ref;
+    function clone(value) {
+      if (typeof value === 'string') return rebind(value);
+      if (Array.isArray(value)) return value.map(clone);
+      if (value && typeof value === 'object') {
+        return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, clone(v)]));
+      }
+      return value;
+    }
+    for (const [key, fact] of s.facts) {
+      if (!key.startsWith(source) || s.facts.has(rebind(key))) continue;
+      merge(s, rebind(key), clone(fact.value), Array.from(fact.references, rebind));
+    }
+  }
+}
 function finish(s) {
   applyMemberDescriptions(s);
+  inheritMembers(s);
   memberOrigins(s);
   conceptualProperties(s);
   const kinds = { entities: 'Entity', datasets: 'Dataset', dimension_groups: 'DimensionGroup', measure_groups: 'MeasureGroup', types: 'Ty', relations: 'Relation',
@@ -316,7 +340,7 @@ function finish(s) {
   return { graph: { knowledge_contract: 'ontology-knowledge-v5', intent_contract: 'ontology-intent-v1', addressing: 'node-member-uri-v1', discovery_roots: ['entities','datasets','relations'], revision: s.revision, facts, relations: relationDescriptors, items: [] }, vocabulary };
 }
 // Instructions and references come only from the private property publication path.
-const operations = {types, field_types, entity, dataset, capabilities, relations};
+const operations = {subsets, types, field_types, entity, dataset, capabilities, relations};
 const state = initialize(data.revision);
 for (const [operation, argument] of data.instructions) operations[operation](state, argument);
 return finish(state);

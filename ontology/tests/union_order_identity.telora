@@ -171,7 +171,7 @@ def make_cast: Fn(String, String, Type, Type, String, String) -> protocol::RowAl
         variant_type,
         variant_enum,
         variant,
-        variant_name: "_kind", paths: [], traits: [],
+        variant_name: "_kind", identity_keys: ["_kind", "device_id"], paths: [], traits: [],
         attributes: []
     }.ty!(protocol::RowAlignment)
 };

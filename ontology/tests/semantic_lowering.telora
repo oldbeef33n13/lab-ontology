@@ -36,17 +36,14 @@ def verify: Fn(Fn() -> Bool) -> test::Test = fn(check) {
 };
 
 type SampleSeverity = enum {
-    @ev::rename("1")
-    @ev::alias("critical")
     Critical,
-    @ev::rename("2")
     Major
 };
-def severity_domain: values::Domain(SampleSeverity, String) = values::from_enum(
-    "severity",
-    SampleSeverity.type,
-    String.type,
-    False
+def severity_domain: values::Domain(SampleSeverity, String) = values::mapping(
+    "severity", SampleSeverity.type, String.type, [
+        values::member(SampleSeverity::Critical, ["1", "critical"]),
+        values::member(SampleSeverity::Major, ["2"])
+    ]
 );
 def reported_group: reported::Group(Percent) = reported::group(
     "cpu",
@@ -162,7 +159,7 @@ pub def acceptance_closed_domain_mapping: test::Test = verify(
 );
 pub def acceptance_new_roots_publish_without_legacy_registry: test::Test = verify(
     fn() {
-        let published = domain::payload("reported", [ReportedSamples.type], reported_profile);
+        let published = s::payload("reported", [ReportedSamples.type], reported_profile);
         let input = parse(
             r#"{"op":"Graph","root":"s","nodes":[{"id":"s","entity":"reported"}],"edges":[],"select":[],"measures":[{"node":"s","measure":"cpu_latest"}],"take":500}"#
         );
@@ -178,7 +175,7 @@ pub def acceptance_new_roots_publish_without_legacy_registry: test::Test = verif
     }
 );
 pub def same_entity_can_have_multiple_identification_types: test::Test = verify(fn() {
-    let published = domain::payload("multiple-identifications", [Devices.type, ScopedDevices.type], acceptance_profile);
+    let published = s::payload("multiple-identifications", [Devices.type, ScopedDevices.type].ty!(Array(Type)), acceptance_profile);
     array::length(published.entities) == 2
 });
 
@@ -217,7 +214,6 @@ type Tenants = struct {
 };
 @s::dataset("scoped_device", "scoped_devices", ["key"])
 @s::bind(DeviceByTenantAndCode.type, "key")
-@s::grain(["key"])
 type ScopedDevices = struct {
     @s::columns({tenant: "tenant", code: "code"})
     key: DeviceByTenantAndCode,
@@ -664,6 +660,7 @@ def baseline_payload: edsl::PreparedPayload = {
     let base = registry::payload("baseline-acceptance", [BaselineSamples.type], acceptance_profile);
     base <~ {entities: array::map(base.entities, fn(entity) {
         entity <~ {group_identity: Some({
+            identity: String.type,
             fields: array::map(array::filter(entity.fields, fn(f) {f.name == "id"}), fn(f) {f.index}),
             attributes: array::map(array::filter(entity.fields, fn(f) {f.name == "threshold"}), fn(f) {f.index})
         }.ty!(edsl::GroupIdentity))}

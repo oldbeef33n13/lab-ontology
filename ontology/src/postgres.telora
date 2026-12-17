@@ -84,7 +84,7 @@ pub def scalar_sql: Fn(qb::ScalarFunction, Array(String)) -> String = fn(functio
                 qb::UtcBucketUnit::Month => "month",
                 qb::UtcBucketUnit::Week => "week",
                 qb::UtcBucketUnit::Day => "day",
-                _ => fail!("unsupported calendar bucket unit")
+                qb::UtcBucketUnit::Hour => "hour"
             };
             `date_trunc('\{name}', CAST(\{parts[0]} AS timestamptz), \{parts[1]})`
         },
@@ -187,7 +187,7 @@ def render_exprs: Fn(Array(qb::Expr), RenderCtx) -> Emitted = fn(exprs, ctx) {
 };
 
 def render_source: Fn(qb::Source, RenderCtx) -> Emitted = fn(source, ctx) {
-    let table = quoted(source.table);
+    let table = qb::source_table(source, quoted);
     let alias = quoted(source.alias);
     match source.scope {
         None => {sql: `\{table} AS \{alias}`, ctx},

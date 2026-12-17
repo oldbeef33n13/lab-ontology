@@ -349,7 +349,7 @@ def lower_guard: Fn(Guard) -> edsl::PreparedRelationGuard = fn(value) {
         Guard::Any(values) => edsl::PreparedRelationGuard::Any(array::map(values, lower_guard))
     }
 };
-def guard: Fn(Option(Guard)) -> Option(edsl::PreparedRelationGuard) = fn(value) {
+pub def guard: Fn(Option(Guard)) -> Option(edsl::PreparedRelationGuard) = fn(value) {
     match value {
         None => None,
         Some(value) => Some(lower_guard(value))

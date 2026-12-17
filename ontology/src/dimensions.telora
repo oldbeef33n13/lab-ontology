@@ -3,12 +3,12 @@ use std::prelude as prelude;
 use std::type_property as property;
 use crate::property_contract as contract;
 
-type Dimension = struct {name: String, keys: Array(String), description: String};
+type Dimension = struct {name: String, keys: Array(String), temporal: Bool, description: String};
 @prelude::property(PropertyTarget::Type)
 type Dimensions = struct {entries: Array(Dimension)};
 
-pub def dimension: Fn(String, Array(String), String) -> Fn(Type, Option(Dimensions)) -> Dimensions =
-    fn(name, keys, description) {
+def declare: Fn(String, Array(String), String, Bool) -> Fn(Type, Option(Dimensions)) -> Dimensions =
+    fn(name, keys, description, temporal) {
         contract::publish_name(name);
         array::map(keys, contract::publish_name);
         fn(ctx, previous) {
@@ -20,7 +20,7 @@ pub def dimension: Fn(String, Array(String), String) -> Fn(Type, Option(Dimensio
             } else if array::any(entries, fn(entry) { entry.name == name }) {
                 fail!("duplicate dimension name", ctx, name)
             } else {
-                {entries: array::push(entries, {name, keys, description}.ty!(Dimension))}
+                {entries: array::push(entries, {name, keys, description, temporal}.ty!(Dimension))}
             }
         }
     };
@@ -31,3 +31,9 @@ pub def declared: Fn(Type) -> Array(Dimension) = fn(row) {
         None => []
     }
 };
+
+pub def dimension: Fn(String, Array(String), String) -> Fn(Type, Option(Dimensions)) -> Dimensions =
+    fn(name, keys, description) { declare(name, keys, description, False) };
+
+pub def time_dimension: Fn(String, String, String) -> Fn(Type, Option(Dimensions)) -> Dimensions =
+    fn(name, key, description) { declare(name, [key], description, True) };

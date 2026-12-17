@@ -22,12 +22,12 @@ use ontology::scalars as s;
 use ontology::samples as samples;
 use ontology::relations as r;
 use ontology::ontology as edsl;
-use ontology::query as qb;
 @domain::entity_by("PonPort")
 type PonPortById = struct(String);
 @domain::bind(PonPortById.type, "res_id")
 @r::sources("pon_port_kpi_of_device", ["source_EntPonElementAssociationPonDevicePonPortKPI"])
 @domain::dataset("pon_port_kpi", "PonDevicePonPortKPI", ["res_id", "tenant_id", "ts"])
+@domain::time_dimension("sample_time", "pon_port_kpi_ts", "采样时间")
 @domain::metric("ts")
 @domain::relations(relations)
 @edsl::relation_description(
@@ -48,9 +48,6 @@ type PonDevicePonPortKPI = struct {
     @edsl::field_role(edsl::FieldRole::Appellation)
     port_name: String,
     @g::filterable("pon_port_kpi_ts")
-    @g::utc_bucket_view("pon_port_kpi_utc_hour", qb::UtcBucketUnit::Hour)
-    @g::utc_bucket_view("pon_port_kpi_utc_day", qb::UtcBucketUnit::Day)
-    @g::utc_bucket_view("pon_port_kpi_utc_month", qb::UtcBucketUnit::Month)
     @edsl::field_role(edsl::FieldRole::Classification)
     ts: s::DateTimeUtc,
     @m::column("ifInBandRate")

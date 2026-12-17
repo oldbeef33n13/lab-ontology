@@ -20,6 +20,10 @@ pub def covers: Fn(Array(Attribute), Array(Attribute)) -> Bool = fn(available, r
     array::all(required, fn(attribute) { array::any(available, fn(other) { attribute == other }) })
 };
 
+pub def same_set: Fn(Array(Attribute), Array(Attribute)) -> Bool = fn(left, right) {
+    covers(left, right) && covers(right, left)
+};
+
 pub def closure: Fn(Array(Dependency), Array(Attribute)) -> Array(Attribute) = fn(dependencies, seed) {
     let grown = array::fold(dependencies, seed, fn(known, edge) {
         if covers(known, edge.determinants) {

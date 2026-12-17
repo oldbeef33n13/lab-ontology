@@ -157,30 +157,46 @@ fn(op, logical, storage, published_types, subject) {
 };
 
 type Phase = enum { Source, Row, Predicate, Group };
-def check_expression: for(Plan) Fn(
+def instant: for(Plan) Fn(CheckedExpression(Plan)) -> Bool = fn(item) {
+    item.storage == intent::ResultType::EpochMillis || item.storage == intent::ResultType::DateTimeUtc ||
+        item.logical == "DateTimeTz"
+};
+
+def is_literal_false: Fn(Value) -> Bool = fn(value) {
+    if wire_kind(value) != "parameter" {
+        False
+    } else {
+        let parameter = read_parameter(value);
+        parameter.input_type == intent::ResultType::Bool && !parameter.nullable &&
+            parameter.literal_false == Some(True)
+    }
+};
+
+def check_operand: for(Plan) Fn(
     Phase,
     Value,
     Bool,
     Array(typed::TypeRef),
     Fn(Value) -> CheckedExpression(Plan),
-    Fn(ExpressionOperator, Array(CheckedExpression(Plan)), Value, Bool) -> Plan
+    Fn(ExpressionOperator, Array(CheckedExpression(Plan)), Value) -> Plan
 ) -> CheckedExpression(Plan) = fn(phase, value, null_as_false, published_types, atom, lower) {
     match operator_expression(value) {
         None => atom(value),
         Some(expression) => {
             let operator = expression.operator;
-            # Only AND and OR preserve the equivalence of NULL and FALSE in a filter.
+            # AND, OR, and a literal False fallback preserve the same set of matching rows.
             let positive = null_as_false &&
-                (operator == ExpressionOperator::And || operator == ExpressionOperator::Or);
+                (operator == ExpressionOperator::And || operator == ExpressionOperator::Or ||
+                    (operator == ExpressionOperator::Default && is_literal_false(expression.operands[1])));
             let operands = array::map(expression.operands, fn(child) {
-                check_expression(phase, child, positive, published_types, atom, lower)
+                check_operand(phase, child, positive, published_types, atom, lower)
             });
             let nullable = array::any(operands, fn(operand) { operand.nullable });
             match operator {
                 ExpressionOperator::Compare(op) => {
                     let left = operands[0];
                     check_ordered_comparison(op, left.logical, left.storage, published_types, value);
-                    boolean_expression(lower(operator, operands, value, null_as_false), nullable)
+                    boolean_expression(lower(operator, operands, value), nullable)
                 },
                 ExpressionOperator::Conditional => {
                     if operands[0].logical != "Bool" || operands[0].nullable {
@@ -191,40 +207,45 @@ def check_expression: for(Plan) Fn(
                     if yes.logical != no.logical || yes.storage != no.storage || yes.encoding != no.encoding {
                         fail!(`case_when branches require the same business type and encoding, got \{yes.logical} and \{no.logical}`, expression.operands[2])
                     } else { () };
-                    yes <~ {plan: lower(operator, operands, value, null_as_false), nullable: yes.nullable || no.nullable}
+                    yes <~ {plan: lower(operator, operands, value), nullable: yes.nullable || no.nullable}
                 },
                 ExpressionOperator::Arithmetic(op) => {
                     let left = operands[0];
                     let right = operands[1];
-                    let metric = op == "ratio" || op == "growth_rate" || op == "difference";
-                    if phase == Phase::Row && nullable && !metric {
-                        fail!("row arithmetic requires nonnullable operands", if left.nullable { expression.operands[0] } else { expression.operands[1] })
-                    } else { () };
-                    let policy = match op {
-                        "ratio" => quantity::Calculation::Ratio,
-                        "growth_rate" => quantity::Calculation::GrowthRate,
-                        "difference" => quantity::Calculation::Difference,
-                        "+" => quantity::Calculation::Add,
-                        "-" => quantity::Calculation::Subtract,
-                        _ => quantity::Calculation::Multiply
-                    };
-                    if !capabilities::permits(capabilities::infer(left.logical, left.storage, published_types), policy) {
-                        fail!(`\{left.logical} does not support \{op} in arithmetic`, expression.operands[0])
-                    } else { () };
-                    let primitives = primitive_number(left.logical, left.storage) && primitive_number(right.logical, right.storage);
-                    if !primitives && (left.logical != right.logical || left.storage != right.storage || left.encoding != right.encoding) {
-                        fail!("arithmetic requires the same business type and storage", expression.operands[1])
-                    } else { () };
-                    let result = if primitives && right.storage == intent::ResultType::Float { right } else { left };
-                    let plan = lower(operator, operands, value, null_as_false);
-                    if op == "ratio" || op == "growth_rate" {
-                        {plan, nullable: True, storage: intent::ResultType::Float, encoding: None,
-                            logical: typed::type_ref(quantity::Ratio.type, intent::ResultType::Float).logical}
-                    } else { result <~ {plan, nullable} }
+                    if op == "-" && instant(left) && instant(right) {
+                        {plan:lower(operator, operands, value), nullable, logical:"Int",
+                            storage:intent::ResultType::Int, encoding:None}
+                    } else {
+                        let metric = op == "ratio" || op == "growth_rate" || op == "difference";
+                        if phase == Phase::Row && nullable && !metric {
+                            fail!("row arithmetic requires nonnullable operands", if left.nullable { expression.operands[0] } else { expression.operands[1] })
+                        } else { () };
+                        let policy = match op {
+                            "ratio" => quantity::Calculation::Ratio,
+                            "growth_rate" => quantity::Calculation::GrowthRate,
+                            "difference" => quantity::Calculation::Difference,
+                            "+" => quantity::Calculation::Add,
+                            "-" => quantity::Calculation::Subtract,
+                            _ => quantity::Calculation::Multiply
+                        };
+                        if !capabilities::permits(capabilities::infer(left.logical, left.storage, published_types), policy) {
+                            fail!(`\{left.logical} does not support \{op} in arithmetic`, expression.operands[0])
+                        } else { () };
+                        let primitives = primitive_number(left.logical, left.storage) && primitive_number(right.logical, right.storage);
+                        if !primitives && (left.logical != right.logical || left.storage != right.storage || left.encoding != right.encoding) {
+                            fail!("arithmetic requires the same business type and storage", expression.operands[1])
+                        } else { () };
+                        let result = if primitives && right.storage == intent::ResultType::Float { right } else { left };
+                        let plan = lower(operator, operands, value);
+                        if op == "ratio" || op == "growth_rate" {
+                            {plan, nullable: True, storage: intent::ResultType::Float, encoding: None,
+                                logical: typed::type_ref(quantity::Ratio.type, intent::ResultType::Float).logical}
+                        } else { result <~ {plan, nullable} }
+                    }
                 },
                 ExpressionOperator::NullTest(_) => {
                     if !operands[0].nullable { fail!("null test requires Option(T)", expression.operands[0]) } else { () };
-                    boolean_expression(lower(operator, operands, value, null_as_false), False)
+                    boolean_expression(lower(operator, operands, value), False)
                 },
                 _ => if operator == ExpressionOperator::Default || operator == ExpressionOperator::Alternative {
                     let left = operands[0];
@@ -237,18 +258,31 @@ def check_expression: for(Plan) Fn(
                         fail!(if optional { "or fallback requires a nullable value of the same business type and encoding" }
                             else { "unwrap_or fallback requires a nonnullable value of the same business type and encoding" }, expression.operands[1])
                     } else { () };
-                    left <~ {plan: lower(operator, operands, value, null_as_false), nullable: optional}
+                    # Only the SQL plan may retain UNKNOWN. The checked expression still returns Bool.
+                    let plan = if positive { left.plan } else { lower(operator, operands, value) };
+                    left <~ {plan, nullable: optional}
                 } else {
                     array::fold(array::enumerate(operands), (), fn(state, entry) {
                         if entry.1.logical != "Bool" || entry.1.storage != intent::ResultType::Bool {
                             fail!("logical operator requires Bool or Option(Bool)", expression.operands[entry.0])
                         } else { () }
                     });
-                    boolean_expression(lower(operator, operands, value, null_as_false), nullable)
+                    boolean_expression(lower(operator, operands, value), nullable)
                 }
             }
         }
     }
+};
+
+def check_expression: for(Plan) Fn(
+    Phase,
+    Value,
+    Array(typed::TypeRef),
+    Fn(Value) -> CheckedExpression(Plan),
+    Fn(ExpressionOperator, Array(CheckedExpression(Plan)), Value) -> Plan
+) -> CheckedExpression(Plan) = fn(phase, value, published_types, atom, lower) {
+    let filter = phase == Phase::Source || phase == Phase::Predicate;
+    check_operand(phase, value, filter, published_types, atom, lower)
 };
 
 def check_filter: for(Plan) Fn(CheckedExpression(Plan), Value) -> Plan = fn(expression, subject) {
@@ -264,9 +298,35 @@ def check_filter: for(Plan) Fn(CheckedExpression(Plan), Value) -> Plan = fn(expr
 
 def coalesce_sql: Fn(String, String) -> String = fn(left, right) { `COALESCE(\{left}, \{right})` };
 
-def scalar_sql: Fn(typed::Dialect) -> Fn(ExpressionOperator, Array(CheckedExpression(String)), Value, Bool) -> String =
-fn(dialect) { fn(operator, operands, subject, null_as_false) {
+# Preserve milliseconds across representation changes, including negative epochs.
+pub def instant_millis: Fn(typed::Dialect, CheckedExpression(String), Value) -> String = fn(dialect, item, value) {
+    let t = item.plan;
+    if item.storage == intent::ResultType::EpochMillis || item.encoding == Some("epoch_millis") { t }
+    else if dialect == typed::Dialect::Uql && wire_kind(value) == "parameter" {
+        `:__dari_epoch_\{read_parameter(value).index}`
+    } else {
+        let text = if item.logical != "DateTimeTz" { t } else { match dialect {
+            typed::Dialect::Sqlite => `substr(\{t}, 1, instr(\{t}, '[') - 1)`,
+            _ => `split_part(\{t}, '[', 1)`
+        }};
+        match dialect {
+            typed::Dialect::Sqlite => `CAST(round((julianday(\{text}) - 2440587.5) * 86400000) AS INTEGER)`,
+            typed::Dialect::Postgres => `CAST(EXTRACT(EPOCH FROM CAST(\{text} AS timestamptz)) * 1000 AS BIGINT)`,
+            typed::Dialect::Uql => `CAST(ROUND(UNIX_TIMESTAMP(\{text}) * 1000) AS BIGINT)`
+        }
+    }
+};
+
+def scalar_sql: Fn(typed::Dialect, Array(typed::Dataset)) -> Fn(ExpressionOperator, Array(CheckedExpression(String)), Value) -> String =
+fn(dialect, catalog) { fn(operator, operands, subject) {
     let left = operands[0];
+    let instants = array::length(operands) == 2 && instant(left) && instant(operands[1]);
+    let instant_pair = fn(symbol: String) {
+        let binary = codec::decode@[Binary](subject).unwrap!();
+        let a = instant_millis(dialect, left, binary.left);
+        let b = instant_millis(dialect, operands[1], binary.right);
+        `(\{a} \{symbol} \{b})`
+    };
     match operator {
         ExpressionOperator::Not => `(NOT \{left.plan})`,
         ExpressionOperator::And => `(\{left.plan} AND \{operands[1].plan})`,
@@ -278,7 +338,7 @@ fn(dialect) { fn(operator, operands, subject, null_as_false) {
             else { `(\{left.plan} IS NULL)` },
         ExpressionOperator::Arithmetic(op) => {
             let right = operands[1].plan;
-            if op == "ratio" || op == "growth_rate" {
+            if instants && op == "-" { instant_pair("-") } else if op == "ratio" || op == "growth_rate" {
                 let target = match dialect {
                     typed::Dialect::Sqlite => "REAL",
                     typed::Dialect::Postgres => "DOUBLE PRECISION",
@@ -296,25 +356,12 @@ fn(dialect) { fn(operator, operands, subject, null_as_false) {
         ExpressionOperator::Compare(op) => {
             let right = operands[1];
             let primitives = primitive_number(left.logical, left.storage) && primitive_number(right.logical, right.storage);
-            let compatible = typed::comparable_logical(op, left.logical, right.logical) && left.storage == right.storage;
-            let epoch_pair = dialect == typed::Dialect::Uql && left.storage == intent::ResultType::DateTimeUtc &&
-                ((left.encoding == Some("epoch_millis") && right.encoding == None) ||
-                 (right.encoding == Some("epoch_millis") && left.encoding == None));
-            if !primitives && (!compatible || (left.encoding != right.encoding && !epoch_pair)) {
-                fail!(`projected comparison requires matching business types and encodings, got \{left.logical} (\{json::stringify(codec::encode(left.encoding))}) and \{right.logical} (\{json::stringify(codec::encode(right.encoding))}), dialect \{json::stringify(codec::encode(dialect))}`, subject)
-            } else { () };
-            let operand = fn(item: CheckedExpression(String), index: Int) {
-                if !epoch_pair || item.encoding != None { item.plan } else {
-                    let binary = codec::decode@[Binary](subject).unwrap!();
-                    let value = if index == 0 { binary.left } else { binary.right };
-                    if wire_kind(value) == "parameter" {
-                        let parameter = read_parameter(value);
-                        `:__dari_epoch_\{parameter.index}`
-                    } else { `CAST(ROUND(UNIX_TIMESTAMP(\{item.plan}) * 1000) AS BIGINT)` }
-                }
-            };
-            let sql_op = filter_sql_operator(op, subject);
-            `(\{operand(left, 0)} \{sql_op} \{operand(right, 1)})`
+            let compatible = typed::comparable_logical(catalog, op, left.logical, right.logical) && left.storage == right.storage;
+            let symbol = filter_sql_operator(op, subject);
+            if instants { instant_pair(symbol) }
+            else if !primitives && (!compatible || left.encoding != right.encoding) {
+                fail!(`projected comparison requires matching business types and encodings, got \{left.logical} and \{right.logical}`, subject)
+            } else { `(\{left.plan} \{symbol} \{right.plan})` }
         }
     }
 } };

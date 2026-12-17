@@ -447,6 +447,7 @@ def raw_dataset: Fn(t::Declaration, edsl::EntityEntry) -> Value = fn(d, dataset)
             ("member_aliases", codec::encode(member_aliases)),
             ("subjects", codec::encode(subjects_of(dataset.entity_type))),
             ("source", codec::encode(d.dataset.source)),
+            ("extension", codec::encode(property::get_type_prop(d.dataset.row, edsl::ExtensionFields.type))),
             ("grain", codec::encode(d.dataset.grain)),
             (
                 "group_identity",

@@ -20,11 +20,14 @@ type NetworkSlotByNativeId = struct(String);
 
 @domain::subject("NetworkSlot", "id")
 @domain::dimension("unified_health_status", ["unified_health_status"], "")
+@domain::dimension("admin_status_raw", ["admin_status_raw"], "原始编码")
+@v::computed_mapping(admin_status_domain, "admin_status", "admin_status")
 @domain::dimension("admin_status", ["admin_status"], "")
+@domain::dimension("slot_is_daughter_card", ["slot_is_daughter_card"], "插槽的单板与子卡标记")
 @domain::dimension("function_type", ["function_type"], "")
 @capability::inventory("part", "网络插槽")
 @domain::dataset("network_slot", "EnterpriseSlot", ["id"])
-@edsl::dataset_description("网络设备插槽", "网络设备插槽台账（含板卡、风扇、电源）。功能类型区分板卡、风扇和电源。仅凭插槽存在 CPU 采样无法判定为板卡。故障是健康异常的一种。未知和正常不计入异常。")
+@edsl::dataset_description("网络设备插槽", "网络设备插槽台账（含板卡、风扇、电源）。功能类型区分板卡、风扇插槽和电源插槽。单板与子卡标记独立于功能类型。仅凭插槽存在 CPU 采样无法判定为板卡。故障是健康异常的一种。未知和正常不计入异常。")
 @domain::relations(relations)
 type IEnterpriseSlot = struct {
     @m::column("productModel")
@@ -47,7 +50,7 @@ type IEnterpriseSlot = struct {
         "slot_is_daughter_card",
         [v::member(SlotCardKind::DaughterCard, [True]), v::member(SlotCardKind::MainBoard, [False])]
     )
-    @edsl::dimension_description("slot_is_daughter_card", "是否子卡", "区分槽位单板与子卡；空值表示未知，不归入子卡或槽位单板。")
+    @edsl::dimension_description("slot_is_daughter_card", "是否子卡", "区分槽位单板与子卡。MainBoard 表示非子卡标记，DaughterCard 表示子卡，空值表示未知。判断部件是否为板卡还需查看插槽功能类型。")
     is_daughter_card: Option(Bool),
     @m::column("productName")
     @g::search_field
@@ -78,8 +81,8 @@ type IEnterpriseSlot = struct {
     @g::filterable("unified_health_status")
     unified_status: Option(health::PowerAndSlotHealthStatus),
     @m::column("adminstatus")
-    @g::filterable("admin_status")
-    admin_status: Option(NetworkSlotAdminstatus),
+    @g::exact("admin_status_raw")
+    admin_status: Option(Int),
     @m::column("projectId")
     @g::filterable("project_id")
     raw_project_id: Option(domain::Reference(site::SiteById)),
@@ -88,49 +91,26 @@ def subject: r::Endpoint = domain::endpoint(IEnterpriseSlot.type, "id");
 def tenant: r::Endpoint = domain::endpoint(IEnterpriseSlot.type, "raw_tenant_id");
 def frame_reference: r::Endpoint = domain::endpoint(IEnterpriseSlot.type, "frame_native_id");
 
-@knowledge_policy::reverse_references(True)
-type NetworkSlotOperstatus = enum {
-    @ev::description("normal", "正常")
-    @ev::itag(3)
-    @ev::alias(11)
-    @ev::alias(13)
-    @ev::alias(15)
-    @ev::alias(16)
-    Normal,
-    @ev::description("faulty", "故障")
-    @ev::itag(2)
-    @ev::alias(5)
-    @ev::alias(12)
-    @ev::alias(17)
-    Faulty,
-    @ev::description("offline", "离线")
-    @ev::itag(4)
-    Offline,
-    @ev::description("unknow", "未知")
-    @ev::itag(1)
-    @ev::alias(-1)
-    Unknown,
-};
 
 @knowledge_policy::reverse_references(True)
 type NetworkSlotAdminstatus = enum {
     @ev::description("normal", "正常")
-    @ev::itag(4)
-    @ev::alias(11)
     Normal,
     @ev::description("faulty", "故障")
-    @ev::itag(2)
-    @ev::alias(3)
-    @ev::alias(12)
     Faulty,
     @ev::description("loopback", "回环")
-    @ev::itag(13)
     Loopback,
     @ev::description("unknow", "未知")
-    @ev::itag(1)
-    @ev::alias(-1)
     Unknown,
 };
+def admin_status_domain: v::Domain(NetworkSlotAdminstatus, Int) = v::mapping(
+    "admin_status", NetworkSlotAdminstatus.type, Int.type, [
+        v::member(NetworkSlotAdminstatus::Normal, [4, 11]),
+        v::member(NetworkSlotAdminstatus::Faulty, [2, 3, 12]),
+        v::member(NetworkSlotAdminstatus::Loopback, [13]),
+        v::member(NetworkSlotAdminstatus::Unknown, [1, -1])
+    ]
+);
 
 def relations: Array(r::Relation) = [
     r::relation(
@@ -177,7 +157,7 @@ pub use self::{relations};
 
 pub use self::{IEnterpriseSlot, NetworkSlotById, NetworkSlotByNativeId};
 
-pub use self::{NetworkSlotOperstatus, NetworkSlotAdminstatus, NetworkSlotFunctionType, SlotCardKind};
+pub use self::{NetworkSlotAdminstatus, NetworkSlotFunctionType, SlotCardKind};
 
 @domain::subject("NetworkSlot", "id")
 @domain::dataset("network_fan", "EnterpriseSlot", ["id"])

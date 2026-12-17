@@ -15,7 +15,6 @@ use ontology::scalars as s;
 use ontology::quantity as q;
 use ontology::samples as samples;
 use ontology::values as v;
-use ontology::query as qb;
 type ApMemoryUtilization = struct(q::Percent);
 def ap_memory_statistics: samples::Group(ApMemoryUtilization) = samples::group(
     "ap_memory_utilization", ApMemoryUtilization.type, samples::Statistic::Mean,
@@ -27,14 +26,12 @@ def ap_memory_statistics: samples::Group(ApMemoryUtilization) = samples::group(
     "NetworkAPKPI",
     ["raw_res_id", "raw_tenant_id", "raw_ts"]
 )
+@domain::time_dimension("sample_time", "ts", "采样时间")
 @domain::metric("raw_ts")
 @domain::relations(source_relations)
 type NetworkAPKPI = struct {
     @m::column("ts")
     @g::filterable("ts")
-    @g::utc_bucket_view("utc_hour", qb::UtcBucketUnit::Hour)
-    @g::utc_bucket_view("utc_day", qb::UtcBucketUnit::Day)
-    @g::utc_bucket_view("utc_month", qb::UtcBucketUnit::Month)
     raw_ts: s::DateTimeUtc,
     @m::column("resId")
     @g::filterable("res_id")

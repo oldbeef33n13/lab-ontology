@@ -1,10 +1,10 @@
+use ontology::values as v;
 use ontology::quantity as quantity;
 use ontology::semantic as domain;
 use ontology::enum_values as ev;
 use ontology::knowledge_policy as knowledge_policy;
 use super::inventory as i;
 use super::storage as storage;
-use super::fc_switch as fc;
 use ontology::model as m;
 use ontology::groups as g;
 use ontology::scalars as s;
@@ -17,9 +17,13 @@ type StoragePortById = struct(PortId);
 use ontology::quantity::{IntegerMegabitsPerSecond};
 @domain::subject("StoragePort", "raw_id")
 @domain::dimension("connect_status", ["connect_status"], "")
+@domain::dimension("health_status_raw", ["health_status_raw"], "原始编码")
+@v::computed_mapping(health_status_domain, "health_status", "health_status")
 @domain::dimension("health_status", ["health_status"], "")
 @domain::dimension("logic_type", ["logic_type"], "")
 @domain::dimension("port_type", ["port_type"], "")
+@domain::dimension("running_status_raw", ["running_status_raw"], "原始编码")
+@v::computed_mapping(running_status_domain, "running_status", "running_status")
 @domain::dimension("running_status", ["running_status"], "")
 @domain::dataset("source_SYS_StoragePort", "SYS_StoragePort", ["raw_id"])
 @domain::relations(relations)
@@ -65,7 +69,6 @@ type SysStoragePort = struct {
             {name: "storage_owner", identity: storage::StorageById.type}.ty!(
                 domain::ReferenceTarget
             ),
-            {name: "fc_owner", identity: fc::FcSwitchById.type}.ty!(domain::ReferenceTarget)
         ]
     )
     raw_parent_res_id: domain::Reference(String),
@@ -111,11 +114,11 @@ type SysStoragePort = struct {
     @g::filterable("port_type")
     port_type: Option(StorageStoragePortType),
     @m::column("healthStatus")
-    @g::filterable("health_status")
-    health_status: Option(StorageStoragePortHealthStatus),
+    @g::exact("health_status_raw")
+    health_status: Option(String),
     @m::column("runningStatus")
-    @g::filterable("running_status")
-    running_status: Option(StorageStoragePortRunningStatus),
+    @g::exact("running_status_raw")
+    running_status: Option(String),
     @m::column("connectStatus")
     @g::filterable("connect_status")
     connect_status: Option(StorageStoragePortConnectStatus),
@@ -127,7 +130,6 @@ type SysStoragePort = struct {
 def subject: r::Endpoint = domain::endpoint(SysStoragePort.type, "raw_id");
 def tenant: r::Endpoint = domain::endpoint(SysStoragePort.type, "raw_tenant_id");
 def parent: r::Endpoint = domain::endpoint(SysStoragePort.type, "storage_owner");
-def fc_parent: r::Endpoint = domain::endpoint(SysStoragePort.type, "fc_owner");
 
 @knowledge_policy::reverse_references(True)
 type StorageStoragePortLogicType = enum {
@@ -194,86 +196,92 @@ type StorageStoragePortType = enum {
 @knowledge_policy::reverse_references(True)
 type StorageStoragePortHealthStatus = enum {
     @ev::description("unknown", "未知")
-    @ev::rename("0")
     Unknown,
 
     @ev::description("normal", "正常")
-    @ev::rename("1")
     Normal,
 
     @ev::description("failure", "故障")
-    @ev::rename("2")
-    @ev::alias("down")
     Failure,
 
     @ev::description("About to fail", "即将故障")
-    @ev::rename("3")
     AboutToFail,
 
     @ev::description("There is an error code", "有误码")
-    @ev::rename("7")
     ThereIsAnErrorCode,
 
     @ev::description("connected", "已连接")
-    @ev::rename("10")
     Connected,
 
     @ev::description("not connected", "未连接")
-    @ev::rename("11")
     NotConnected,
 
     @ev::description("non-consistent", "不一致")
-    @ev::rename("9")
     NonConsistent,
 
     @ev::description("health", "健康")
-    @ev::rename("up")
     Health,
 };
+def health_status_domain: v::Domain(StorageStoragePortHealthStatus, String) = v::mapping(
+    "health_status", StorageStoragePortHealthStatus.type, String.type, [
+        v::member(StorageStoragePortHealthStatus::Unknown, ["0"]),
+        v::member(StorageStoragePortHealthStatus::Normal, ["1"]),
+        v::member(StorageStoragePortHealthStatus::Failure, ["2", "down"]),
+        v::member(StorageStoragePortHealthStatus::AboutToFail, ["3"]),
+        v::member(StorageStoragePortHealthStatus::ThereIsAnErrorCode, ["7"]),
+        v::member(StorageStoragePortHealthStatus::Connected, ["10"]),
+        v::member(StorageStoragePortHealthStatus::NotConnected, ["11"]),
+        v::member(StorageStoragePortHealthStatus::NonConsistent, ["9"]),
+        v::member(StorageStoragePortHealthStatus::Health, ["up"])
+    ]
+);
 
 @knowledge_policy::reverse_references(True)
 type StorageStoragePortRunningStatus = enum {
     @ev::description("unknown", "未知")
-    @ev::rename("0")
     Unknown,
 
     @ev::description("normal", "正常")
-    @ev::rename("1")
     Normal,
 
     @ev::description("running", "运行")
-    @ev::rename("2")
     Running,
 
     @ev::description("Disconnected", "未连接")
-    @ev::rename("3")
-    @ev::alias("11")
     Disconnected,
 
     @ev::description("Bypassed", "不再使用")
-    @ev::rename("4")
     Bypassed,
 
     @ev::description("Diagnostics", "诊断口")
-    @ev::rename("5")
     Diagnostics,
 
     @ev::description("connected", "已连接")
-    @ev::rename("10")
     Connected,
 
     @ev::description("To be restored", "待恢复")
-    @ev::rename("33")
     ToBeRestored,
 
     @ev::description("health", "健康")
-    @ev::rename("up")
     Health,
 
     @ev::description("faulty", "故障")
-    @ev::rename("down")
     Faulty,
 };
+def running_status_domain: v::Domain(StorageStoragePortRunningStatus, String) = v::mapping(
+    "running_status", StorageStoragePortRunningStatus.type, String.type, [
+        v::member(StorageStoragePortRunningStatus::Unknown, ["0"]),
+        v::member(StorageStoragePortRunningStatus::Normal, ["1"]),
+        v::member(StorageStoragePortRunningStatus::Running, ["2"]),
+        v::member(StorageStoragePortRunningStatus::Disconnected, ["3", "11"]),
+        v::member(StorageStoragePortRunningStatus::Bypassed, ["4"]),
+        v::member(StorageStoragePortRunningStatus::Diagnostics, ["5"]),
+        v::member(StorageStoragePortRunningStatus::Connected, ["10"]),
+        v::member(StorageStoragePortRunningStatus::ToBeRestored, ["33"]),
+        v::member(StorageStoragePortRunningStatus::Health, ["up"]),
+        v::member(StorageStoragePortRunningStatus::Faulty, ["down"])
+    ]
+);
 
 @knowledge_policy::reverse_references(True)
 type StorageStoragePortConnectStatus = enum {
@@ -298,12 +306,6 @@ def relations: Array(r::Relation) = [
         tenant,
         i::tenant_subject,
         {from: edsl::Cardinality::Many0, to: edsl::Cardinality::Optional}
-    ),
-    r::relation(
-        "source_FCSwitchDevice_SYS_StoragePort",
-        fc::subject,
-        fc_parent,
-        {from: edsl::Cardinality::Optional, to: edsl::Cardinality::Many0}
     ),
 ];
 pub use self::{relations};

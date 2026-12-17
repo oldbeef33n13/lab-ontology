@@ -163,10 +163,33 @@ type Having = struct {
     threshold: Expr,
 };
 
+pub type Extension = struct {
+    table: String,
+    keys: Array(String),
+    columns: Array(String)
+};
+
 type Source = struct {
+    extension: Option(Extension),
     alias: String,
     table: String,
     scope: Option(Expr),
+};
+
+# A total keyed extension contributes only its declared columns. Keep the
+# outer alias and scope intact for filters, joins and correlated subqueries.
+pub def source_table: Fn(Source, Fn(String) -> String) -> String = fn(source, quote) {
+    let table = quote(source.table);
+    match source.extension {
+        None => table,
+        Some(ext) => {
+            let columns = string::join(array::map(ext.columns, fn(column) { `detail.\{quote(column)}` }), ", ");
+            let condition = string::join(array::map(ext.keys, fn(key) {
+                `base.\{quote(key)} = detail.\{quote(key)}`
+            }), " AND ");
+            `(SELECT base.*, \{columns} FROM \{table} AS base INNER JOIN \{quote(ext.table)} AS detail ON \{condition})`
+        }
+    }
 };
 
 type BuildCtx = struct {
@@ -231,7 +254,7 @@ def source_with_hint: Fn(BuildCtx, String, String) -> (BuildCtx, Source) = fn(ct
     } else {
         let alias = available_source_alias(ctx.source_aliases, hint, 1);
         let next: BuildCtx = {...ctx, source_aliases: array::push(ctx.source_aliases, alias)};
-        (next, {alias, table, scope: None})
+        (next, {alias, table, extension: None, scope: None})
     }
 };
 
@@ -336,6 +359,7 @@ type PeerCorr = struct {
 
 type Exists = struct {
     source: Source,
+    predicate_source: Option(Source),
     pairs: Array(ColumnEq),
     alternatives: Option(Array(Array(ColumnEq))),
     filter: Option(Expr),
@@ -1196,7 +1220,7 @@ def scalar_arity_ok: Fn(ScalarFunction, Array(Expr)) -> Bool = fn(function, args
         ScalarFunction::Length => len == 1,
         ScalarFunction::UtcDaysAgo => len == 2,
         ScalarFunction::EpochMillisToUtc => len == 1,
-        ScalarFunction::ZonedTimeBucket(unit) => len == 2 && unit != UtcBucketUnit::Hour,
+        ScalarFunction::ZonedTimeBucket(_) => len == 2,
         ScalarFunction::UtcTimeBucket(spec) => len == 1 && !(
             spec.encoding == UtcBucketEncoding::Date && spec.unit == UtcBucketUnit::Hour || spec.encoding != UtcBucketEncoding::DateTimeUtc && (
                 spec.unit == UtcBucketUnit::Year || spec.unit == UtcBucketUnit::Quarter || spec.unit == UtcBucketUnit::Week
@@ -1489,7 +1513,7 @@ def latest_stage: Fn(Plan) -> LatestStage = fn(plan) {
         };
         names[found.0]
     };
-    let source: Source = {table: "__latest_stage", alias: "__latest_stage", scope: None};
+    let source: Source = {table: "__latest_stage", alias: "__latest_stage", extension: None, scope: None};
     let mapped: Fn(Expr) -> Expr = fn(expr) {
         column(source, name_of(expr))
     };
@@ -4495,6 +4519,7 @@ def exists: Fn(Source, Array(ColumnEq), Option(Expr)) -> Exists = fn(ex_source, 
     let empty_having: Array(Having) = [];
     let item: Exists = {
         source: ex_source,
+        predicate_source: None,
         pairs: pairs,
         alternatives: None,
         filter: inner_filter,
@@ -4518,6 +4543,7 @@ def exists_grouped: Fn(Source, Array(ColumnEq), Option(Expr), Array(Expr), Array
 ) {
     let item: Exists = {
         source: ex_source,
+        predicate_source: None,
         pairs: pairs,
         alternatives: None,
         filter: inner_filter,
@@ -4542,6 +4568,7 @@ def exists_union: Fn(Source, Array(Array(ColumnEq)), Option(Expr)) -> Exists = f
     let empty_having: Array(Having) = [];
     let item: Exists = {
         source: ex_source,
+        predicate_source: None,
         pairs: empty_pairs,
         alternatives: Some(alternatives),
         filter: inner_filter,
@@ -4642,6 +4669,7 @@ def exists_peer: Fn(PeerCorr) -> Exists = fn(corr) {
     let empty_having: Array(Having) = [];
     let item: Exists = {
         source: corr.origin,
+        predicate_source: None,
         pairs: empty_pairs,
         alternatives: None,
         filter: None,
@@ -4657,20 +4685,7 @@ def exists_peer: Fn(PeerCorr) -> Exists = fn(corr) {
 };
 
 def exists_not: Fn(Exists) -> Exists = fn(ex) {
-    let item: Exists = {
-        source: ex.source,
-        pairs: ex.pairs,
-        alternatives: ex.alternatives,
-        filter: ex.filter,
-        grouping: ex.grouping,
-        having: ex.having,
-        peer: ex.peer,
-        negated: True,
-        any_group: None,
-        link: ex.link,
-        path: ex.path,
-    };
-    item
+    ex <~ {negated: True, any_group: None}
 };
 
 def exists_two_hop: Fn(Source, Array(ColumnEq), Source, Array(ColumnEq), Option(Expr)) -> Exists = fn(
@@ -4691,6 +4706,7 @@ def exists_two_hop: Fn(Source, Array(ColumnEq), Source, Array(ColumnEq), Option(
     };
     let item: Exists = {
         source: hop_source,
+        predicate_source: None,
         pairs: hop_pairs,
         alternatives: None,
         filter: None,

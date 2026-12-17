@@ -13,7 +13,6 @@ use ontology::groups as g;
 use ontology::values as v;
 use ontology::scalars as s;
 use ontology::samples as samples;
-use ontology::query as qb;
 use ontology::quantity::{EffectiveCount};
 # 比例尺度暂按百分比，待生产确认
 def online_statistics: samples::Group(Percent) = samples::group(
@@ -37,13 +36,11 @@ def online_statistics: samples::Group(Percent) = samples::group(
         {from: edsl::Cardinality::Optional, to: edsl::Cardinality::Many0}
     )
 ])
+@domain::time_dimension("sample_time", "ts", "采样时间")
 @domain::metric("raw_ts")
 type NetworkDeviceOnlineKPI = struct {
     @m::column("ts")
     @g::filterable("ts")
-    @g::utc_bucket_view("utc_hour", qb::UtcBucketUnit::Hour)
-    @g::utc_bucket_view("utc_day", qb::UtcBucketUnit::Day)
-    @g::utc_bucket_view("utc_month", qb::UtcBucketUnit::Month)
     raw_ts: s::DateTimeUtc,
     @m::column("resId")
     @g::filterable("res_id")

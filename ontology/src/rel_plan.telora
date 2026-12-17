@@ -95,6 +95,7 @@ pub def project: Fn(String, String, String) -> String = fn(input, fields, alias)
 
 pub def ranked_input: Fn(String) -> String = fn(scope) { `SELECT * FROM \{input_name(scope, 0)}` };
 
-pub def lookup: Fn(String, String, String) -> String = fn(tag, peer, identity) {
-    `WHEN '\{tag}' THEN (SELECT peer.label FROM \{peer} AS peer WHERE peer.identity = ranked.\{identity})`
+pub def lookup_target: Fn(String, String, String) -> String = fn(tag, peer, domain) {
+    let literal = string::replace(tag, "'", "''");
+    `SELECT *, '\{literal}' AS \{domain} FROM \{peer}`
 };

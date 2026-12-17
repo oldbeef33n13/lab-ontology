@@ -54,7 +54,7 @@ const expectedDatasets = [
   ['pon_olt_role', 'PonDevice::OLT', 'EntPonElement', 'PonElementById', true],
   ['pon_onu_role', 'PonDevice::ONU', 'EntPonElement', 'PonElementById', true],
   ['server_device', 'ServerDevice::SOURCE', 'PhysicalServerView', 'ServerById', true],
-  ['fc_switch_device', 'FcSwitch::SOURCE', 'FCSwitchDevice', 'FcSwitchById', true],
+  ['fc_switch_device', 'StorageDevice::FC_SWITCH', 'FCSwitchDevice', 'StorageById', true],
   ['storage_device', 'StorageDevice::SOURCE', 'HuaweiStorageDevice', 'StorageById', true],
   ['collaboration_device', 'CollaborationDevice::SOURCE', 'EntCollaborationElement', 'CollaborationById', false],
 ];
@@ -62,7 +62,7 @@ const expectedDatasets = [
 for (const [datasetId, , table, idType, hasManufacturer] of expectedDatasets) {
   const dsFact = facts.get(`datasets/${datasetId}`);
   assert.ok(dsFact, `Missing knowledge dataset ${datasetId}`);
-  assert.equal(dsFact.source, table);
+  assert.equal(dsFact.extension?.table ?? dsFact.source, table);
   assert.deepEqual(dsFact.grain, ['id']);
   assert.equal(dsFact.fields.id?.column, 'id');
   assert.ok(dsFact.fields.id?.type.endsWith(idType));
@@ -137,32 +137,27 @@ try {
 
     CREATE TABLE EntNetworkElementView (
       id TEXT, name TEXT, manufacturer TEXT, classification TEXT,
-      ipAddress TEXT, sn TEXT, productName TEXT, unifiedStatus TEXT,
+      ipAddress TEXT, mac TEXT, sn TEXT, productName TEXT, unifiedStatus TEXT,
       projectId TEXT, refParentSubnet TEXT
     );
     CREATE TABLE EntPonElement (
       id TEXT, name TEXT, manufacturer TEXT, classification TEXT,
-      ipAddress TEXT, sn TEXT, productName TEXT, unifiedStatus TEXT,
+      ipAddress TEXT, mac TEXT, sn TEXT, productName TEXT, unifiedStatus TEXT,
       projectId TEXT, refParentSubnet TEXT
     );
     CREATE TABLE PhysicalServerView (
       id TEXT, name TEXT, manufacturer TEXT, classification TEXT,
-      ipAddress TEXT, sn TEXT, productName TEXT, unifiedStatus TEXT,
+      ipAddress TEXT, mac TEXT, sn TEXT, productName TEXT, unifiedStatus TEXT,
       projectId TEXT, refParentSubnet TEXT
     );
-    CREATE TABLE FCSwitchDevice (
-      id TEXT, name TEXT, manufacturer TEXT, tenantId TEXT,
-      ipAddress TEXT, sn TEXT, productmodel TEXT, unifiedStatus TEXT,
-      projectId TEXT, parentResId TEXT
-    );
     CREATE TABLE HuaweiStorageDevice (
-      id TEXT, name TEXT, manufacturer TEXT, subClassName TEXT,
-      ipAddress TEXT, sn TEXT, productmodel TEXT, unifiedStatus TEXT,
+      id TEXT, name TEXT, manufacturer TEXT, tenantId TEXT,
+      ipAddress TEXT, mac TEXT, sn TEXT, productmodel TEXT, unifiedStatus TEXT,
       projectId TEXT, parentResId TEXT
     );
     CREATE TABLE EntCollaborationElement (
       id TEXT, name TEXT, classification TEXT, tenantId TEXT,
-      ipAddress TEXT, sn TEXT, productName TEXT, unifiedStatus TEXT
+      ipAddress TEXT, mac TEXT, sn TEXT, productName TEXT, unifiedStatus TEXT
     );
     CREATE TABLE EnterprisePhysicalLink (
       id TEXT, name TEXT, linkType INTEGER, direction TEXT, linkStatus INTEGER,
@@ -175,27 +170,30 @@ try {
 
   db.exec(`
     INSERT INTO EntNetworkElementView VALUES
-      ('dev-1', 'Net 1', 'A', 'ne.category.lsw', '10.0.0.1', 'SN-N1', 'S5735', '0', 'site-1', NULL),
-      ('dev-2', 'Net 2', 'A', 'ne.category.lsw', '10.0.0.2', 'SN-N2', 'S5735', '0', 'site-1', NULL),
-      ('dev-3', 'Net 3', 'B', 'ne.category.router', '10.0.0.3', 'SN-N3', 'NE40E', '0', 'site-1', NULL);
+      ('dev-1', 'Net 1', 'A', 'ne.category.lsw', '10.0.0.1', '00:11:22:33:00:01', 'SN-N1', 'S5735', '0', 'site-1', NULL),
+      ('dev-2', 'Net 2', 'A', 'ne.category.lsw', '10.0.0.2', '00:11:22:33:00:02', 'SN-N2', 'S5735', '0', 'site-1', NULL),
+      ('dev-3', 'Net 3', 'B', 'ne.category.router', '10.0.0.3', NULL, 'SN-N3', 'NE40E', '0', 'site-1', NULL);
     INSERT INTO EntPonElement VALUES
-      ('dev-1', 'OLT 1', 'A', 'ne.category.olt', '10.0.1.1', 'SN-P1', 'MA5800', '0', 'site-1', NULL),
-      ('dev-2', 'ONU 2', 'A', 'ne.category.pon.onu', '10.0.1.2', 'SN-P2', 'HG8245', '0', 'site-1', NULL),
-      ('dev-3', 'OLT 3', 'B', 'ne.category.olt', '10.0.1.3', 'SN-P3', 'MA5800', '0', 'site-1', NULL);
+      ('dev-1', 'OLT 1', 'A', 'ne.category.olt', '10.0.1.1', '00:11:22:33:01:01', 'SN-P1', 'MA5800', '0', 'site-1', NULL),
+      ('dev-2', 'ONU 2', 'A', 'ne.category.pon.onu', '10.0.1.2', '00:11:22:33:01:02', 'SN-P2', 'HG8245', '0', 'site-1', NULL),
+      ('dev-3', 'OLT 3', 'B', 'ne.category.olt', '10.0.1.3', NULL, 'SN-P3', 'MA5800', '0', 'site-1', NULL);
     INSERT INTO PhysicalServerView VALUES
-      ('dev-1', 'Srv 1', 'A', 'ne.category.server', '10.0.2.1', 'SN-S1', '2288H', '0', 'site-1', NULL),
-      ('dev-2', 'Srv 2', 'A', 'ne.category.server', '10.0.2.2', 'SN-S2', '2288H', '0', 'site-1', NULL),
-      ('dev-3', 'Srv 3', 'B', 'ne.category.server', '10.0.2.3', 'SN-S3', '2488H', '0', 'site-1', NULL);
-    INSERT INTO FCSwitchDevice VALUES
-      ('dev-1', 'FC 1', 'A', 'tenant-1', '10.0.3.1', 'SN-F1', 'SNS2624', '0', 'site-1', NULL),
-      ('dev-2', 'FC 2', 'A', 'tenant-1', '10.0.3.2', 'SN-F2', 'SNS2624', '0', 'site-1', NULL),
-      ('dev-3', 'FC 3', 'B', 'tenant-1', '10.0.3.3', 'SN-F3', 'SNS5192', '0', 'site-1', NULL);
+      ('dev-1', 'Srv 1', 'A', 'ne.category.server', '10.0.2.1', '00:11:22:33:02:01', 'SN-S1', '2288H', '0', 'site-1', NULL),
+      ('dev-2', 'Srv 2', 'A', 'ne.category.server', '10.0.2.2', '00:11:22:33:02:02', 'SN-S2', '2288H', '0', 'site-1', NULL),
+      ('dev-3', 'Srv 3', 'B', 'ne.category.server', '10.0.2.3', NULL, 'SN-S3', '2488H', '0', 'site-1', NULL);
     INSERT INTO HuaweiStorageDevice VALUES
-      ('dev-1', 'Sto 1', 'A', 'EnterpriseStorage', '10.0.4.1', 'SN-T1', 'Dorado5000', '0', 'site-1', NULL),
-      ('dev-2', 'Sto 2', 'A', 'EnterpriseStorage', '10.0.4.2', 'SN-T2', 'Dorado5000', '0', 'site-1', NULL),
-      ('dev-3', 'Sto 3', 'B', 'EnterpriseStorage', '10.0.4.3', 'SN-T3', 'Dorado8000', '0', 'site-1', NULL);
+      ('dev-1', 'FC 1', 'A', 'tenant-1', '10.0.3.1', '00:11:22:33:03:01', 'SN-F1', 'SNS2624', '0', 'site-1', NULL),
+      ('dev-2', 'FC 2', 'A', 'tenant-1', '10.0.3.2', '00:11:22:33:03:02', 'SN-F2', 'SNS2624', '0', 'site-1', NULL),
+      ('dev-3', 'FC 3', 'B', 'tenant-1', '10.0.3.3', NULL, 'SN-F3', 'SNS5192', '0', 'site-1', NULL);
+    INSERT INTO HuaweiStorageDevice VALUES
+      ('sto-1', 'Sto 1', 'A', 'EnterpriseStorage', '10.0.4.1', '00:11:22:33:04:01', 'SN-T1', 'Dorado5000', '0', 'site-1', NULL),
+      ('sto-2', 'Sto 2', 'A', 'EnterpriseStorage', '10.0.4.2', '00:11:22:33:04:02', 'SN-T2', 'Dorado5000', '0', 'site-1', NULL),
+      ('sto-3', 'Sto 3', 'B', 'EnterpriseStorage', '10.0.4.3', NULL, 'SN-T3', 'Dorado8000', '0', 'site-1', NULL);
+    ALTER TABLE HuaweiStorageDevice ADD COLUMN deviceType TEXT;
+    ALTER TABLE HuaweiStorageDevice ADD COLUMN subClassName TEXT;
+    UPDATE HuaweiStorageDevice SET deviceType='fcswitch',subClassName='FCSwitchDevice' WHERE id LIKE 'dev-%';
     INSERT INTO EntCollaborationElement VALUES
-      ('dev-1', 'Col 1', 'Collaboration', 'tenant-1', '10.0.5.1', 'SN-C1', 'IdeaHub', '0');
+      ('dev-1', 'Col 1', 'Collaboration', 'tenant-1', '10.0.5.1', '00:11:22:33:05:01', 'SN-C1', 'IdeaHub', '0');
     INSERT INTO EnterprisePhysicalLink VALUES
       ('link-a', 'Link A', 1, 'bidirectional', 0, 'dev-1', 'dev-other'),
       ('link-z', 'Link Z', 1, 'unidirectional', 0, 'dev-other', 'dev-1'),
@@ -241,15 +239,15 @@ try {
       attachedRel: 'PHYSICAL_LINK_ATTACHED_SERVER',
     },
     {
-      dataset: 'FcSwitch::SOURCE',
-      idType: 'FcSwitchById',
-      aRel: 'FC_SWITCH_AT_LINK_A_END',
+      dataset: 'StorageDevice::FC_SWITCH',
+      idType: 'StorageById',
+      aRel: 'STORAGE_DEVICE_AT_LINK_A_END',
       aFrom: 'd',
       aTo: 'l',
-      zRel: 'FC_SWITCH_AT_LINK_Z_END',
+      zRel: 'STORAGE_DEVICE_AT_LINK_Z_END',
       zFrom: 'd',
       zTo: 'l',
-      attachedRel: 'FC_SWITCH_ATTACHED_LINK',
+      attachedRel: 'STORAGE_DEVICE_ATTACHED_LINK',
     },
     {
       dataset: 'StorageDevice::SOURCE',
@@ -296,8 +294,8 @@ try {
     assert.deepEqual(
       mfgResult.rows,
       [
-        { maker: 'A', n: 2 },
-        { maker: 'B', n: 1 },
+        { maker: 'A', n: spec.dataset === 'StorageDevice::SOURCE' ? 4 : 2 },
+        { maker: 'B', n: spec.dataset === 'StorageDevice::SOURCE' ? 2 : 1 },
       ],
       `${spec.dataset}: manufacturer grouping`,
     );
@@ -381,6 +379,15 @@ try {
     /Cannot compare ic::CollaborationById and String/,
   );
 
+  const serialKeys = (value) => evaluate(`
+    let c = from(ic::CollaborationDevice::SOURCE);
+    let p = c |> project({serial: ${value}});
+    let r = p |> project({code: p.serial});
+    r |> order_by(asc(r.code)) |> truncate(20)
+  `).program.bindings.get('rows').result.keyColumns;
+  assert.deepEqual(serialKeys('deny_none(c.sn)'), ['code']);
+  assert.equal(serialKeys('c.sn'), undefined);
+
   const colAlarms = evaluate(`
     let a = from(ic::CurrentAlarm::SOURCE);
     let c = from(ic::CollaborationDevice::SOURCE);
@@ -390,34 +397,144 @@ try {
   `);
   assert.deepEqual(colAlarms.rows, [{ csn: 103 }]);
 
+  const colCounts = evaluate(`
+    let a = from(ic::CurrentAlarm::SOURCE);
+    let c = from(ic::CollaborationDevice::SOURCE);
+    let j = a |> connect(deny_none(ic::ALARM_MAIN_COLLABORATION_DEVICE), a, c);
+    let g = j |> group_by({id: c.id});
+    let r = g |> project({id: g.id, n: count()});
+    r |> order_by(asc(r.id)) |> truncate(20)
+  `);
+  assert.deepEqual(colCounts.rows, [{ id: 'dev-1', n: 1 }]);
+
+  db.exec(`
+    UPDATE EnterprisePhysicalLink SET linkStatus=2 WHERE id='link-a';
+    UPDATE EnterprisePhysicalLink SET linkStatus=3 WHERE id='link-z';
+    CREATE TABLE EnterpriseSlot (id TEXT, functionType TEXT, isDaughterCard INTEGER);
+    INSERT INTO EnterpriseSlot VALUES ('a','FAN',1),('b','PWR',0),('c','OTHER',0),('d','FAN',NULL),('e',NULL,1);
+  `);
+  const faults = evaluate(`
+    let l = from(ic::PhysicalLink::SOURCE);
+    let r = l |> filter(deny_none(l.physical_link_status == ic::PhysicalLinkStatus::Fault))
+              |> project({id: l.physical_link_id});
+    r |> order_by(asc(r.id)) |> truncate(20)
+  `);
+  assert.deepEqual(faults.rows, [{id:'link-a'}, {id:'link-z'}]);
+  db.exec(`
+    ALTER TABLE V_SITE ADD COLUMN SITE_TYPE TEXT;
+    INSERT INTO V_SITE VALUES ('s2','Campus','2'), ('s3','Cloud','1'), ('s4','Local','2048');
+  `);
+  for (const [source, key, expected] of [
+    ['PhysicalLink', 'physical_link_status_raw', [[2, 1], [3, 1], [0, 1]]],
+    ['PhysicalLink', 'physical_link_status', [['Fault', 2], ['Normal', 1]]],
+    ['Site', 'site_source', [['OcCloudCampus', 1], ['OcImasterCloud', 1], ['OpNeosight', 1], [null, 1]]],
+    ['Site', 'site_type', [['Online', 2], ['Offline', 1], [null, 1]]],
+  ]) {
+    const {rows} = evaluate(`
+      let s = from(ic::${source}::SOURCE);
+      let g = s |> group_by({k: allow_none(s.${key})});
+      let result = g |> project({k: g.k, n: count()});
+      ${key.endsWith('_raw') ? 'result |> order_by(asc(result.k)) |> truncate(20)' : 'result'}
+    `);
+    assert.equal(rows.length, expected.length, key);
+    assert.deepEqual(new Map(rows.map(row => [row.k?.tag ?? row.k, row.n])), new Map(expected), key);
+  }
+  for (const [key, expected] of [
+    ['function_type', new Map([['Fan',2], ['Pwr',1], ['Other',1], [null,1]])],
+    ['slot_is_daughter_card', new Map([['DaughterCard',2], ['MainBoard',2], [null,1]])],
+  ]) {
+    const slots = evaluate(`
+      let s = from(ic::NetworkSlot::SOURCE);
+      let g = s |> group_by({k: allow_none(s.${key})});
+      g |> project({k: g.k, n: count()})
+    `);
+    assert.deepEqual(new Map(slots.rows.map(row => [row.k?.tag ?? row.k, row.n])), expected);
+  }
+
   const fcAlarms = evaluate(`
     let a = from(ic::CurrentAlarm::SOURCE);
-    let f = from(ic::FcSwitch::SOURCE);
-    let j = a |> connect(deny_none(ic::ALARM_MAIN_FC_SWITCH), a, f);
+    let f = from(ic::StorageDevice::FC_SWITCH);
+    let j = a |> connect(deny_none(ic::ALARM_MAIN_STORAGE_DEVICE), a, f);
     let r = j |> project({csn: a.alarm_csn, id: f.id});
     r |> order_by(asc(r.csn)) |> truncate(20)
   `);
   assert.deepEqual(fcAlarms.rows, [{ csn: 101, id: 'dev-1' }]);
 
   const unionDevices = evaluate(`
-    let d = from_union!(ic::DeviceBase, ic::DeviceBase::ALL);
-    let p = d |> project({id: d.device_id, kind: d.resource_kind, name: d.name});
+    let d = from_union!(ic::AbstractDevice, ic::AbstractDevice::ALL);
+    let p = d |> project({id: d.device_id, kind: d.resource_kind, name: d.name, ip: d.ip, mac: d.mac});
     let r = p |> filter(p.id == ic::DeviceById("dev-1"));
     r |> order_by(asc(r.name), asc(r.id)) |> truncate(20)
   `);
-  assert.equal(unionDevices.rows.length, 6);
-  assert.ok(unionDevices.rows.some((row) => row.kind?.tag === 'FcSwitch' && row.id === 'dev-1'));
-  assert.ok(unionDevices.rows.some((row) => row.kind?.tag === 'Collaboration' && row.id === 'dev-1'));
+  assert.equal(unionDevices.rows.length, 5);
+  assert.deepEqual(
+    unionDevices.rows.map((row) => ({ kind: row.kind?.tag, name: row.name, ip: row.ip, mac: row.mac })),
+    [
+      { kind: 'Collaboration', name: 'Col 1', ip: '10.0.5.1', mac: '00:11:22:33:05:01' },
+      { kind: 'Storage', name: 'FC 1', ip: '10.0.3.1', mac: '00:11:22:33:03:01' },
+      { kind: 'NetworkDevice', name: 'Net 1', ip: '10.0.0.1', mac: '00:11:22:33:00:01' },
+      { kind: 'PonElement', name: 'OLT 1', ip: '10.0.1.1', mac: '00:11:22:33:01:01' },
+      { kind: 'Server', name: 'Srv 1', ip: '10.0.2.1', mac: '00:11:22:33:02:01' },
+    ],
+  );
+
+  const managedByName = evaluate(`
+    let d = from_union!(ic::AbstractDevice, ic::AbstractDevice::MANAGED);
+    let r = d |> filter(d.name == "Net 1") |> project({name: d.name, ip: d.ip, mac: d.mac});
+    r |> order_by(asc(r.name)) |> truncate(20)
+  `);
+  assert.deepEqual(managedByName.rows, [
+    { name: 'Net 1', ip: '10.0.0.1', mac: '00:11:22:33:00:01' },
+  ]);
+
+  const managedPonRoles = evaluate(`
+    let d = from_union!(ic::AbstractDevice, ic::AbstractDevice::MANAGED);
+    let r = d |> filter(d.resource_kind == ic::ResourceKind::PonElement)
+              |> project({name: d.name, class: d.resource_class, ip: d.ip, mac: d.mac});
+    r |> order_by(asc(r.name)) |> truncate(20)
+  `);
+  assert.deepEqual(
+    managedPonRoles.rows.map((row) => ({ name: row.name, class: row.class?.tag, ip: row.ip, mac: row.mac })),
+    [
+      { name: 'OLT 1', class: 'PonOlt', ip: '10.0.1.1', mac: '00:11:22:33:01:01' },
+      { name: 'OLT 3', class: 'PonOlt', ip: '10.0.1.3', mac: null },
+      { name: 'ONU 2', class: 'PonOnu', ip: '10.0.1.2', mac: '00:11:22:33:01:02' },
+    ],
+  );
+
+  const unionByMacEq = evaluate(`
+    let d = from_union!(ic::AbstractDevice, ic::AbstractDevice::ALL);
+    let r = d |> filter((d.mac == "00:11:22:33:04:01") |> unwrap_or(False))
+              |> project({kind: d.resource_kind, name: d.name, mac: d.mac});
+    r |> order_by(asc(r.name)) |> truncate(20)
+  `);
+  assert.deepEqual(
+    unionByMacEq.rows.map((row) => ({ kind: row.kind?.tag, name: row.name, mac: row.mac })),
+    [{ kind: 'Storage', name: 'Sto 1', mac: '00:11:22:33:04:01' }],
+  );
+
+  const byMac = `
+    let d = from_union!(ic::AbstractDevice, ic::AbstractDevice::ALL);
+    let r = d |> filter(contains(d.mac, "33:00:") |> unwrap_or(False))
+              |> project({name: d.name, mac: d.mac});
+    r |> order_by(asc(r.name)) |> truncate(20)
+  `;
+  assert.throws(() => evaluate(byMac), /mac .*does not support filter contains/);
+  const searchable = byMac.replace('ic::AbstractDevice::ALL', '[ic::NetworkDevice::SOURCE, ic::ServerDevice::SOURCE]');
+  assert.deepEqual(evaluate(searchable).rows, [
+    { name: 'Net 1', mac: '00:11:22:33:00:01' },
+    { name: 'Net 2', mac: '00:11:22:33:00:02' },
+  ]);
 
   const unionAttachedLinks = evaluate(`
-    let d = from_union!(ic::DeviceBase, ic::DeviceBase::ALL);
+    let d = from_union!(ic::AbstractDevice, ic::AbstractDevice::ALL);
     let l = from(ic::PhysicalLink::SOURCE);
     let r = d |> filter(exists(ic::DEVICE_ATTACHED_LINK, d, l, l.physical_link_id == ic::PhysicalLinkById("link-a")))
               |> project({id: d.device_id, kind: d.resource_kind, name: d.name});
     r |> order_by(asc(r.name), asc(r.id)) |> truncate(20)
   `);
-  assert.equal(unionAttachedLinks.rows.length, 5);
-  assert.ok(unionAttachedLinks.rows.some((row) => row.kind?.tag === 'FcSwitch' && row.id === 'dev-1'));
+  assert.equal(unionAttachedLinks.rows.length, 4);
+  assert.ok(unionAttachedLinks.rows.some((row) => row.kind?.tag === 'Storage' && row.id === 'dev-1'));
   assert.ok(!unionAttachedLinks.rows.some((row) => row.kind?.tag === 'Collaboration'));
 
   const linkSites = evaluate(`

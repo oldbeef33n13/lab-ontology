@@ -127,7 +127,7 @@ def severity: v::Domain(AlarmSeverity, Int) = v::from_enum(
 );
 ```
 
-variant 使用 PascalCase。`itag` 声明整数编码；`rename` 声明字符串源表示，后续 `alias` 补充同一成员的其他源字符串。`description` 保留英文说明和中文称谓。
+variant 使用 PascalCase。`itag` 声明整数编码；`rename` 声明唯一的字符串源表示。多个来源值映射到同一成员时，用 `values::mapping` 发布独立计算分类并保留原字段。`description` 保留英文说明和中文称谓。
 
 ```telora
 type StorageRunningStatus = enum {

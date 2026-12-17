@@ -24,7 +24,7 @@ type Subtract = struct {op:String,minuend:qb::PairSide,subtrahend:qb::PairSide,d
 type Ratio = struct {op:String,numerator:qb::PairSide,denominator:qb::PairSide,direction:qb::Ordering,take:Int};
 type Growth = struct {op:String,current:qb::PairSide,baseline:qb::PairSide,direction:qb::Ordering,take:Int};
 type Column = struct {name:String,type:intent::ResultType,logical:String,nullable:Bool};
-type Template = struct {sql:String,total_sql:Option(String),total_bindings:Option(Array(qb::Val)),bindings:Array(qb::Val),columns:Array(Column),max_rows:Int};
+type Template = struct {sql:String,total_sql:Option(String),total_bindings:Option(Array(qb::Val)),bindings:Array(qb::Val),columns:Array(Column),max_rows:Option(Int)};
 
 def filter_nodes: Fn(typed::RowPredicate) -> Array(String) = fn(value) {
     match value {
@@ -44,7 +44,6 @@ def filter_nodes: Fn(typed::RowPredicate) -> Array(String) = fn(value) {
 
 def check_type: Fn(edsl::PreparedPayload,Array(typed::Dataset),Input,typed::Dialect) -> Value = fn(payload,catalog,spec,dialect) {
     let request=spec.request;
-    let take=match request.take {Some(n)=>qb::public_take(n),None=>fail!("pair ranking requires a terminal take")};
     let component=fn(root:String) {
         array::fold(request.nodes,[root],fn(found,unused) {
             array::fold(request.edges,found,fn(found,edge) {
@@ -76,15 +75,19 @@ def check_type: Fn(edsl::PreparedPayload,Array(typed::Dataset),Input,typed::Dial
     if array::any(request.projections, fn(p) {
         p.kind == "measure" && string::starts_with(p.id, "dari_pair_")
     }) && (left_identity == [] || right_identity == []) {
-        fail!("explicit pair aggregation requires group_by_identity for each population")
+        fail!("explicit pair aggregation requires group_by({left_key:left, right_key:right}) with an identity on each side")
     } else { () };
-    if array::length(left_identity) != array::length(right_identity) {fail!("pair identity lists must align one-to-one")} else { () };
+    if array::length(left_identity) != array::length(right_identity) {fail!("pair identity lists must align one-to-one. For shared references, project the common key on each side and use filter(exists(right))")} else { () };
     let graph=codec::encode({op:"GraphPair",left:operand(spec.left,in_left),right:operand(spec.right,in_right),
         align_by:array::map(array::enumerate(left_identity),fn(e){{left:{node:e.1}.ty!(PairNode),right:{node:right_identity[e.0]}.ty!(PairNode)}.ty!(Alignment)}),
         select:array::map(array::filter(request.projections,fn(p){p.kind == "dimension"}),fn(p){{side:side(p.node),node:p.node,dimension:p.id}.ty!(Selection)})}.ty!(Pair));
     let graph=match spec.rank {
         None=>graph,
         Some(rank)=>{
+            let take = match request.take {
+                Some(n) => qb::public_take(n),
+                None => fail!("pair ranking requires a terminal take")
+            };
             if side(rank.first) == side(rank.second) {fail!("pair ranking requires measures from opposite populations")} else { () };
             let first=side(rank.first);
             let second=side(rank.second);
@@ -113,21 +116,25 @@ def check_type: Fn(edsl::PreparedPayload,Array(typed::Dataset),Input,typed::Dial
     });
     let columns=intent::result_columns(payload,graph,ast);
     let column_name=fn(node:String,id:String){`\{prefix(node)}_\{node}_\{id}`};
-    let ast=if spec.rank != None {ast} else {
-        if request.order_by == [] {fail!("pair output requires order_by before take")} else { () };
-        let ordering=array::fold(request.order_by,(ast.ctx,[]),fn(state,o){
-            let name=column_name(o.node,o.id);
-            if !array::any(columns,fn(c){c.name == name}) {fail!("pair ordering must reference a projected member",o.id)} else { () };
-            let dimension = if o.kind == "dimension" {
-                let node = match array::find(request.nodes, fn(node) { node.id == o.node }) { Some(node) => node, None => fail!("unknown pair order node", o.node) };
-                let owner = match array::find(payload.entities, fn(entity) { entity.id == node.entity }) { Some(entity) => entity, None => fail!("unknown pair order dataset", node.entity) };
-                array::find(payload.dimensions, fn(d) { d.entity == owner.index && d.id == o.id })
-            } else { None };
-            let key=intent::final_order_key(state.0,name,dimension);
-            (key.0,array::push(state.1,{key:key.1,direction:o.direction}.ty!(qb::ResultOrder)))
-        });
-        ast <~ {ctx:ordering.0,selection:Some({order_by:ordering.1,take}.ty!(qb::ResultSelection))}
+    let ast=match (spec.rank, request.take) {
+        (None, Some(take)) => {
+            if request.order_by == [] {fail!("pair output requires order_by before take")} else { () };
+            let ordering=array::fold(request.order_by,(ast.ctx,[]),fn(state,o){
+                let name=column_name(o.node,o.id);
+                if !array::any(columns,fn(c){c.name == name}) {fail!("pair ordering must reference a projected member",o.id)} else { () };
+                let dimension = if o.kind == "dimension" {
+                    let node = match array::find(request.nodes, fn(node) { node.id == o.node }) { Some(node) => node, None => fail!("unknown pair order node", o.node) };
+                    let owner = match array::find(payload.entities, fn(entity) { entity.id == node.entity }) { Some(entity) => entity, None => fail!("unknown pair order dataset", node.entity) };
+                    array::find(payload.dimensions, fn(d) { d.entity == owner.index && d.id == o.id })
+                } else { None };
+                let key=intent::final_order_key(state.0,name,dimension);
+                (key.0,array::push(state.1,{key:key.1,direction:o.direction}.ty!(qb::ResultOrder)))
+            });
+            ast <~ {ctx:ordering.0,selection:Some({order_by:ordering.1,take:qb::public_take(take)}.ty!(qb::ResultSelection))}
+        },
+        _ => ast
     };
+    let max_rows = match request.take { Some(_) => Some(qb::result_bound(ast)), None => None };
     let public_columns=array::map(request.projections,fn(p){
         let source=match array::find(request.nodes,fn(n){n.id == p.node}) {Some(n)=>n,None=>fail!("unknown pair member node",p.node)};
         let dataset=match array::find(catalog,fn(d){d.id == source.entity}) {Some(d)=>d,None=>fail!("unknown pair Dataset",source.entity)};
@@ -143,7 +150,7 @@ def check_type: Fn(edsl::PreparedPayload,Array(typed::Dataset),Input,typed::Dial
     let total_query = if ast.selection != None {
         let population = typed::build_query(dialect, ast <~ {selection: None}, required);
         Some(population <~ {sql: `SELECT COUNT(*) AS total FROM (\{population.sql}) AS \{typed::quote(dialect, "__dari_population")}`})
-    } else {
+    } else if spec.rank != None {
         match ast.plan {
             qb::QueryPlan::JoinedGroups(joined) => {
                 let population = typed::build_query(dialect, ast <~ {
@@ -154,7 +161,7 @@ def check_type: Fn(edsl::PreparedPayload,Array(typed::Dataset),Input,typed::Dial
             },
             _ => None,
         }
-    };
+    } else { None };
     let projection=string::join(array::map(request.projections,fn(p){`\{typed::quote(dialect, column_name(p.node,p.id))} AS \{typed::quote(dialect, p.name)}`}),", ");
     let pair_sql = if ast.selection != None && renames != [] {
         query.sql
@@ -162,6 +169,6 @@ def check_type: Fn(edsl::PreparedPayload,Array(typed::Dataset),Input,typed::Dial
         `SELECT \{projection} FROM (\{query.sql}) AS \{typed::quote(dialect, "__dari_pair")}`
     };
     codec::encode({sql: pair_sql, total_sql: match total_query { Some(query) => Some(query.sql), None => None },
-            total_bindings: match total_query { Some(query) => Some(query.bindings), None => None },bindings:query.bindings,columns:public_columns,max_rows:qb::result_bound(ast)}.ty!(Template))
+            total_bindings: match total_query { Some(query) => Some(query.bindings), None => None },bindings:query.bindings,columns:public_columns,max_rows}.ty!(Template))
 };
 pub use self::{Rank,Input,check_type};

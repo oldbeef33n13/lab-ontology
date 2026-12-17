@@ -321,7 +321,7 @@ pub def identity_grouping_collapses_join_fanout: test::Test = test::should_ok(fn
 
 def catalog: Array(typed::Dataset) = [{id:"samples",symbol:"demo::Samples",members:[
     {id:"samples__name",symbol:"label",kind:"dimension",logical:"String",storage:intent::ResultType::String,nullable:False,sum_source:None,observation:False,projectable:True,groupable:False,filters:[],orderable:True}.ty!(typed::Member)
-],identity_parent:None,row_type:None,identity_keys:None,grain_keys:None,identity_attributes:None,dimensions:[]}.ty!(typed::Dataset)];
+],identity_targets:[],identity_lifts:[],identity_parent:None,row_type:None,identity_keys:None,grain_keys:None,identity_attributes:None,dimensions:[]}.ty!(typed::Dataset)];
 def wire: Value = json::parse(r#"{"source":{"kind":"scan","root":"a","nodes":[{"id":"a","dataset":"demo::Samples"}]},"steps":[
     {"id":"s0","kind":"group_by_identity","body":{"node":"a"}},
     {"id":"s1","kind":"project","body":{"kind":"record","fields":[{"name":"label","value":{"kind":"member","node":"a","member":"label"}}]}},

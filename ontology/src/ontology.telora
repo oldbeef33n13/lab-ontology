@@ -441,7 +441,7 @@ type RelationKey = enum {
     Eq(RelationPair),
     And(Array(RelationKey)),
     Or(Array(RelationKey)),
-    Prefer((RelationKey, RelationKey)),
+    Prefer((RelationKey, RelationKey, Option(PreparedRelationGuard))),
 };
 
 type CanonicalValueSpec = struct {
@@ -680,9 +680,63 @@ type SourceScope = struct {
     required: qb::PlanProfile
 };
 type GroupIdentity = struct {
+    identity: Type,
     fields: Array(Int),
     attributes: Array(Int)
 };
+@prelude::property(PropertyTarget::Type)
+type CandidateKeys = struct { keys: Array(Array(String)) };
+
+pub def field_column: Fn(Type, String) -> String = fn(row, name) {
+    match array::find(td::fields(row), fn(f) { f.name == name }) {
+        None => fail!("unknown key field", row, name),
+        Some(f) => match property::get_field_prop(row, f.index, ColumnMap.type) {
+            Some(mapping) => mapping.column,
+            None => name
+        }
+    }
+};
+
+# A candidate key determines one record whenever every component is present.
+pub def unique: Fn(Array(String)) -> Fn(Type, Option(CandidateKeys)) -> CandidateKeys = fn(fields) {
+    fn(row, previous) {
+        let keys = match previous { Some(value) => value.keys, None => [] };
+        if fields == [] { fail!("empty candidate key", row) } else { () };
+        contract::unique(fields);
+        {keys:array::push(keys, fields)}
+    }
+};
+
+pub def candidate_columns: Fn(Type) -> Array(Array(String)) = fn(row) {
+    match property::get_type_prop(row, CandidateKeys.type) {
+        None => [],
+        Some(value) => array::map(value.keys, fn(key) {
+            let columns = array::map(key, fn(name) { field_column(row,name) });
+            contract::unique(columns);
+            columns
+        })
+    }
+};
+
+pub def covers_key: Fn(Type, Array(String), Array(String)) -> Bool = fn(row, grain, columns) {
+    array::any(array::push(candidate_columns(row),grain), fn(key) {
+        key != [] && array::all(key, fn(field) { array::any(columns, fn(c) { c == field }) })
+    })
+};
+
+@prelude::property(PropertyTarget::Type)
+pub type ExtensionFields = struct { table: String, keys: Array(String), fields: Array(String) };
+pub def extension: Fn(String, Array(String), Array(String)) -> Fn(Type, Option(ExtensionFields)) -> ExtensionFields =
+    fn(table, keys, fields) {
+        fn(row, previous) {
+            if previous != None || !qb::is_sql_identifier(table) || keys == [] || fields == [] {
+                fail!("extension requires a single table, identity and additional fields", table)
+            } else { () };
+            contract::unique(array::concat([keys, fields]));
+            {table, keys, fields}
+        }
+    };
+
 type EntityEntry = struct {
     group_identity: Option(GroupIdentity),
     sample_order: Option(qb::LatestOrder),
@@ -698,6 +752,26 @@ type EntityEntry = struct {
     fields: Array(FieldEntry),
     sample_measures: Array(SampleMeasureEntry),
     scope: Array(PreparedGuard),
+};
+
+pub def prepare_extension: Fn(EntityEntry) -> EntityEntry = fn(entity) {
+    match property::get_type_prop(entity.entity_type, ExtensionFields.type) {
+        None => entity,
+        Some(spec) => {
+            let key_columns = array::map(entity.grain_fields, fn(index) { entity.fields[index].column });
+            let columns = array::map(spec.fields, fn(name) { field_column(entity.entity_type, name) });
+            if spec.table == entity.table || key_columns != array::map(spec.keys, fn(key) { field_column(entity.entity_type, key) }) {
+                fail!("extension must join on the complete dataset key", entity.id)
+            } else { () };
+            let identifiers = array::concat([key_columns, columns]);
+            contract::unique(identifiers);
+            if array::any(identifiers, fn(name) { !qb::is_sql_identifier(name) }) {
+                fail!("invalid extension column", entity.id)
+            } else { () };
+            let ext = {table: spec.table, keys: key_columns, columns}.ty!(qb::Extension);
+            entity <~ {source: entity.source <~ {extension: Some(ext)}}
+        }
+    }
 };
 
 type SampleMeasureEntry = struct {
@@ -2316,6 +2390,9 @@ def filter_value_with_context: Fn(
     FilterOp,
     FilterInput
 ) -> (qb::BuildCtx, qb::Expr) = fn(ctx, payload, entry, op, input) {
+    if resolved_type(payload.entities[entry.entity].entity_type, entry.id) != None {
+        fail!("computed reference filter requires a typed query", entry.id)
+    } else { () };
     let valid = validate_time_filter(payload, entry, input);
     let base = dimension_expr(ctx, payload, entry);
     if valid {
@@ -2369,29 +2446,7 @@ def resolve_filters_with_context: Fn(
                     req.op
                 )
             } else {
-                let valid_time = validate_time_filter(payload, entry, req.input);
-                let computed = dimension_expr(state.0, payload, entry);
-                let base = computed.1;
-                let resolved = if !valid_time {
-                    fail!("invalid time filter", entry.id)
-                } else if is_subnet_op(req.op) {
-                    subnet_condition(computed.0, entry, base, req.op, req.input)
-                } else if array::length(entry.canonical_values) > 0 {
-                    canonical_compare_with_context(computed.0, entry, base, req.op, req.input)
-                } else if is_text_op(req.op) && match req.input {
-                    FilterInput::Text(_) => False,
-                    _ => True
-                } {
-                    fail!("text filter operation requires a text input value", req.id)
-                } else if !filter_input_allowed(entry.input_kinds, req.input) {
-                    fail!(
-                        `invalid filter value for dimension \{req.id}; find its Dimension key in index`,
-                        req.id
-                    )
-                } else {
-                    let bound = qb::bind(computed.0, to_val(req.input));
-                    open_condition_with_context(bound.0, base, req.op, bound.1)
-                };
+                let resolved = filter_value_with_context(state.0, payload, entry, req.op, req.input);
                 let item: FilterResolution = {
                     expr: resolved.1,
                     dimension: entry.id,
@@ -2518,6 +2573,7 @@ def entity_source_at_with_context: Fn(
         next_binding: allocated.0.next_binding + array::length(template.bindings)
     };
     let source = allocated.1 <~ {
+        extension: entity.source.extension,
         scope: match template.expression {
             Some(expr) => Some(
                 instantiate_scope(
@@ -2831,11 +2887,16 @@ def graph_guarded_join: Fn(
     let resolved = match relation.key {
         RelationKey::Prefer(parts) => do {
             let target = payload.entities[relation.to];
-            let probe = entity_source_at_with_context(ctx, payload, target, "preferred_match");
+            let fallback = bind_relation_guard(ctx, payload, relation <~ {guard: parts.2}, from_source, to_source);
+            let probe = entity_source_at_with_context(fallback.0, payload, target, "preferred_match");
             let primary = graph_correlation_pairs(payload, relation, from_source, probe.1, True, parts.0);
             let secondary = graph_correlation_pairs(payload, relation, from_source, probe.1, True, parts.1);
             let primary_key = graph_key_condition(payload, relation, from_source, to_source, parts.0);
-            let secondary_key = graph_key_condition(payload, relation, from_source, to_source, parts.1);
+            let secondary_match = graph_key_condition(payload, relation, from_source, to_source, parts.1);
+            let secondary_key = match fallback.1 {
+                None => secondary_match,
+                Some(expr) => qb::on_and([secondary_match, qb::on_predicate(expr)])
+            };
             let primary_absent = qb::on_exists(qb::exists_not(qb::exists(probe.1, primary, None)));
             if array::length(target.grain_fields) == 1 {
                 let identity = target.fields[target.grain_fields[0]].column;
@@ -2904,7 +2965,7 @@ fn(ctx, payload, owner, source, spec) {
             RelationKey::Prefer(_) => joined,
             key => {
                 let pairs = graph_correlation_pairs(payload, relation, source, peer.1, True, key);
-                if array::any(pairs, fn(pair) { pair.right.column == identity }) {
+                if covers_key(target.entity_type, [identity], array::map(pairs, fn(pair) { pair.right.column })) {
                     joined
                 } else {
                     let probe = entity_source_at_with_context(joined.0, payload, target, "identity_match");
@@ -3662,7 +3723,7 @@ def graph_link_existence: Fn(
                         ]
                     )
                 );
-                let exists = {...exists, filter: constrained};
+                let exists = {...exists, predicate_source: Some(peer.1), filter: constrained};
                 (
                     constraints.0,
                     if spec.negated {
@@ -4197,6 +4258,7 @@ def graph_existence: Fn(
                 );
                 let exists = {
                     ...exists,
+                    predicate_source: Some(first_instance.source),
                     filter: constrained,
                     grouping: grouped.1,
                     having: aggregate.1
@@ -4229,9 +4291,14 @@ def graph_group_field: Fn(EntityEntry, Int) -> Bool = fn(entity, index) {
 };
 def graph_key_determined: Fn(RelationKey, Bool, Fn(Int) -> Bool) -> Bool = fn(key, forward, known) {
     match key {
-        RelationKey::Prefer(parts) => forward &&
-            graph_key_determined(parts.0, forward, known) &&
-            graph_key_determined(parts.1, forward, known),
+        RelationKey::Prefer(parts) => {
+            let stable = match parts.2 {
+                None => True,
+                Some(guard) => graph_guard_determined(guard, forward, known)
+            };
+            stable && graph_key_determined(parts.0, forward, known) &&
+                graph_key_determined(parts.1, forward, known)
+        },
         RelationKey::Eq(pair) => known(
             if forward {
                 pair.from
@@ -4280,6 +4347,11 @@ def identity_determines_join: Fn(EntityEntry, RelationEntry, Bool) -> Bool = fn(
     let known: Fn(Int) -> Bool = fn(index) {
         entity.group_identity == None || graph_group_field(entity, index)
     };
+    # Preference is directional even when every target column is known.
+    let supported = match relation.key { RelationKey::Prefer(_) => forward, _ => True };
+    supported && relation_inputs_known(relation, forward, known)
+};
+pub def relation_inputs_known: Fn(RelationEntry, Bool, Fn(Int) -> Bool) -> Bool = fn(relation, forward, known) {
     let stable = match relation.guard {
         None => True,
         Some(guard) => graph_guard_determined(guard, forward, known)

@@ -1,4 +1,5 @@
 use ontology::capability;
+use ontology::values as v;
 use super::site as site;
 use super::component_health as health;
 use ontology::semantic as domain;
@@ -15,6 +16,8 @@ type FrameByDn = struct(FrameDn);
 
 @domain::subject("Frame", "frame_dn")
 @domain::dimension("unified_running_status", ["unified_running_status"], "")
+@domain::dimension("admin_state_raw", ["admin_state_raw"], "原始编码")
+@v::computed_mapping(admin_state_domain, "admin_state", "raw_admin_state")
 @domain::dimension("admin_state", ["admin_state"], "")
 @r::sources("frame_belongs_to_network_device", ["source_EntNetworkElementView_EnterpriseFrame"])
 @capability::inventory("part", "网络机框")
@@ -47,54 +50,32 @@ type IEnterpriseFrame = struct {
     @g::filterable("frame_dn")
     frame_dn: FrameByDn,
     @m::column("adminState")
-    @g::filterable("admin_state")
-    raw_admin_state: Option(FrameAdminState),
+    @g::exact("admin_state_raw")
+    raw_admin_state: Option(Int),
 };
 def device: r::Endpoint = domain::endpoint(IEnterpriseFrame.type, "ref_parent_ne");
 def tenant: r::Endpoint = domain::endpoint(IEnterpriseFrame.type, "tenant_id");
 def frame_reference: r::Endpoint = domain::endpoint(IEnterpriseFrame.type, "frame_dn");
-@knowledge_policy::reverse_references(True)
-type FrameOperState = enum {
-    @ev::description("normal", "正常")
-    @ev::itag(3)
-    @ev::alias(11)
-    @ev::alias(13)
-    @ev::alias(15)
-    @ev::alias(16)
-    Normal,
-    @ev::description("error", "故障")
-    @ev::itag(2)
-    @ev::alias(12)
-    @ev::alias(17)
-    Error,
-    @ev::description("offline", "离线")
-    @ev::itag(4)
-    Offline,
-    @ev::description("unknow", "未知")
-    @ev::itag(-1)
-    @ev::alias(1)
-    Unknown,
-};
 
 @knowledge_policy::reverse_references(True)
 type FrameAdminState = enum {
     @ev::description("normal", "正常")
-    @ev::itag(4)
-    @ev::alias(11)
     Normal,
     @ev::description("error", "故障")
-    @ev::itag(2)
-    @ev::alias(3)
-    @ev::alias(12)
     Error,
     @ev::description("important", "回环")
-    @ev::itag(13)
     Important,
     @ev::description("unknow", "未知")
-    @ev::itag(1)
-    @ev::alias(-1)
     Unknown,
 };
+def admin_state_domain: v::Domain(FrameAdminState, Int) = v::mapping(
+    "admin_state", FrameAdminState.type, Int.type, [
+        v::member(FrameAdminState::Normal, [4, 11]),
+        v::member(FrameAdminState::Error, [2, 3, 12]),
+        v::member(FrameAdminState::Important, [13]),
+        v::member(FrameAdminState::Unknown, [1, -1])
+    ]
+);
 
 def relations: Array(r::Relation) = [
     r::relation(
@@ -114,4 +95,4 @@ pub use self::{relations, FrameDn, FrameByDn, frame_reference};
 
 pub use self::{IEnterpriseFrame};
 
-pub use self::{FrameOperState, FrameAdminState};
+pub use self::{FrameAdminState};

@@ -1,7 +1,6 @@
 use std::array as array;
 use super::classifications as classes;
 use super::collaboration as collaboration;
-use super::fc_switch as fc_switch;
 use ontology::semantic as domain;
 use ontology::enum_values as ev;
 use ontology::knowledge_policy as knowledge_policy;
@@ -24,10 +23,10 @@ type AlarmOperator = struct(String);
     "alarm_main_server_device",
     "alarm_main_storage_device",
     "alarm_main_pon_device",
-    "alarm_main_fc_switch",
     "alarm_main_collaboration_device"
-], "resource_kind", ["device_name", "name", "name", "pon_name", "name", "name"])
+], "resource_kind", ["device_name", "name", "name", "pon_name", "name"])
 @domain::subject("Alarm", "csn")
+@domain::dimension("main_device_id", ["main_device_id"], "全局唯一的主设备 ID。系统告警和未匹配的设备引用为空。")
 @domain::dimension("main_device", ["resource_kind", "main_device_id"], "主设备。空值表示告警未匹配到台账设备。")
 @domain::dimension("alarm_change_flag", ["alarm_change_flag"], "")
 @domain::dimension("alarm_cleared", ["alarm_cleared"], "")
@@ -37,7 +36,7 @@ type AlarmOperator = struct(String);
 @domain::dimension("event_type", ["event_type"], "")
 @domain::dimension("resource_type", ["resource_type"], "")
 @domain::dimension("origin_system_type", ["origin_system_type"], "")
-@domain::dimension("resource_kind", ["resource_kind"], "")
+@domain::dimension("resource_kind", ["resource_kind"], "网元大类，表示告警所属资源域。系统告警没有设备身份。")
 @domain::dimension("res_id", ["res_id"], "")
 @domain::dimension("alarm_name", ["alarm_name"], "")
 @r::sources("alarm_belongs_to_tenant", ["source_X_TENANT_VIEW_T_CURRENT_ALARM"])
@@ -45,6 +44,9 @@ type AlarmOperator = struct(String);
 @r::sources("alarm_on_network_device", ["source_EntNetworkElementView_T_CURRENT_ALARM"])
 @edsl::dataset_description("告警记录", "含已清除与未清除的告警。清除状态由 alarm_cleared 表示，确认状态由 acked 表示，两者相互独立。告警记录引用的站点与主设备当前所属站点是两种归属。后者以设备台账的站点关系为准。")
 @domain::dataset("current_alarm", "T_CURRENT_ALARM", ["csn"])
+@domain::time_dimension("occurred_at", "alarm_occur_utc_raw", "告警发生时间")
+@domain::time_dimension("cleared_at", "clear_utc", "告警清除时间")
+@domain::time_dimension("latest_occurred_at", "latest_occur_utc", "最近发生时间")
 @domain::event("occur_utc")
 @domain::relations(relations)
 @domain::alternatives(alternatives)
@@ -128,11 +130,10 @@ type AlarmOperator = struct(String);
     [
         v::member(classes::ResourceKind::NetworkDevice, ["NetworkElement"]),
         v::member(classes::ResourceKind::Server, ["PhysicalServer"]),
-        v::member(classes::ResourceKind::Storage, ["HuaweiStorageDevice"]),
+        v::member(classes::ResourceKind::Storage, ["HuaweiStorageDevice", "FCSwitchDevice"]),
         v::member(classes::ResourceKind::PonElement, ["EntPonElement"]),
-        v::member(classes::ResourceKind::FcSwitch, ["FCSwitchDevice"]),
         v::member(classes::ResourceKind::Collaboration, ["CollaborationElement"]),
-        v::member(classes::ResourceKind::SystemService, ["SystemService"])
+        v::member(classes::ResourceKind::System, ["SystemService", "system"])
     ],
     classes::ResourceKind::Unknown
 )
@@ -159,7 +160,7 @@ type TCurrentAlarm = struct {
     @edsl::dimension_description(
         "main_device_id",
         "解析后的主设备 ID",
-        "按告警所属设备域和租户解析到台账 ID，匹配缺失或不唯一时为空。跨域计数按 resource_kind 与此 ID 分组。对按此二列分组的结果，可用 lookup_identity(结果中的设备 ID 列, 结果中的 resource_kind 列, \"device_name\") 补设备台账名称。"
+        "按告警所属设备域和租户解析到台账 ID，匹配缺失或不唯一时为空。按设备计数只需按此 ID 分组。同时按资源域和 ID 分组时，可用 lookup_identity(结果中的设备 ID 列, 结果中的 resource_kind 列, \"device_name\") 补设备台账名称。"
     )
     @edsl::dimension_description(
         "res_id",
@@ -178,9 +179,6 @@ type TCurrentAlarm = struct {
             {name: "server", identity: server::ServerById.type}.ty!(domain::ReferenceTarget),
             {name: "storage", identity: storage::StorageById.type}.ty!(domain::ReferenceTarget),
             {name: "pon", identity: pon::PonElementById.type}.ty!(domain::ReferenceTarget),
-            {name: "fc_alarm_reference", identity: fc_switch::FcSwitchById.type}.ty!(
-                domain::ReferenceTarget
-            )
         ]
     )
     res_id: Option(domain::Reference(String)),
@@ -485,10 +483,9 @@ def scoped_main_device: Fn(String, String, r::Endpoint, r::Endpoint, r::Endpoint
     let edge = r::relation(id, alarm_key, device_key, many);
     let scope = r::relation(id, tenant, device_tenant, many);
     let key_parts = array::concat([device_key.binding.parts, device_tenant.binding.parts]);
-    let grain = device_key.dataset.grain;
-    let unique = grain != [] && array::all(grain, fn(field) {
-        array::any(key_parts, fn(part) { part.source == field })
-    });
+    let row = device_key.dataset.row;
+    let grain = array::map(device_key.dataset.grain, fn(field) { edsl::field_column(row,field) });
+    let unique = edsl::covers_key(row, grain, array::map(key_parts, fn(part) { edsl::field_column(row,part.source) }));
     domain::guarded(
         edge <~ {
             key: edsl::RelationKey::And([edge.key, scope.key]),
@@ -499,31 +496,36 @@ def scoped_main_device: Fn(String, String, r::Endpoint, r::Endpoint, r::Endpoint
         category
     )
 };
-def preferred_main_device: Fn(String, String, r::Endpoint, r::Endpoint, r::Endpoint, r::Endpoint, r::Endpoint) -> r::Relation = fn(
-    id, category, alarm_id, alarm_serial, device_id, device_serial, device_tenant
+def preferred_main_device: Fn(String, Array(String), r::Endpoint, r::Endpoint, r::Endpoint, r::Endpoint, r::Endpoint) -> r::Relation = fn(
+    id, categories, alarm_id, alarm_serial, device_id, device_serial, device_tenant
 ) {
-    let primary = scoped_main_device(id, category, alarm_id, device_id, device_tenant);
-    let fallback = scoped_main_device(id, category, alarm_serial, device_serial, device_tenant);
-    primary <~ {
-        key: edsl::RelationKey::Prefer((primary.key, fallback.key)),
+    let primary = scoped_main_device(id, categories[0], alarm_id, device_id, device_tenant);
+    let fallback = scoped_main_device(id, categories[0], alarm_serial, device_serial, device_tenant);
+    # Only the primary category authorizes a serial-number fallback.
+    let shared = array::length(categories) > 1;
+    let edge = if shared {
+        domain::guarded_in(primary <~ {guard: None}, "resource_kind", categories)
+    } else { primary };
+    edge <~ {
+        key: edsl::RelationKey::Prefer((primary.key, fallback.key, if shared { r::guard(fallback.guard) } else { None })),
         cardinality: cardinality
     }
 };
 def relations: Array(r::Relation) = [
     preferred_main_device(
-        "alarm_main_network_device", "NetworkElement", device,
+        "alarm_main_network_device", ["NetworkElement"], device,
         domain::endpoint(TCurrentAlarm.type, "device_serial"), i::device_subject,
         domain::endpoint(i::IEntNetworkElement.type, "serial_identity"),
         domain::endpoint(i::IEntNetworkElement.type, "tenant_id")
     ),
     preferred_main_device(
-        "alarm_main_server_device", "PhysicalServer", server_reference,
+        "alarm_main_server_device", ["PhysicalServer"], server_reference,
         domain::endpoint(TCurrentAlarm.type, "server_serial"), server::subject,
         domain::endpoint(server::PhysicalServer.type, "serial_identity"),
         domain::endpoint(server::PhysicalServer.type, "tenant_id")
     ),
     preferred_main_device(
-        "alarm_main_storage_device", "HuaweiStorageDevice", storage_reference,
+        "alarm_main_storage_device", ["HuaweiStorageDevice", "FCSwitchDevice"], storage_reference,
         domain::endpoint(TCurrentAlarm.type, "storage_serial"), storage::subject,
         domain::endpoint(storage::HuaweiStorageDevice.type, "serial_identity"),
         domain::endpoint(storage::HuaweiStorageDevice.type, "tenant_id")
@@ -534,13 +536,6 @@ def relations: Array(r::Relation) = [
         pon_reference,
         pon::subject,
         domain::endpoint(pon::IEntPonElement.type, "raw_tenant_id")
-    ),
-    scoped_main_device(
-        "alarm_main_fc_switch",
-        "FCSwitchDevice",
-        domain::endpoint(TCurrentAlarm.type, "fc_alarm_reference"),
-        fc_switch::subject,
-        domain::endpoint(fc_switch::FCSwitchDevice.type, "raw_tenant_id")
     ),
     scoped_main_device(
         "alarm_main_collaboration_device",

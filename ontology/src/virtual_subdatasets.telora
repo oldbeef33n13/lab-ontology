@@ -19,7 +19,10 @@ def remap_key: Fn(edsl::RelationKey, Fn(Int) -> Int, Fn(Int) -> Int) -> edsl::Re
             edsl::RelationKey::Eq(pair) => edsl::RelationKey::Eq({from: from(pair.from), to: to(pair.to)}),
             edsl::RelationKey::And(parts) => edsl::RelationKey::And(array::map(parts, fn(part) { remap_key(part, from, to) })),
             edsl::RelationKey::Or(parts) => edsl::RelationKey::Or(array::map(parts, fn(part) { remap_key(part, from, to) })),
-            edsl::RelationKey::Prefer(parts) => edsl::RelationKey::Prefer((remap_key(parts.0, from, to), remap_key(parts.1, from, to)))
+            edsl::RelationKey::Prefer(parts) => edsl::RelationKey::Prefer((
+                remap_key(parts.0, from, to), remap_key(parts.1, from, to),
+                match parts.2 { None => None, Some(guard) => Some(remap_guard(guard, from, to)) }
+            ))
         }
     };
 

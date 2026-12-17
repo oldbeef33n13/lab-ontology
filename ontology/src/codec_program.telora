@@ -17,8 +17,8 @@ function makeCodec(d, primary) {
     return freeze({...(d.operations === null ? {} : {operations: freeze(d.operations)}), parse, encode: v => base.encode(parse(v)), decode: v => parse(base.decode(v))});
   }
   if (d.kind !== 'enum') throw new TypeError('unknown model codec kind');
-  const byName = new Map(d.cases.map(c => [c.name, c.wires[0]]));
-  const byWire = new Map(d.cases.map(c => [c.wires[0], c.name]));
+  const byName = new Map(d.cases.map(c => [c.name, c.wire]));
+  const byWire = new Map(d.cases.map(c => [c.wire, c.name]));
   const byTag = new Map(d.tags.map(([name, tag]) => [tag, name]));
   const parse = value => {
     if (typeof value === 'string' && byName.has(value)) return freeze({tag: value});

@@ -323,6 +323,7 @@ def raw_relation_key: Fn(edsl::EntityEntry, edsl::EntityEntry, edsl::RelationKey
         edsl::RelationKey::Prefer(parts) => object(
             [
                 ("op", Value::String("prefer")),
+                ("fallback_guard", codec::encode(edsl::guard_information(parts.2))),
                 ("inputs", Value::Array([
                     raw_relation_key(from, to, parts.0),
                     raw_relation_key(from, to, parts.1)

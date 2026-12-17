@@ -12,7 +12,6 @@ use ontology::model as m;
 use ontology::groups as g;
 use ontology::scalars as s;
 use ontology::samples as samples;
-use ontology::query as qb;
 use ontology::quantity::{EffectiveCount};
 def memory_statistics: samples::Group(metric::MemoryUtilization) = samples::group(
     "pon_memory_statistics",
@@ -44,14 +43,12 @@ def ping_statistics: samples::Group(PingResponseTime) = samples::group(
     ["raw_res_id", "raw_ts"]
 )
 @edsl::dataset_description("PON 设备 KPI 采样", "每行是设备在一个采集时刻的观测。设备 KPI 按资源 ID 关联到 PON 设备。")
+@domain::time_dimension("sample_time", "ts", "采样时间")
 @domain::metric("raw_ts")
 @domain::relations(relations)
 type PonDeviceKPI = struct {
     @m::column("ts")
     @g::filterable("ts")
-    @g::utc_bucket_view("utc_hour", qb::UtcBucketUnit::Hour)
-    @g::utc_bucket_view("utc_day", qb::UtcBucketUnit::Day)
-    @g::utc_bucket_view("utc_month", qb::UtcBucketUnit::Month)
     raw_ts: s::DateTimeUtc,
     @m::column("resId")
     @g::filterable("res_id")

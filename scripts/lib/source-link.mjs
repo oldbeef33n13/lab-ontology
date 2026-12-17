@@ -221,12 +221,17 @@ export function extractImportSignatureFromWasm(wasmBytes) {
     if (!Array.isArray(instr) || instr.length < 2) continue;
     const [tag, payload] = instr;
     if (tag === 'dataset') {
+      // A subset already imports its parent through the parent declaration.
+      // The extension contributes its own physical key and additional columns.
+      const extension = payload.extension;
+      const imported = extension ? new Set([...extension.keys, ...extension.fields]) : null;
       datasets.push({
         id: payload.id,
-        table: payload.source,
+        ...(extension ? {extension: true} : {}),
+        table: extension?.table ?? payload.source,
         grain: payload.grain ?? [],
         clock: payload.clock ?? null,
-        fields: (payload.fields ?? []).map((f) => ({
+        fields: (payload.fields ?? []).filter(f => !imported || imported.has(f.name)).map((f) => ({
           name: f.name,
           column: f.column,
           scalar: normalizeScalar(f.storage_type),
@@ -549,6 +554,8 @@ export function checkImportAgainstContract(wasmSig, contractSig) {
       }
     }
 
+    // The generator can populate more columns than a keyed extension imports.
+    if (wDs.extension) continue;
     for (const [col] of contractCols) {
       if (!wasmCols.has(col)) {
         findings.push({
@@ -1369,7 +1376,7 @@ export function checkKnowledgeChinese(knowledge, providerSig) {
 
       const vocab = vocabByKey.get(`${df.key}#measures/${encodeKnowledgeSegment(mId)}`);
       const texts = [vocab?.name, ...(vocab?.aliases ?? []), vocab?.doc].filter(Boolean);
-      const colKey = `${table}.${col}`;
+      const colKey = `${ds.fields[fName].source ?? table}.${col}`;
       if (!publishedMeasuresByCol.has(colKey)) {
         publishedMeasuresByCol.set(colKey, []);
       }
@@ -1386,7 +1393,7 @@ export function checkKnowledgeChinese(knowledge, providerSig) {
       const col = fieldToCol.get(fName);
       if (!col) continue;
 
-      const colKey = `${table}.${col}`;
+      const colKey = `${ds.fields[fName].source ?? table}.${col}`;
       const dVocab = vocabByKey.get(`${df.key}#dimensions/${encodeKnowledgeSegment(dId)}`);
       const dimTexts = [dVocab?.name, ...(dVocab?.aliases ?? []), dVocab?.doc].filter(Boolean);
       if (!publishedDimsByCol.has(colKey)) {

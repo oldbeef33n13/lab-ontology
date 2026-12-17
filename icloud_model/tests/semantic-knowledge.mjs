@@ -11,9 +11,9 @@ const facts = new Map([...graph.facts, ...graph.relations].map(f => [f.key, f.va
 const datasets = [...facts].filter(([key]) => key.startsWith('datasets/'));
 const generation = JSON.parse(readFileSync(new URL('../data/generation-contract.json', import.meta.url))).model;
 const catalog = JSON.parse(readFileSync(new URL('../data/source_catalog.json', import.meta.url)));
-const tables = new Set(datasets.map(([, dataset]) => dataset.source));
+const tables = new Set(datasets.flatMap(([, dataset]) => dataset.extension ? [dataset.source, dataset.extension.table] : [dataset.source]));
 assert.deepEqual(new Set(datasets.map(([key]) => key)),
-  new Set(generation.datasets.map(({id}) => 'datasets/' + encodeURIComponent(id))));
+  new Set([...generation.datasets.map(({id}) => 'datasets/' + encodeURIComponent(id)), 'datasets/network_fan', 'datasets/network_power']));
 assert.deepEqual(tables, new Set(catalog.datasets.map(d => d.table)));
 for (const table of ['TBL_TERMINAL_INFO', 'PonDeviceOnlineKPI', 'LinkOnlineKPI']) {
   assert(!tables.has(table), `Retired physical source is still published: ${table}`);
@@ -60,7 +60,7 @@ assert.deepEqual(device.subjects.map(s => s.entity), ['entities/Device']);
 assert.ok(device.props.find(p => p.name === 'cpu_usage').dimensions.includes('datasets/device_kpi#dimensions/device_cpu_sample'));
 // An SSID sample has a Device reference; that does not make its measures Device properties.
 assert.deepEqual(facts.get('datasets/ap_radio_ssid_kpi').subjects.map(s => s.entity), ['entities/Ssid']);
-assert.deepEqual(new Set(facts.get('datasets/source_StorageDeviceKPI').subjects.map(s => s.entity)), new Set(['entities/StorageDevice', 'entities/FcSwitch']));
+assert.deepEqual(new Set(facts.get('datasets/source_StorageDeviceKPI').subjects.map(s => s.entity)), new Set(['entities/StorageDevice']));
 for (const dataset of ['network_device','server_device','storage_device','fc_switch_device','pon_device','pon_olt_role','pon_onu_role','source_EntTerminalElement']) {
   const id = dataset === 'source_EntTerminalElement' ? 'vendor' : 'manufacturer';
   assert.equal(facts.get('datasets/'+dataset).dimensions[id].groupable, true, dataset);
@@ -89,16 +89,16 @@ for (const [,dataset] of datasets) for (const field of Object.values(dataset.fie
 const relationValues = graph.relations.map(r=>r.value);
 assert.deepEqual(new Set(relationValues.map(({relation}) => relation)),
   new Set([
-    ...generation.relations.map(({id}) => id),
-    'fc_switch_attached_link','network_port_attached_link','pon_device_attached_link',
+    ...generation.relations.map(({id}) => id).filter(id => !id.startsWith('source_FCSwitchDevice_')),
+    'network_port_attached_link','pon_device_attached_link',
     'storage_device_attached_link','pon_olt_belongs_to_site','pon_onu_belongs_to_site',
     'pon_onu_belongs_to_tenant', 'pon_olt_belongs_to_tenant',
     'alarm_main_network_device', 'alarm_main_server_device', 'alarm_main_storage_device',
-    'alarm_main_pon_device', 'alarm_main_fc_switch', 'alarm_main_collaboration_device'
+    'alarm_main_pon_device', 'alarm_main_collaboration_device'
   ]));
-for (const target of ['network_device','server_device','storage_device','pon_device','fc_switch','collaboration_device']) {
+for (const target of ['network_device','server_device','storage_device','pon_device','collaboration_device']) {
   const relation = facts.get('relations/alarm_main_'+target);
-  assert.deepEqual(relation.cardinality, {from:'Many0', to:target==='collaboration_device'?'Many0':'Optional'},target);
+  assert.deepEqual(relation.cardinality, {from:'Many0', to:'Optional'},target);
 }
 for(const domain of ['network', 'server', 'storage']){
   const key=facts.get('relations/alarm_main_'+domain+'_device').key;
