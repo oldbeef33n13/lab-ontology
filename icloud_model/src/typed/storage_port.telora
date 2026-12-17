@@ -15,6 +15,7 @@ type PortId = struct(String);
 type StoragePortById = struct(PortId);
 # speed 为整数 Mbit/s，不与文本 maxSpeed (Gbit/s) 隐式转换为同一量
 use ontology::quantity::{IntegerMegabitsPerSecond};
+@edsl::dataset_description("存储端口", "台账记录端口的运行速率、理论上限与接口带宽。光模块额定速率需要独立的模块规格来源。")
 @domain::subject("StoragePort", "raw_id")
 @domain::dimension("connect_status", ["connect_status"], "")
 @domain::dimension("health_status_raw", ["health_status_raw"], "原始编码")
@@ -30,6 +31,7 @@ use ontology::quantity::{IntegerMegabitsPerSecond};
 type SysStoragePort = struct {
     @m::column("bandwidth")
     @g::numeric("bandwidth")
+    @edsl::dimension_description("bandwidth", "接口带宽", "接口带宽，单位 bit/s。")
     raw_bandwidth: Option(quantity::BitsPerSecond),
     @m::column("id")
     @g::filterable("id")
@@ -84,6 +86,7 @@ type SysStoragePort = struct {
     logic_type: Option(StorageStoragePortLogicType),
     @m::column("maxSpeed")
     @g::filterable("max_speed")
+    @edsl::dimension_description("max_speed", "端口最大运行速率", "端口支持的最大理论传输速率，源记录为 Gbit/s 文本。")
     max_speed: Option(quantity::TextGigabitsPerSecond),
     @m::column("phySlotNum")
     @g::exact_field
@@ -93,6 +96,7 @@ type SysStoragePort = struct {
     location: Option(String),
     @m::column("speed")
     @g::filterable("speed")
+    @edsl::dimension_description("speed", "端口运行速率", "端口当前实际工作速率，单位 Mbit/s。")
     speed: Option(IntegerMegabitsPerSecond),
     @m::column("bondName")
     @g::search_field

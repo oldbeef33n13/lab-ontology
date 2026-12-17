@@ -389,10 +389,8 @@ def source_filter: Fn(Value, Fn(Value) -> BoundMember, Array(typed::TypeRef), Ar
                     ExpressionOperator::Not => typed::RowPredicate::Not(predicate(0)),
                     ExpressionOperator::And => typed::RowPredicate::And({left: predicate(0), right: predicate(1)}),
                     ExpressionOperator::Or => typed::RowPredicate::Or({left: predicate(0), right: predicate(1)}),
-                    ExpressionOperator::Default => match operands[1].plan {
-                        RowOperand::Parameter(fallback) => typed::RowPredicate::Default({value: predicate(0), parameter: fallback.index}),
-                        _ => fail!("row predicate fallback requires a Bool parameter", subject),
-                    },
+                    ExpressionOperator::Default => typed::RowPredicate::Default({left: predicate(0), right: predicate(1)}),
+                    ExpressionOperator::Alternative => typed::RowPredicate::Default({left: predicate(0), right: predicate(1)}),
                     ExpressionOperator::NullTest(present) => match operands[0].plan {
                         RowOperand::Dimension(field) => typed::RowPredicate::Null({
                             node: field.node, dimension: field.id, present
@@ -3201,9 +3199,8 @@ def project_group: Fn(
     let input_sql = input.template.sql;
     let groups = codec::decode@[Record](group_step.body).unwrap!().fields;
     let missing = fn(name: String) {
-        let inputs = string::join(array::map(columns, fn(c) { c.name }), ", ");
         let aliases = string::join(array::map(groups, fn(g) { g.name }), ", ");
-        `Unknown grouped column \{name}. Group aliases [\{aliases}]. Input columns [\{inputs}].`
+        `Unknown grouped column \{name}. Group aliases [\{aliases}]. 若要读取分组前的属性，请引用原输入节点，分组键必须能唯一确定该属性。`
     };
     let source = fn(value: Value) {
         let key = codec::decode@[Output](value).unwrap!();
@@ -3264,7 +3261,7 @@ def project_group: Fn(
             if array::any(named_keys, fn(key) { key == name }) { [] }
             else if !array::any(columns, fn(c) { c.name == name }) { fail!(missing(name), item.0.value) }
             else if ps::determines_column(input.summary, grouping, name, catalog) { [name] }
-            else { fail!(`Grouped projection requires a declared group key or a dependent column, got \{name}`, item.0.value) }
+            else { fail!(`Grouped projection requires a declared group key or a dependent column. 当前分组键无法唯一确定该列。`, item.0.value) }
         })
     }));
     # Proven dependent columns are SQL grouping keys, while the original keys

@@ -97,6 +97,7 @@ type EntTerminalElement = struct {
     access_device_id: Option(domain::Reference(String)),
     @m::column("accessIfName")
     @g::search_field
+    @edsl::dimension_description("access_if_name", "接入端口原名", "终端台账记录的接入设备端口名称，可能包含占位串。仅凭名称无法唯一确定端口台账身份。")
     access_if_name: Option(String),
     @m::column("vlanId")
     @g::filterable_field_view("integer", Int.type, "vlan_id")

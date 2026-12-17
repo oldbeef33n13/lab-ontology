@@ -522,6 +522,8 @@ def program: publication::Program = publication::stage_with_knowledge(
         relations: [
             ("server_belongs_to_tenant", "ic::SERVER_BELONGS_TO_TENANT"),
             ("network_device_belongs_to_tenant", "ic::NETWORK_DEVICE_BELONGS_TO_TENANT"),
+            ("site_belongs_to_parent_site", "ic::SITE_BELONGS_TO_PARENT_SITE"),
+            ("network_device_belongs_to_parent_device", "ic::NETWORK_DEVICE_BELONGS_TO_PARENT_DEVICE"),
             ("site_belongs_to_tenant", "ic::SITE_BELONGS_TO_TENANT"),
             ("port_belongs_to_network_device", "ic::PORT_BELONGS_TO_NETWORK_DEVICE"),
             ("interface_kpi_of_port", "ic::INTERFACE_KPI_OF_PORT"),

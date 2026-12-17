@@ -159,6 +159,12 @@ def device_tenant: r::Endpoint = domain::endpoint(IEntNetworkElement.type, "tena
 
 def relations: Array(r::Relation) = [
     r::relation(
+        "network_device_belongs_to_parent_device",
+        domain::endpoint(IEntNetworkElement.type, "raw_ref_parent_ne"),
+        device_subject,
+        {from: edsl::Cardinality::Many0, to: edsl::Cardinality::Optional}
+    ),
+    r::relation(
         "network_device_belongs_to_tenant",
         device_tenant,
         tenant_subject,

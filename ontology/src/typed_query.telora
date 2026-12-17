@@ -137,10 +137,6 @@ type MemberPredicate = struct {
     member: String,
     op: edsl::FilterOp
 };
-type DefaultPredicate = struct {
-    value: RowPredicate,
-    parameter: Int
-};
 type BooleanPredicate = struct {
     left: RowPredicate,
     right: RowPredicate
@@ -167,7 +163,7 @@ type RowPredicate = enum {
     CompareDimensions(DimensionComparison),
     Null(NullPredicate),
     MappedComparison(MemberPredicate),
-    Default(DefaultPredicate),
+    Default(BooleanPredicate),
     And(BooleanPredicate),
     Or(BooleanPredicate),
     Not(RowPredicate),
@@ -780,21 +776,7 @@ def row_predicate: Fn(
             (bound.0, qb::Expr::Exists(bound.1), [])
         },
         RowPredicate::BoolParameter(index) => (ctx, qb::Expr::Parameter(index), []),
-        RowPredicate::Default(expression) => {
-            let inner = row_predicate(payload, nodes, catalog, ctx, plan, source_alias, expression.value);
-            (
-                inner.0,
-                qb::scalar(
-                    qb::ScalarFunction::If,
-                    [
-                        qb::scalar(qb::ScalarFunction::IsNotNull, [inner.1]),
-                        inner.1,
-                        qb::Expr::Parameter(expression.parameter)
-                    ]
-                ),
-                inner.2
-            )
-        },
+        RowPredicate::Default(expression) => combine_predicates(payload, nodes, catalog, ctx, plan, source_alias, expression, qb::ScalarFunction::If),
         RowPredicate::And(expression) => combine_predicates(payload, nodes, catalog, ctx, plan, source_alias, expression, qb::ScalarFunction::And),
         RowPredicate::Not(expression) => {
             let result = row_predicate(payload, nodes, catalog, ctx, plan, source_alias, expression);
@@ -976,7 +958,10 @@ def combine_predicates: Fn(
 ) -> (qb::BuildCtx, qb::Expr, Array(qb::Join)) = fn(payload, nodes, catalog, ctx, plan, source_alias, expression, op) {
     let left = row_predicate(payload, nodes, catalog, ctx, plan, source_alias, expression.left);
     let right = row_predicate(payload, nodes, catalog, left.0, plan, source_alias, expression.right);
-    (right.0, qb::scalar(op, [left.1, right.1]), array::concat([left.2, right.2]))
+    let args = if op == qb::ScalarFunction::If {
+        [qb::scalar(qb::ScalarFunction::IsNotNull, [left.1]), left.1, right.1]
+    } else { [left.1, right.1] };
+    (right.0, qb::scalar(op, args), array::concat([left.2, right.2]))
 };
 
 pub type Dialect = enum { Sqlite, Postgres, Uql };
@@ -1012,7 +997,7 @@ def predicate_reads: Fn(RowPredicate, Fn(String) -> Bool) -> Bool = fn(predicate
         RowPredicate::MappedComparison(p) => reads(p.dimension),
         RowPredicate::Null(p) => reads(p.dimension),
         RowPredicate::CompareDimensions(p) => reads(p.left.1) || reads(p.right.1),
-        RowPredicate::Default(p) => predicate_reads(p.value, reads),
+        RowPredicate::Default(p) => predicate_reads(p.left, reads) || predicate_reads(p.right, reads),
         RowPredicate::Not(p) => predicate_reads(p, reads),
         RowPredicate::And(p) => predicate_reads(p.left, reads) || predicate_reads(p.right, reads),
         RowPredicate::Or(p) => predicate_reads(p.left, reads) || predicate_reads(p.right, reads),
@@ -1532,4 +1517,4 @@ pub use self::{aggregate_threshold};
 
 pub use self::{Existence};
 
-pub use self::{Partition, Projection, Order, Threshold, RowPredicate, ComparisonPredicate, NullPredicate, MemberPredicate, DefaultPredicate, BooleanPredicate};
+pub use self::{Partition, Projection, Order, Threshold, RowPredicate, ComparisonPredicate, NullPredicate, MemberPredicate, BooleanPredicate};

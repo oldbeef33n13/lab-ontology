@@ -102,6 +102,7 @@ def cardinality: edsl::RelationCardinality = {
     to: edsl::Cardinality::Optional
 };
 def relations: Array(r::Relation) = [
+    r::relation("site_belongs_to_parent_site", domain::endpoint(XSiteView.type, "parent_site_id"), subject, cardinality),
     r::relation("site_belongs_to_tenant", tenant, i::tenant_subject, cardinality),
 ];
 def alternatives: Array(domain::Alternative) = [

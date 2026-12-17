@@ -36,7 +36,7 @@ def filter_nodes: Fn(typed::RowPredicate) -> Array(String) = fn(value) {
         typed::RowPredicate::Null(predicate) => [predicate.node],
         typed::RowPredicate::MappedComparison(predicate) => [predicate.node],
         typed::RowPredicate::Not(predicate) => filter_nodes(predicate),
-        typed::RowPredicate::Default(predicate) => filter_nodes(predicate.value),
+        typed::RowPredicate::Default(predicate) => array::concat([filter_nodes(predicate.left), filter_nodes(predicate.right)]),
         typed::RowPredicate::And(predicate) => array::concat([filter_nodes(predicate.left), filter_nodes(predicate.right)]),
         typed::RowPredicate::Or(predicate) => array::concat([filter_nodes(predicate.left), filter_nodes(predicate.right)]),
     }
